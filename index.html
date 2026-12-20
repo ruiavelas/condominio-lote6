@@ -30,7 +30,7 @@ input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:v
 </head>
 <body>
 <style>
-header{position:relative;min-height:clamp(230px,32vw,340px);overflow:hidden;background:#f7c99c}
+header{position:relative;min-height:clamp(200px,26vw,300px);overflow:hidden;background:#f7c99c}
 header #banner{position:absolute;inset:0}header #banner svg{width:100%;height:100%;display:block}
 header .in{position:relative;max-width:1240px;margin:auto;padding:clamp(24px,4vw,44px) 20px;color:#2b2320}
 header h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin:0;max-width:11ch;line-height:1.02}header p{margin:.5em 0 0;font-weight:600;max-width:24ch;opacity:.85}
@@ -39,10 +39,16 @@ nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,t
 nav .in{max-width:1240px;margin:auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto;align-items:center}
 nav a{flex:none;padding:14px 14px;font-weight:600;color:var(--mute);text-decoration:none;border-bottom:4px solid transparent}
 nav a.on{color:var(--pri);border-color:var(--acc)}
+nav .brand{display:none;align-items:center;gap:8px;flex:none;font:800 17px Outfit,Figtree,sans-serif;color:var(--ink);white-space:nowrap;padding-right:12px;margin-right:4px;border-right:1.5px solid var(--line)}
+nav .mini{display:none;flex:none;width:52px;height:36px;border-radius:8px;overflow:hidden;margin-left:10px;padding:0;border:0}nav .mini svg{width:100%;height:100%;display:block}
+body.compact nav .brand,body.compact nav .mini{display:flex}body.compact nav{box-shadow:0 4px 14px -8px rgba(60,30,20,.35)}
+.ver{display:inline-block;font:600 12px Figtree,sans-serif;color:var(--mute);background:var(--soft);border-radius:99px;padding:2px 9px;letter-spacing:0}
+header .ver{margin-top:10px;background:rgba(255,255,255,.55);color:#5a463d}
+@media(max-width:600px){nav .bn{font-size:0}nav .bn::before{content:'Lote 6';font-size:16px}}
 nav .ano{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}nav .ano select{width:auto;padding:6px 8px}
 </style>
-<header><div id="banner"></div><div class="in"><h1 id="hNome">Condomínio do Lote 6</h1><p id="hMorada">Rua Filipe Terzi, n.º 55 · 3030-014 Coimbra</p></div></header>
-<nav><div class="in" id="tabs"><a href="#fracoes">Frações</a><a href="#rubricas">Rubricas</a><a href="#orcamento">Orçamento</a><a href="#quotas">Quotas e recibos</a><a href="#despesas">Despesas</a><a href="#assembleias">Assembleias</a><label class="ano">Ano <select id="ano"></select></label></div></nav>
+<header><div id="banner"></div><div class="in"><h1 id="hNome">Condomínio do Lote 6</h1><p id="hMorada">Rua Filipe Terzi, n.º 55 · 3030-014 Coimbra</p><span class="ver" id="hVer"></span></div></header>
+<nav><div class="in" id="tabs"><span class="brand"><span class="bn" id="bNome">Condomínio do Lote 6</span><span class="ver" id="bVer"></span></span><a href="#fracoes">Frações</a><a href="#rubricas">Rubricas</a><a href="#orcamento">Orçamento</a><a href="#quotas">Quotas e recibos</a><a href="#despesas">Despesas</a><a href="#assembleias">Assembleias</a><label class="ano">Ano <select id="ano"></select></label><a class="mini" href="#" aria-label="Voltar ao topo" id="mini"><svg viewBox="0 0 60 44"><rect width="60" height="44" fill="#f7c99c"/><path d="M0 34 C15 28 40 32 60 27 V44 H0Z" fill="#cf866b"/><rect x="16" y="8" width="26" height="36" fill="#fbf3ea"/><rect x="14" y="6" width="30" height="3" fill="#4a3a33"/><g fill="#ffd58a"><rect x="19" y="12" width="5" height="6"/><rect x="34" y="20" width="5" height="6"/><rect x="19" y="28" width="5" height="6"/></g><g fill="#6d7f8c"><rect x="26.5" y="12" width="5" height="6"/><rect x="34" y="12" width="5" height="6"/><rect x="26.5" y="20" width="5" height="6"/><rect x="19" y="20" width="5" height="6"/><rect x="26.5" y="28" width="5" height="6"/><rect x="34" y="28" width="5" height="6"/></g><rect x="26" y="36" width="7" height="8" fill="#4a3a33"/><rect x="44" y="32" width="14" height="12" fill="#efe3d8"/></svg></a></div></nav>
 
 <style>
 main{max-width:1240px;margin:auto;padding:32px 20px 70px}
@@ -71,6 +77,7 @@ dialog{border:0;border-radius:20px;padding:24px;max-width:480px;width:92vw;backg
 .rub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(170px,auto);gap:6px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .foto{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.foto label.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;font-size:17px;box-shadow:0 2px 0 light-dark(#8e3a20,#b8613f)}.foto input{position:absolute;width:1px;height:1px;opacity:0}
 .desp{min-width:900px}.desp td{padding:4px}.desp select{min-width:200px}.desp input,.desp select{padding:7px 8px;font-size:15px;border-color:transparent;background:transparent}.desp input:hover,.desp input:focus,.desp select:hover,.desp select:focus{border-color:var(--line);background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}.chips label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}.chips input{width:18px;height:18px;margin:0}.chips label:has(input:checked){border-color:var(--pri);background:var(--soft);color:var(--pri)}
 .pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.pres label{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}.pres input{width:22px;height:22px}
 </style>
 <main id="view"><p class="note">A abrir o condomínio…</p></main>
@@ -107,8 +114,8 @@ var _a, _b, _c;
 {
   let vFracoes2 = function() {
     const I = INFO(), pt = permTot(), e = S.editFr || {};
-    const rows = frs().map((f) => "<tr><td><b>".concat(esc(f.letra), "</b></td><td>").concat(esc(f.andar), "</td><td>").concat(esc(f.tipo || "Habita\xE7\xE3o"), '</td><td class="n">').concat(esc(f.permil), "\u2030</td><td>").concat(esc(f.nome), '</td><td class="note">').concat(esc(moradaDe(f).join(", ")), '</td><td><button class="alt sm" data-act="edfr" data-id="').concat(esc(f.id), '">Editar</button></td></tr>')).join("");
-    return '<div class="grid2"><section><h2>Fra\xE7\xF5es e cond\xF3minos</h2>\n  <p class="note">Soma das permilagens: <b class="'.concat(Math.abs(pt - 1e3) < 0.01 ? "good" : "warn", '">').concat(esc(+pt.toFixed(3)), "\u2030</b>").concat(Math.abs(pt - 1e3) < 0.01 ? " \u2014 certo." : " \u2014 deve dar 1000\u2030.", "</p>\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Andar</th><th>Tipo</th><th class="n">Permilagem</th><th>Cond\xF3mino</th><th>Morada para cartas</th><th></th></tr></thead><tbody>'.concat(rows, "</tbody></table></div>") : '<p class="card">Ainda n\xE3o h\xE1 fra\xE7\xF5es. Acrescente a primeira no quadro ao lado \u2014 fra\xE7\xE3o, andar, permilagem e o nome do cond\xF3mino.</p>', '\n  </section>\n  <section class="card"><h3>').concat(e.id ? "Editar fra\xE7\xE3o " + esc(e.letra) : "Nova fra\xE7\xE3o", '</h3>\n  <form id="frForm" class="fields">\n   <label class="f">Fra\xE7\xE3o<input id="fLetra" value="').concat(esc(e.letra), '" placeholder="A" required></label>\n   <label class="f">Andar<input id="fAndar" value="').concat(esc(e.andar), '" placeholder="R/C Esq."></label>\n   <label class="f">Tipo<select id="fTipo">').concat(TIPOS.map((t) => "<option".concat((e.tipo || "Habita\xE7\xE3o") === t ? " selected" : "", ">").concat(t, "</option>")).join(""), '</select></label>\n   <label class="f">Permilagem (\u2030)<input id="fPermil" inputmode="decimal" value="').concat(esc(e.permil), '" placeholder="125" required></label>\n   <label class="f" style="grid-column:1/-1">Cond\xF3mino<input id="fNome" value="').concat(esc(e.nome), '" placeholder="Nome completo"></label>\n   <label class="f">NIF<input id="fNif" value="').concat(esc(e.nif), '" inputmode="numeric"></label>\n   <label class="f">Telefone / e-mail<input id="fCont" value="').concat(esc(e.contacto), '"></label>\n   <label class="f" style="grid-column:1/-1">Morada para as cartas (se n\xE3o mora no pr\xE9dio)<textarea id="fMorada" rows="2" placeholder="Deixe vazio se mora na fra\xE7\xE3o">').concat(esc(e.morada), '</textarea></label>\n   <div class="row" style="grid-column:1/-1"><button type="submit">').concat(e.id ? "Guardar altera\xE7\xF5es" : "Acrescentar fra\xE7\xE3o", "</button>").concat(e.id ? '<button type="button" class="alt" data-act="cancfr">Cancelar</button><button type="button" class="alt" data-act="delfr">Apagar</button>' : "", '</div>\n  </form></section></div>\n  <section style="margin-top:36px"><h2>Dados do condom\xEDnio</h2><p class="note">Aparecem nos recibos, convocat\xF3rias e atas.</p>\n  <form id="infoForm" class="fields card">\n   <label class="f" style="grid-column:1/-1">Nome<input id="iNome" value="').concat(esc(I.nome), '"></label>\n   <label class="f" style="grid-column:span 2">Morada<input id="iMorada" value="').concat(esc(I.morada), '"></label>\n   <label class="f">C\xF3digo postal e localidade<input id="iCp" value="').concat(esc(I.cp), '"></label>\n   <label class="f">NIF do condom\xEDnio<input id="iNif" value="').concat(esc(I.nif), '" inputmode="numeric"></label>\n   <label class="f">Administrador<input id="iAdmin" value="').concat(esc(I.admin), '" placeholder="Nome de quem assina"></label>\n   <label class="f">IBAN para pagamentos<input id="iIban" value="').concat(esc(I.iban), '"></label>\n   <label class="f" style="grid-column:span 2">Local habitual das assembleias<input id="iLocal" value="').concat(esc(I.local), '" placeholder="Hall de entrada do pr\xE9dio"></label>\n   <div style="grid-column:1/-1"><button type="submit">Guardar dados</button></div>\n  </form></section>\n  <section id="copias" style="margin-top:36px"><h2>C\xF3pias de seguran\xE7a e exporta\xE7\xE3o</h2>\n  <p class="note" style="max-width:70ch">Tudo fica guardado online e n\xE3o se perde ao fechar a p\xE1gina: fra\xE7\xF5es, or\xE7amentos de todos os anos, quotas pagas e recibos, faturas e assembleias. Mesmo assim, conv\xE9m descarregar uma c\xF3pia de vez em quando, por exemplo depois de cada assembleia.</p>\n  <div class="card row"><button data-act="expjson">C\xF3pia de seguran\xE7a completa</button><button class="alt" data-act="expxlsx">Exportar para Excel</button><label class="btn alt" for="impIn" style="display:inline-flex;align-items:center;background:var(--card);color:var(--pri);border-color:var(--line);box-shadow:none">Repor uma c\xF3pia\u2026</label><input type="file" id="impIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"><span class="note">').concat(S.fr.length, " fra\xE7\xF5es \xB7 ").concat(Object.keys(S.orc).length, " or\xE7amentos \xB7 ").concat(Object.keys(S.pag).length, " pagamentos \xB7 ").concat(S.desp.length, " faturas \xB7 ").concat(S.reu.length, " assembleias</span></div></section>");
+    const rows = frs().map((f) => "<tr><td><b>".concat(esc(f.letra), "</b></td><td>").concat(esc(f.andar), "</td><td>").concat(esc(tiposTxt(f)), '</td><td class="n">').concat(esc(f.permil), "\u2030</td><td>").concat(esc(f.nome), '</td><td class="note">').concat(esc(moradaDe(f).join(", ")), '</td><td><button class="alt sm" data-act="edfr" data-id="').concat(esc(f.id), '">Editar</button></td></tr>')).join("");
+    return '<div class="grid2"><section><h2>Fra\xE7\xF5es e cond\xF3minos</h2>\n  <p class="note">Soma das permilagens: <b class="'.concat(Math.abs(pt - 1e3) < 0.01 ? "good" : "warn", '">').concat(esc(+pt.toFixed(3)), "\u2030</b>").concat(Math.abs(pt - 1e3) < 0.01 ? " \u2014 certo." : " \u2014 deve dar 1000\u2030.", "</p>\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Andar</th><th>Tipo</th><th class="n">Permilagem</th><th>Cond\xF3mino</th><th>Morada para cartas</th><th></th></tr></thead><tbody>'.concat(rows, "</tbody></table></div>") : '<p class="card">Ainda n\xE3o h\xE1 fra\xE7\xF5es. Acrescente a primeira no quadro ao lado \u2014 fra\xE7\xE3o, andar, permilagem e o nome do cond\xF3mino.</p>', '\n  </section>\n  <section class="card"><h3>').concat(e.id ? "Editar fra\xE7\xE3o " + esc(e.letra) : "Nova fra\xE7\xE3o", '</h3>\n  <form id="frForm" class="fields">\n   <label class="f">Fra\xE7\xE3o<input id="fLetra" value="').concat(esc(e.letra), '" placeholder="A" required></label>\n   <label class="f">Andar<input id="fAndar" value="').concat(esc(e.andar), '" placeholder="R/C Esq."></label>\n   <div class="f" style="grid-column:1/-1">Tipo (pode escolher v\xE1rios)<div class="chips">').concat(TIPOS.map((t) => '<label><input type="checkbox" name="fTipo" value="'.concat(t, '"').concat((e.id ? tiposDe(e) : ["Habita\xE7\xE3o"]).includes(t) ? " checked" : "", "> ").concat(t, "</label>")).join(""), '</div></div>\n   <label class="f">Permilagem (\u2030)<input id="fPermil" inputmode="decimal" value="').concat(esc(e.permil), '" placeholder="125" required></label>\n   <label class="f" style="grid-column:1/-1">Cond\xF3mino<input id="fNome" value="').concat(esc(e.nome), '" placeholder="Nome completo"></label>\n   <label class="f">NIF<input id="fNif" value="').concat(esc(e.nif), '" inputmode="numeric"></label>\n   <label class="f">Telefone / e-mail<input id="fCont" value="').concat(esc(e.contacto), '"></label>\n   <label class="f" style="grid-column:1/-1">Morada para as cartas (se n\xE3o mora no pr\xE9dio)<textarea id="fMorada" rows="2" placeholder="Deixe vazio se mora na fra\xE7\xE3o">').concat(esc(e.morada), '</textarea></label>\n   <div class="row" style="grid-column:1/-1"><button type="submit">').concat(e.id ? "Guardar altera\xE7\xF5es" : "Acrescentar fra\xE7\xE3o", "</button>").concat(e.id ? '<button type="button" class="alt" data-act="cancfr">Cancelar</button><button type="button" class="alt" data-act="delfr">Apagar</button>' : "", '</div>\n  </form></section></div>\n  <section style="margin-top:36px"><h2>Dados do condom\xEDnio</h2><p class="note">Aparecem nos recibos, convocat\xF3rias e atas.</p>\n  <form id="infoForm" class="fields card">\n   <label class="f" style="grid-column:1/-1">Nome<input id="iNome" value="').concat(esc(I.nome), '"></label>\n   <label class="f" style="grid-column:span 2">Morada<input id="iMorada" value="').concat(esc(I.morada), '"></label>\n   <label class="f">C\xF3digo postal e localidade<input id="iCp" value="').concat(esc(I.cp), '"></label>\n   <label class="f">NIF do condom\xEDnio<input id="iNif" value="').concat(esc(I.nif), '" inputmode="numeric"></label>\n   <label class="f">Administrador<input id="iAdmin" value="').concat(esc(I.admin), '" placeholder="Nome de quem assina"></label>\n   <label class="f">IBAN para pagamentos<input id="iIban" value="').concat(esc(I.iban), '"></label>\n   <label class="f" style="grid-column:span 2">Local habitual das assembleias<input id="iLocal" value="').concat(esc(I.local), '" placeholder="Hall de entrada do pr\xE9dio"></label>\n   <div style="grid-column:1/-1"><button type="submit">Guardar dados</button></div>\n  </form></section>\n  <section id="copias" style="margin-top:36px"><h2>C\xF3pias de seguran\xE7a e exporta\xE7\xE3o</h2>\n  <p class="note" style="max-width:70ch">Tudo fica guardado online e n\xE3o se perde ao fechar a p\xE1gina: fra\xE7\xF5es, or\xE7amentos de todos os anos, quotas pagas e recibos, faturas e assembleias. Mesmo assim, conv\xE9m descarregar uma c\xF3pia de vez em quando, por exemplo depois de cada assembleia.</p>\n  <div class="card row"><button data-act="expjson">C\xF3pia de seguran\xE7a completa</button><button class="alt" data-act="expxlsx">Exportar para Excel</button><label class="btn alt" for="impIn" style="display:inline-flex;align-items:center;background:var(--card);color:var(--pri);border-color:var(--line);box-shadow:none">Repor uma c\xF3pia\u2026</label><input type="file" id="impIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"><span class="note">').concat(S.fr.length, " fra\xE7\xF5es \xB7 ").concat(Object.keys(S.orc).length, " or\xE7amentos \xB7 ").concat(Object.keys(S.pag).length, " pagamentos \xB7 ").concat(S.desp.length, " faturas \xB7 ").concat(S.reu.length, " assembleias</span></div></section>");
   }, vOrc2 = function() {
     const o = orc(), prev = S.orc[String(+S.ano - 1)];
     if (!o) return "<h2>Or\xE7amento de ".concat(esc(S.ano), '</h2><div class="card"><p>Ainda n\xE3o h\xE1 or\xE7amento para ').concat(esc(S.ano), ".").concat(S.rub.length ? " Vai come\xE7ar com as ".concat(S.rub.length, " rubricas, a zero.") : ' Dica: crie primeiro as <a href="#rubricas">rubricas</a>, e o or\xE7amento j\xE1 come\xE7a com elas todas.', '</p><div class="row"><button data-act="novoorc">Come\xE7ar or\xE7amento de ').concat(esc(S.ano), "</button>").concat(prev ? '<button class="alt" data-act="novoorc" data-copia="1">Copiar o de '.concat(esc(+S.ano - 1), " e ajustar</button>") : "", "</div></div>");
@@ -489,8 +496,8 @@ var _a, _b, _c;
     }
     const sel = new Set(pagantes(it).map((f) => f.id));
     const modo = ((_a2 = it.rateio) == null ? void 0 : _a2.modo) || "perm";
-    const tipos = [...new Set(S.fr.map((f) => f.tipo || "Habita\xE7\xE3o"))];
-    dl.innerHTML = "<h3>Quem paga \xAB".concat(esc(it.desc || "esta despesa"), '\xBB</h3>\n  <div class="row" style="margin-bottom:10px"><label class="row" style="gap:6px"><input type="radio" name="rm" value="perm"').concat(modo !== "igual" ? " checked" : "", ' style="width:20px;height:20px"> Por permilagem</label><label class="row" style="gap:6px"><input type="radio" name="rm" value="igual"').concat(modo === "igual" ? " checked" : "", ' style="width:20px;height:20px"> Partes iguais</label></div>\n  <div class="row" style="margin-bottom:10px"><button class="alt sm" data-d="todas">Todas</button>').concat(tipos.length > 1 ? tipos.map((t) => '<button class="alt sm" data-d="so" data-t="'.concat(esc(t), '">S\xF3 ').concat(esc(t.toLowerCase()), "</button>")).join("") : "", '</div>\n  <div class="pres" style="max-height:45vh;overflow:auto">').concat(frs().map((f) => '<label><input type="checkbox" data-rf="'.concat(esc(f.id), '"').concat(sel.has(f.id) ? " checked" : "", "> <span><b>").concat(esc(f.letra), "</b> ").concat(esc(f.nome || f.tipo || ""), ' <span class="note">').concat(esc(f.tipo || "Habita\xE7\xE3o"), " \xB7 ").concat(esc(f.permil), "\u2030</span></span></label>")).join(""), '</div>\n  <p class="note">Tire o visto a quem n\xE3o paga. O valor \xE9 repartido pelos restantes, na propor\xE7\xE3o das permilagens deles.</p>\n  <div class="row" style="margin-top:16px"><button data-d="ok">Guardar</button><button class="alt" data-d="x">Cancelar</button></div>');
+    const tipos = [...new Set(S.fr.flatMap(tiposDe))];
+    dl.innerHTML = "<h3>Quem paga \xAB".concat(esc(it.desc || "esta despesa"), '\xBB</h3>\n  <div class="row" style="margin-bottom:10px"><label class="row" style="gap:6px"><input type="radio" name="rm" value="perm"').concat(modo !== "igual" ? " checked" : "", ' style="width:20px;height:20px"> Por permilagem</label><label class="row" style="gap:6px"><input type="radio" name="rm" value="igual"').concat(modo === "igual" ? " checked" : "", ' style="width:20px;height:20px"> Partes iguais</label></div>\n  <div class="row" style="margin-bottom:10px"><button class="alt sm" data-d="todas">Todas</button>').concat(tipos.length > 1 ? tipos.map((t) => '<button class="alt sm" data-d="so" data-t="'.concat(esc(t), '">Quem tem ').concat(esc(t.toLowerCase()), "</button>")).join("") : "", '</div>\n  <div class="pres" style="max-height:45vh;overflow:auto">').concat(frs().map((f) => '<label><input type="checkbox" data-rf="'.concat(esc(f.id), '"').concat(sel.has(f.id) ? " checked" : "", "> <span><b>").concat(esc(f.letra), "</b> ").concat(esc(f.nome || tiposTxt(f)), ' <span class="note">').concat(esc(tiposTxt(f)), " \xB7 ").concat(esc(f.permil), "\u2030</span></span></label>")).join(""), '</div>\n  <p class="note">Tire o visto a quem n\xE3o paga. O valor \xE9 repartido pelos restantes, na propor\xE7\xE3o das permilagens deles.</p>\n  <div class="row" style="margin-top:16px"><button data-d="ok">Guardar</button><button class="alt" data-d="x">Cancelar</button></div>');
     dl.onclick = (ev) => {
       const d = ev.target.dataset.d;
       if (!d) return;
@@ -499,7 +506,7 @@ var _a, _b, _c;
       if (d === "todas") cbs.forEach((c) => c.checked = true);
       if (d === "so") cbs.forEach((c) => {
         const f = S.fr.find((x) => x.id === c.dataset.rf);
-        c.checked = (f.tipo || "Habita\xE7\xE3o") === ev.target.dataset.t;
+        c.checked = tiposDe(f).includes(ev.target.dataset.t);
       });
       if (d === "ok") {
         const ids = cbs.filter((c) => c.checked).map((c) => c.dataset.rf);
@@ -634,7 +641,7 @@ var _a, _b, _c;
     if (I.admin && /Admin/.test(papel)) doc.text(clean(I.admin), 150, y + 30.5, { align: "center" });
   }, grupos2 = function() {
     const m = /* @__PURE__ */ new Map();
-    const fs = frs().sort((a, b) => ((a.tipo || "Habita\xE7\xE3o") === "Habita\xE7\xE3o" ? 0 : 1) - ((b.tipo || "Habita\xE7\xE3o") === "Habita\xE7\xE3o" ? 0 : 1));
+    const fs = frs().sort((a, b) => (tiposDe(a).includes("Habita\xE7\xE3o") ? 0 : 1) - (tiposDe(b).includes("Habita\xE7\xE3o") ? 0 : 1));
     for (const f of fs) {
       if (!f.nome) continue;
       const k = f.nome.trim().toLowerCase() + "|" + (f.morada || "").trim().toLowerCase();
@@ -1010,7 +1017,7 @@ var _a, _b, _c;
     };
   };
   var vFracoes = vFracoes2, vOrc = vOrc2, vQuotas = vQuotas2, qrAT = qrAT2, memoriaForn = memoriaForn2, vRub = vRub2, perguntarRubricas = perguntarRubricas2, dlgAddLinha = dlgAddLinha2, vDesp = vDesp2, guardarDesp = guardarDesp2, dlgDesp = dlgDesp2, pdfContas = pdfContas2, vReu = vReu2, micToggle = micToggle2, micOff = micOff2, appendTxt = appendTxt2, parseLocal = parseLocal2, aplicarLocal = aplicarLocal2, dlgPag = dlgPag2, dlgRateio = dlgRateio2, dlgRateioObj = dlgRateioObj2, ataModelo = ataModelo2, novoPdf = novoPdf2, cab = cab2, rodape = rodape2, moradaPdf = moradaPdf2, txt = txt2, titulo = titulo2, assin = assin2, grupos = grupos2, pdfRecibo = pdfRecibo2, pdfOrc = pdfOrc2, pdfConv = pdfConv2, pdfAta = pdfAta2, ligarDb = ligarDb2, ligarDitado = ligarDitado2, ditadoBrowser = ditadoBrowser2, tmo2 = tmo22, login = login2;
-  const VERSAO = "4";
+  const VERSAO = "6";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r2 = (n) => Math.round((+n || 0) * 100) / 100;
@@ -1073,6 +1080,18 @@ var _a, _b, _c;
   };
   $("#banner").innerHTML = BANNER();
   $("#versao").textContent = VERSAO;
+  $("#hVer").textContent = "Vers\xE3o " + VERSAO;
+  $("#bVer").textContent = "v" + VERSAO;
+  {
+    const hd = document.querySelector("header");
+    const onSc = () => document.body.classList.toggle("compact", window.scrollY > hd.offsetHeight - 20);
+    addEventListener("scroll", onSc, { passive: true });
+    onSc();
+    $("#mini").onclick = (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  }
   let BANPNG = null;
   (() => {
     const W = 2480, H = 402, img = new Image();
@@ -1101,6 +1120,8 @@ var _a, _b, _c;
     return { sub, fcr, tot: sub + fcr };
   };
   const TIPOS = ["Habita\xE7\xE3o", "Garagem", "Loja", "Arrecada\xE7\xE3o", "Outra"];
+  const tiposDe = (f) => f.tipos && f.tipos.length ? f.tipos : [f.tipo || "Habita\xE7\xE3o"];
+  const tiposTxt = (f) => tiposDe(f).join(" + ");
   const pagantes = (i) => {
     const r = i.rateio || {};
     return r.fr && r.fr.length ? S.fr.filter((x) => r.fr.includes(x.id)) : S.fr;
@@ -1168,6 +1189,7 @@ var _a, _b, _c;
     $("#hNome").textContent = I.nome;
     $("#hMorada").textContent = I.morada + " \xB7 " + I.cp;
     $("#foot").textContent = I.nome + " \xB7 " + I.morada + " \xB7 " + I.cp;
+    $("#bNome").textContent = I.nome;
     const anos = /* @__PURE__ */ new Set([...Object.keys(S.orc), S.ano, String(yNow), String(yNow + 1)]);
     $("#ano").innerHTML = [...anos].sort().map((y) => "<option".concat(y === S.ano ? " selected" : "", ">").concat(esc(y), "</option>")).join("");
     if (!S.loaded) {
@@ -1372,7 +1394,7 @@ var _a, _b, _c;
     }
     const X = window.XLSX, wb = X.utils.book_new(), add = (n, rows) => X.utils.book_append_sheet(wb, X.utils.json_to_sheet(rows.length ? rows : [{}]), n);
     const fl = (id) => S.fr.find((f) => f.id === id) || {};
-    add("Fra\xE7\xF5es", frs().map((f) => ({ "Fra\xE7\xE3o": f.letra, "Andar": f.andar, "Tipo": f.tipo || "Habita\xE7\xE3o", "Permilagem": +f.permil, "Cond\xF3mino": f.nome, "NIF": f.nif, "Contacto": f.contacto, "Morada cartas": moradaDe(f).join(", ") })));
+    add("Fra\xE7\xF5es", frs().map((f) => ({ "Fra\xE7\xE3o": f.letra, "Andar": f.andar, "Tipo": tiposTxt(f), "Permilagem": +f.permil, "Cond\xF3mino": f.nome, "NIF": f.nif, "Contacto": f.contacto, "Morada cartas": moradaDe(f).join(", ") })));
     add("Rubricas", rubs().map((r) => ({ "Rubrica": r.nome, "Quem paga": rateioTxt(r) })));
     add("Or\xE7amentos", Object.values(S.orc).sort((a, b) => a.ano - b.ano).flatMap((o) => [...o.itens.map((i) => ({ "Ano": +o.ano, "Rubrica": i.desc, "Valor anual": +i.valor, "Quem paga": rateioTxt(i), "Estado": o.estado })), { "Ano": +o.ano, "Rubrica": "Fundo comum de reserva (".concat(o.fcr, "%)"), "Valor anual": r2(totals(o).fcr), "Quem paga": "", "Estado": o.estado }]));
     add("Quotas por fra\xE7\xE3o", Object.values(S.orc).sort((a, b) => a.ano - b.ano).flatMap((o) => frs().map((f) => {
@@ -1440,11 +1462,13 @@ var _a, _b, _c;
     if (e.target.id === "frForm") {
       const v = (id2) => $("#" + id2).value.trim();
       const id = ((_a2 = S.editFr) == null ? void 0 : _a2.id) || uid();
-      const f = { id, letra: v("fLetra"), andar: v("fAndar"), tipo: $("#fTipo").value, permil: num(v("fPermil")), nome: v("fNome"), nif: v("fNif"), contacto: v("fCont"), morada: $("#fMorada").value.trim() };
+      const f = { id, letra: v("fLetra"), andar: v("fAndar"), tipos: [...document.querySelectorAll("input[name=fTipo]:checked")].map((c) => c.value), permil: num(v("fPermil")), nome: v("fNome"), nif: v("fNif"), contacto: v("fCont"), morada: $("#fMorada").value.trim() };
       if (!f.letra || !f.permil) {
         toast("Indique a fra\xE7\xE3o e a permilagem.");
         return;
       }
+      if (!f.tipos.length) f.tipos = ["Habita\xE7\xE3o"];
+      f.tipo = f.tipos[0];
       S.editFr = null;
       put("fracoes/" + id, f);
       (_b2 = document.activeElement) == null ? void 0 : _b2.blur();
