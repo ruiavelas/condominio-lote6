@@ -1,10 +1,9 @@
-// Cole aqui o bloco firebaseConfig da consola do Firebase
-// (Definições do projeto > As suas apps > App Web > Configuração).
+// Configuração do Firebase do Condomínio do Lote 6
 window.FIREBASE_CONFIG = {
-  apiKey: "COLAR_AQUI",
-  authDomain: "COLAR_AQUI.firebaseapp.com",
-  projectId: "COLAR_AQUI",
-  storageBucket: "COLAR_AQUI.appspot.com",
-  messagingSenderId: "COLAR_AQUI",
-  appId: "COLAR_AQUI"
+  apiKey: "AIzaSyDQVLStfyWVoAqIn7zMj2Ygr4eVutt-dnE",
+  authDomain: "condominio-lote6.firebaseapp.com",
+  projectId: "condominio-lote6",
+  storageBucket: "condominio-lote6.firebasestorage.app",
+  messagingSenderId: "666322515359",
+  appId: "1:666322515359:web:b21716dcd4d4d4d38339aa"
 };
