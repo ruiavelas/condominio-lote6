@@ -70,6 +70,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .cell.pago{background:light-dark(#e3f3e8,#173524);color:var(--ok);border-color:var(--ok)}.cell.falta{background:transparent;color:var(--ink);border:1.5px dashed var(--line)}
 td.it input{border-color:transparent;background:transparent}td.it input:hover,td.it input:focus{border-color:var(--line);background:var(--card)}
 .pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--soft);color:var(--pri);font-family:Figtree,sans-serif;vertical-align:middle}
+dialog:not([open]){display:none}dialog.poly{display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:60;max-height:90vh;overflow:auto;margin:0}body.modal::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,20,40,.45);z-index:55}
 dialog{border:0;border-radius:20px;padding:24px;max-width:480px;width:92vw;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(10,20,40,.45)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;display:none;z-index:20;max-width:92vw}
 .list a{display:block;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);margin-bottom:8px;font-weight:600}.list a.on{outline:2px solid var(--pri)}
@@ -112,13 +113,52 @@ var __spreadValues = (a, b) => {
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 var _a, _b, _c;
 {
-  let vFracoes2 = function() {
+  let recalcAtivos2 = function() {
+    const m = {};
+    const anos = [...new Set(S.orcs.map((x) => x.ano))];
+    anos.forEach((a) => {
+      const l = orcsAno(a);
+      m[a] = l.find((x) => x.ativo) || l.find((x) => x.id === a) || l[0];
+    });
+    S.orc = m;
+  }, vFracoes2 = function() {
     const I = INFO(), pt = permTot(), e = S.editFr || {};
     const rows = frs().map((f) => "<tr><td><b>".concat(esc(f.letra), "</b></td><td>").concat(esc(f.andar), "</td><td>").concat(esc(tiposTxt(f)), '</td><td class="n">').concat(esc(f.permil), "\u2030</td><td>").concat(esc(f.nome), '</td><td class="note">').concat(esc(moradaDe(f).join(", ")), '</td><td><button class="alt sm" data-act="edfr" data-id="').concat(esc(f.id), '">Editar</button></td></tr>')).join("");
-    return '<div class="grid2"><section><h2>Fra\xE7\xF5es e cond\xF3minos</h2>\n  <p class="note">Soma das permilagens: <b class="'.concat(Math.abs(pt - 1e3) < 0.01 ? "good" : "warn", '">').concat(esc(+pt.toFixed(3)), "\u2030</b>").concat(Math.abs(pt - 1e3) < 0.01 ? " \u2014 certo." : " \u2014 deve dar 1000\u2030.", "</p>\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Andar</th><th>Tipo</th><th class="n">Permilagem</th><th>Cond\xF3mino</th><th>Morada para cartas</th><th></th></tr></thead><tbody>'.concat(rows, "</tbody></table></div>") : '<p class="card">Ainda n\xE3o h\xE1 fra\xE7\xF5es. Acrescente a primeira no quadro ao lado \u2014 fra\xE7\xE3o, andar, permilagem e o nome do cond\xF3mino.</p>', '\n  </section>\n  <section class="card"><h3>').concat(e.id ? "Editar fra\xE7\xE3o " + esc(e.letra) : "Nova fra\xE7\xE3o", '</h3>\n  <form id="frForm" class="fields">\n   <label class="f">Fra\xE7\xE3o<input id="fLetra" value="').concat(esc(e.letra), '" placeholder="A" required></label>\n   <label class="f">Andar<input id="fAndar" value="').concat(esc(e.andar), '" placeholder="R/C Esq."></label>\n   <div class="f" style="grid-column:1/-1">Tipo (pode escolher v\xE1rios)<div class="chips">').concat(TIPOS.map((t) => '<label><input type="checkbox" name="fTipo" value="'.concat(t, '"').concat((e.id ? tiposDe(e) : ["Habita\xE7\xE3o"]).includes(t) ? " checked" : "", "> ").concat(t, "</label>")).join(""), '</div></div>\n   <label class="f">Permilagem (\u2030)<input id="fPermil" inputmode="decimal" value="').concat(esc(e.permil), '" placeholder="125" required></label>\n   <label class="f" style="grid-column:1/-1">Cond\xF3mino<input id="fNome" value="').concat(esc(e.nome), '" placeholder="Nome completo"></label>\n   <label class="f">NIF<input id="fNif" value="').concat(esc(e.nif), '" inputmode="numeric"></label>\n   <label class="f">Telefone / e-mail<input id="fCont" value="').concat(esc(e.contacto), '"></label>\n   <label class="f" style="grid-column:1/-1">Morada para as cartas (se n\xE3o mora no pr\xE9dio)<textarea id="fMorada" rows="2" placeholder="Deixe vazio se mora na fra\xE7\xE3o">').concat(esc(e.morada), '</textarea></label>\n   <div class="row" style="grid-column:1/-1"><button type="submit">').concat(e.id ? "Guardar altera\xE7\xF5es" : "Acrescentar fra\xE7\xE3o", "</button>").concat(e.id ? '<button type="button" class="alt" data-act="cancfr">Cancelar</button><button type="button" class="alt" data-act="delfr">Apagar</button>' : "", '</div>\n  </form></section></div>\n  <section style="margin-top:36px"><h2>Dados do condom\xEDnio</h2><p class="note">Aparecem nos recibos, convocat\xF3rias e atas.</p>\n  <form id="infoForm" class="fields card">\n   <label class="f" style="grid-column:1/-1">Nome<input id="iNome" value="').concat(esc(I.nome), '"></label>\n   <label class="f" style="grid-column:span 2">Morada<input id="iMorada" value="').concat(esc(I.morada), '"></label>\n   <label class="f">C\xF3digo postal e localidade<input id="iCp" value="').concat(esc(I.cp), '"></label>\n   <label class="f">NIF do condom\xEDnio<input id="iNif" value="').concat(esc(I.nif), '" inputmode="numeric"></label>\n   <label class="f">Administrador<input id="iAdmin" value="').concat(esc(I.admin), '" placeholder="Nome de quem assina"></label>\n   <label class="f">IBAN para pagamentos<input id="iIban" value="').concat(esc(I.iban), '"></label>\n   <label class="f" style="grid-column:span 2">Local habitual das assembleias<input id="iLocal" value="').concat(esc(I.local), '" placeholder="Hall de entrada do pr\xE9dio"></label>\n   <div style="grid-column:1/-1"><button type="submit">Guardar dados</button></div>\n  </form></section>\n  <section id="copias" style="margin-top:36px"><h2>C\xF3pias de seguran\xE7a e exporta\xE7\xE3o</h2>\n  <p class="note" style="max-width:70ch">Tudo fica guardado online e n\xE3o se perde ao fechar a p\xE1gina: fra\xE7\xF5es, or\xE7amentos de todos os anos, quotas pagas e recibos, faturas e assembleias. Mesmo assim, conv\xE9m descarregar uma c\xF3pia de vez em quando, por exemplo depois de cada assembleia.</p>\n  <div class="card row"><button data-act="expjson">C\xF3pia de seguran\xE7a completa</button><button class="alt" data-act="expxlsx">Exportar para Excel</button><label class="btn alt" for="impIn" style="display:inline-flex;align-items:center;background:var(--card);color:var(--pri);border-color:var(--line);box-shadow:none">Repor uma c\xF3pia\u2026</label><input type="file" id="impIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"><span class="note">').concat(S.fr.length, " fra\xE7\xF5es \xB7 ").concat(Object.keys(S.orc).length, " or\xE7amentos \xB7 ").concat(Object.keys(S.pag).length, " pagamentos \xB7 ").concat(S.desp.length, " faturas \xB7 ").concat(S.reu.length, " assembleias</span></div></section>");
+    return '<div class="grid2"><section><h2>Fra\xE7\xF5es e cond\xF3minos</h2>\n  <p class="note">Soma das permilagens: <b class="'.concat(Math.abs(pt - 1e3) < 0.01 ? "good" : "warn", '">').concat(esc(+pt.toFixed(3)), "\u2030</b>").concat(Math.abs(pt - 1e3) < 0.01 ? " \u2014 certo." : " \u2014 deve dar 1000\u2030.", "</p>\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Andar</th><th>Tipo</th><th class="n">Permilagem</th><th>Cond\xF3mino</th><th>Morada para cartas</th><th></th></tr></thead><tbody>'.concat(rows, "</tbody></table></div>") : '<p class="card">Ainda n\xE3o h\xE1 fra\xE7\xF5es. Acrescente a primeira no quadro ao lado \u2014 fra\xE7\xE3o, andar, permilagem e o nome do cond\xF3mino.</p>', '\n  </section>\n  <section class="card"><h3>').concat(e.id ? "Editar fra\xE7\xE3o " + esc(e.letra) : "Nova fra\xE7\xE3o", '</h3>\n  <form id="frForm" class="fields">\n   <label class="f">Fra\xE7\xE3o<input id="fLetra" value="').concat(esc(e.letra), '" placeholder="A" required></label>\n   <label class="f">Andar<input id="fAndar" value="').concat(esc(e.andar), '" placeholder="R/C Esq."></label>\n   <div class="f" style="grid-column:1/-1">Tipo (pode escolher v\xE1rios)<div class="chips">').concat(TIPOS.map((t) => '<label><input type="checkbox" name="fTipo" value="'.concat(t, '"').concat((e.id ? tiposDe(e) : ["Habita\xE7\xE3o"]).includes(t) ? " checked" : "", "> ").concat(t, "</label>")).join(""), '</div></div>\n   <label class="f">Permilagem (\u2030)<input id="fPermil" inputmode="decimal" value="').concat(esc(e.permil), '" placeholder="125" required></label>\n   <label class="f" style="grid-column:1/-1">Cond\xF3mino<input id="fNome" value="').concat(esc(e.nome), '" placeholder="Nome completo"></label>\n   <label class="f">NIF<input id="fNif" value="').concat(esc(e.nif), '" inputmode="numeric"></label>\n   <label class="f">Telefone / e-mail<input id="fCont" value="').concat(esc(e.contacto), '"></label>\n   <label class="f" style="grid-column:1/-1">Morada para as cartas (se n\xE3o mora no pr\xE9dio)<textarea id="fMorada" rows="2" placeholder="Deixe vazio se mora na fra\xE7\xE3o">').concat(esc(e.morada), '</textarea></label>\n   <div class="row" style="grid-column:1/-1"><button type="submit">').concat(e.id ? "Guardar altera\xE7\xF5es" : "Acrescentar fra\xE7\xE3o", "</button>").concat(e.id ? '<button type="button" class="alt" data-act="cancfr">Cancelar</button><button type="button" class="alt" data-act="delfr">Apagar</button>' : "", '</div>\n  </form></section></div>\n  <section style="margin-top:36px"><h2>Dados do condom\xEDnio</h2><p class="note">Aparecem nos recibos, convocat\xF3rias e atas.</p>\n  <form id="infoForm" class="fields card">\n   <label class="f" style="grid-column:1/-1">Nome<input id="iNome" value="').concat(esc(I.nome), '"></label>\n   <label class="f" style="grid-column:span 2">Morada<input id="iMorada" value="').concat(esc(I.morada), '"></label>\n   <label class="f">C\xF3digo postal e localidade<input id="iCp" value="').concat(esc(I.cp), '"></label>\n   <label class="f">NIF do condom\xEDnio<input id="iNif" value="').concat(esc(I.nif), '" inputmode="numeric"></label>\n   <label class="f">Administrador<input id="iAdmin" value="').concat(esc(I.admin), '" placeholder="Nome de quem assina"></label>\n   <label class="f">IBAN para pagamentos<input id="iIban" value="').concat(esc(I.iban), '"></label>\n   <label class="f" style="grid-column:span 2">Local habitual das assembleias<input id="iLocal" value="').concat(esc(I.local), '" placeholder="Hall de entrada do pr\xE9dio"></label>\n   <div style="grid-column:1/-1"><button type="submit">Guardar dados</button></div>\n  </form></section>\n  <section id="copias" style="margin-top:36px"><h2>C\xF3pias de seguran\xE7a e exporta\xE7\xE3o</h2>\n  <p class="note" style="max-width:70ch">Tudo fica guardado online e n\xE3o se perde ao fechar a p\xE1gina: fra\xE7\xF5es, or\xE7amentos de todos os anos, quotas pagas e recibos, faturas e assembleias. Mesmo assim, conv\xE9m descarregar uma c\xF3pia de vez em quando, por exemplo depois de cada assembleia.</p>\n  <div class="card row"><button data-act="expjson">C\xF3pia de seguran\xE7a completa</button><button class="alt" data-act="expxlsx">Exportar para Excel</button><label class="btn alt" for="impIn" style="display:inline-flex;align-items:center;background:var(--card);color:var(--pri);border-color:var(--line);box-shadow:none">Repor uma c\xF3pia\u2026</label><input type="file" id="impIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"><span class="note">').concat(S.fr.length, " fra\xE7\xF5es \xB7 ").concat(S.orcs.length, " or\xE7amentos \xB7 ").concat(Object.keys(S.pag).length, " pagamentos \xB7 ").concat(S.desp.length, " faturas \xB7 ").concat(S.reu.length, " assembleias</span></div></section>");
+  }, dlgNovoOrc2 = function() {
+    const dl = $("#dlg"), todos = [...S.orcs].sort((a, b) => String(b.ano).localeCompare(String(a.ano)) || (a.criado || 0) - (b.criado || 0)), n = orcsAno(S.ano).length;
+    dl.innerHTML = "<h3>Novo or\xE7amento para ".concat(esc(S.ano), '</h3><div class="fields" style="grid-template-columns:minmax(0,1fr)">\n  <label class="f">Nome<input id="noNome" value="').concat(esc(n ? "Or\xE7amento " + (n + 1) + " de " + S.ano : "Or\xE7amento de " + S.ano), '"></label>\n  <label class="f">Come\xE7ar com<select id="noBase"><option value="rub">').concat(S.rub.length ? "As " + S.rub.length + " rubricas, a zero" : "Vazio (ainda n\xE3o h\xE1 rubricas)", "</option>").concat(todos.map((o) => '<option value="'.concat(esc(o.id), '">C\xF3pia de \xAB').concat(esc(o.nome), "\xBB (").concat(esc(o.ano), ")</option>")).join(""), '</select></label></div>\n  <div class="row" style="margin-top:16px"><button data-d="ok">Criar</button><button class="alt" data-d="x">Cancelar</button></div>');
+    dl.onclick = (ev) => {
+      var _a2, _b2, _c2, _d;
+      const k = ev.target.dataset.d;
+      if (!k) return;
+      dl.close();
+      if (k !== "ok") return;
+      const base = $("#noBase").value, src = S.orcs.find((x) => x.id === base), prev = S.orc[String(+S.ano - 1)];
+      const o = {
+        id: orcsAno(S.ano).length ? uid() : S.ano,
+        ano: S.ano,
+        nome: $("#noNome").value.trim() || "Or\xE7amento de " + S.ano,
+        criado: Date.now(),
+        ativo: !orcsAno(S.ano).length,
+        itens: src ? src.itens.map((i) => __spreadProps(__spreadValues({}, i), { id: uid() })) : rubs().map((r) => itemDeRub(r, 0)),
+        fcr: (_b2 = (_a2 = src || prev) == null ? void 0 : _a2.fcr) != null ? _b2 : 10,
+        per: (_d = (_c2 = src || prev) == null ? void 0 : _c2.per) != null ? _d : 12,
+        estado: "rascunho"
+      };
+      S.orcs.push(o);
+      recalcAtivos2();
+      S.selOrc = o.id;
+      saveOrc(o);
+      render(true);
+    };
+    dl.showModal();
+  }, listaOrc2 = function(o) {
+    const anos = [...new Set(S.orcs.map((x) => x.ano))].sort().reverse();
+    return '<div class="card" style="margin-bottom:22px;padding:16px 18px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Or\xE7amentos</h3><button class="sm" data-act="novoorc">+ Novo or\xE7amento</button></div>\n  '.concat(anos.map((a) => '<div style="margin-top:12px"><div class="note" style="font-weight:600">'.concat(esc(a), '</div><div class="row" style="margin-top:6px">').concat(orcsAno(a).map((x) => '<button class="sm '.concat(x === o ? "" : "alt", '" ').concat(a === S.ano ? 'data-act="abrirorc" data-id="'.concat(esc(x.id), '"') : 'data-act="anoorc" data-ano="'.concat(esc(a), '" data-id="').concat(esc(x.id), '"'), ">").concat(esc(x.nome)).concat(x === S.orc[a] ? " \xB7 em uso" : "", " \xB7 ").concat(eur(totals(x).tot), "</button>")).join(""), "</div></div>")).join("") || '<p class="note">Ainda n\xE3o h\xE1 or\xE7amentos.</p>', "</div>");
   }, vOrc2 = function() {
-    const o = orc(), prev = S.orc[String(+S.ano - 1)];
-    if (!o) return "<h2>Or\xE7amento de ".concat(esc(S.ano), '</h2><div class="card"><p>Ainda n\xE3o h\xE1 or\xE7amento para ').concat(esc(S.ano), ".").concat(S.rub.length ? " Vai come\xE7ar com as ".concat(S.rub.length, " rubricas, a zero.") : ' Dica: crie primeiro as <a href="#rubricas">rubricas</a>, e o or\xE7amento j\xE1 come\xE7a com elas todas.', '</p><div class="row"><button data-act="novoorc">Come\xE7ar or\xE7amento de ').concat(esc(S.ano), "</button>").concat(prev ? '<button class="alt" data-act="novoorc" data-copia="1">Copiar o de '.concat(esc(+S.ano - 1), " e ajustar</button>") : "", "</div></div>");
+    const o = orcEd(), prev = S.orc[String(+S.ano - 1)];
+    if (!o) return listaOrc2(null) + "<h2>Or\xE7amento de ".concat(esc(S.ano), '</h2><div class="card"><p>Ainda n\xE3o h\xE1 or\xE7amento para ').concat(esc(S.ano), ".").concat(S.rub.length ? " Vai come\xE7ar com as ".concat(S.rub.length, " rubricas, a zero.") : ' Dica: crie primeiro as <a href="#rubricas">rubricas</a>, e o or\xE7amento j\xE1 come\xE7a com elas todas.', '</p><div class="row"><button data-act="novoorc">Come\xE7ar or\xE7amento de ').concat(esc(S.ano), "</button></div></div>");
     const t = totals(o), pt = permTot();
     const itens = (o.itens || []).map((i) => '<tr><td class="it"><input data-it="'.concat(esc(i.id), '" data-k="desc" value="').concat(esc(i.desc), '" aria-label="Descri\xE7\xE3o"></td><td class="it n" style="width:150px"><input data-it="').concat(esc(i.id), '" data-k="valor" value="').concat(esc(String(r2(i.valor)).replace(".", ",")), '" inputmode="decimal" style="text-align:right" aria-label="Valor anual"></td><td><button class="alt sm rat" data-act="rat" data-id="').concat(esc(i.id), '">').concat(esc(rateioTxt(i)), '</button></td><td style="width:50px"><button class="alt sm" data-act="delit" data-id="').concat(esc(i.id), '" aria-label="Apagar linha">\u2715</button></td></tr>')).join("");
     const per = +o.per || 12;
@@ -126,7 +166,8 @@ var _a, _b, _c;
       const q = quota(o, f);
       return "<tr><td><b>".concat(esc(f.letra), "</b> ").concat(esc(f.andar), "</td><td>").concat(esc(f.nome), '</td><td class="n">').concat(esc(f.permil), '\u2030</td><td class="n">').concat(eur(q.anual), '</td><td class="n"><b>').concat(eur(q.per), "</b></td></tr>");
     }).join("");
-    return '<div class="row" style="justify-content:space-between"><h2>Or\xE7amento de '.concat(esc(S.ano), ' <span class="pill">').concat(o.estado === "aprovado" ? "Aprovado em assembleia" : "Rascunho", '</span></h2>\n  <div class="row"><button class="alt" data-act="estado">').concat(o.estado === "aprovado" ? "Voltar a rascunho" : "Marcar como aprovado", '</button><button data-act="pdforc">Descarregar PDF</button></div></div>\n  <div class="grid2"><section>\n   <div class="card dita"><h3>Diga ou escreva o que entra no or\xE7amento</h3>\n   <p class="note">Por exemplo: \xABlimpeza 80 euros por m\xEAs, eletricidade 600, seguro do pr\xE9dio 450, tira a manuten\xE7\xE3o do elevador\xBB. ').concat(S.dict ? "Carregue em \xABDitar\xBB e fale; carregue outra vez para parar." : "Para ditar: no telem\xF3vel, o microfone do teclado; no Mac, carregue duas vezes na tecla fn.", '</p>\n   <textarea id="dita" placeholder="Escreva ou dite aqui\u2026"></textarea>\n   <div class="row" style="margin-top:10px">').concat(S.dict ? '<button class="alt mic" data-act="mic" data-alvo="dita">Ditar</button>' : "", '<button data-act="interp" id="btnInterp">P\xF4r no or\xE7amento</button><span class="note" id="interpMsg"></span></div></div>\n   <h3 style="margin-top:26px">Despesas previstas (valores anuais)</h3>\n   <p class="note" style="margin-top:-4px">Em \xABQuem paga\xBB escolhe que fra\xE7\xF5es pagam cada despesa (por exemplo, as garagens n\xE3o pagam o elevador) e se \xE9 por permilagem ou em partes iguais.</p>\n   <div class="scroll"><table class="stack"><thead><tr><th style="width:46%">Descri\xE7\xE3o</th><th class="n">Valor anual</th><th>Quem paga</th><th></th></tr></thead><tbody>').concat(itens || '<tr><td colspan="4" class="note">Sem linhas. Dite acima ou acrescente uma linha.</td></tr>', '</tbody></table></div>\n   <button class="alt sm" data-act="addit" style="margin-top:10px">+ Acrescentar linha</button>\n  </section>\n  <aside class="card"><span class="note">Total anual a pagar pelos cond\xF3minos</span><div class="big">').concat(eur(t.tot), '</div>\n   <table style="margin-top:12px"><tr><td>Despesas</td><td class="n">').concat(eur(t.sub), '</td></tr>\n   <tr><td><label class="row" style="gap:6px">Fundo comum de reserva <input id="oFcr" value="').concat(esc(o.fcr), '" inputmode="decimal" style="width:64px"> %</label></td><td class="n">').concat(eur(t.fcr), '</td></tr>\n   <tr><td><b>Total</b></td><td class="n"><b>').concat(eur(t.tot), '</b></td></tr></table>\n   <p class="note">').concat(+o.fcr < 10 ? '<span class="warn">A lei exige pelo menos 10% para o fundo comum de reserva.</span>' : "O fundo comum de reserva tem de ser pelo menos 10%.", '</p>\n   <label class="f">Pagamento das quotas<select id="oPer">').concat(Object.entries(PERS).sort((a, b) => b[0] - a[0]).map(([k, v]) => '<option value="'.concat(k, '"').concat(+k === per ? " selected" : "", ">").concat(v, "</option>")).join(""), '</select></label>\n  </aside></div>\n  <section style="margin-top:36px"><h2>Quanto paga cada fra\xE7\xE3o</h2>\n  ').concat(Math.abs(pt - 1e3) > 0.01 ? '<p class="warn">As permilagens somam '.concat(esc(+pt.toFixed(3)), "\u2030 em vez de 1000\u2030 \u2014 reveja as fra\xE7\xF5es.</p>") : "", "\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Cond\xF3mino</th><th class="n">Permilagem</th><th class="n">Por ano</th><th class="n">'.concat(PERS[per], "</th></tr></thead><tbody>").concat(mapa, "</tbody></table></div>") : '<p class="card">Registe as fra\xE7\xF5es para ver as quotas.</p>', "\n  </section>");
+    const ativo = o === orc();
+    return listaOrc2(o) + '<div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:18px"><div><input id="oNome" value="'.concat(esc(o.nome), '" aria-label="Nome do or\xE7amento" style="font:800 clamp(24px,3.6vw,32px) Outfit,Figtree,sans-serif;border-color:transparent;background:transparent;padding:2px 6px;margin-left:-6px;max-width:100%"><div class="row" style="gap:8px;margin-top:4px"><span class="pill">').concat(o.estado === "aprovado" ? "Aprovado em assembleia" : "Rascunho", "</span>").concat(ativo ? '<span class="pill" style="color:var(--ok)">Em uso nas quotas de ' + esc(S.ano) + "</span>" : '<button class="alt sm" data-act="ativarorc">Usar este nas quotas</button>', '</div></div>\n  <div class="row"><button class="alt" data-act="rubfalta">Atualizar a partir das rubricas</button><button class="alt" data-act="delorc">Apagar or\xE7amento</button><button class="alt" data-act="estado">').concat(o.estado === "aprovado" ? "Voltar a rascunho" : "Marcar como aprovado", '</button><button data-act="pdforc">Descarregar PDF</button></div></div>\n  <div class="grid2"><section>\n   <div class="card dita"><h3>Diga ou escreva o que entra no or\xE7amento</h3>\n   <p class="note">Por exemplo: \xABlimpeza 80 euros por m\xEAs, eletricidade 600, seguro do pr\xE9dio 450, tira a manuten\xE7\xE3o do elevador\xBB. ').concat(S.dict ? "Carregue em \xABDitar\xBB e fale; carregue outra vez para parar." : "Para ditar: no telem\xF3vel, o microfone do teclado; no Mac, carregue duas vezes na tecla fn.", '</p>\n   <textarea id="dita" placeholder="Escreva ou dite aqui\u2026"></textarea>\n   <div class="row" style="margin-top:10px">').concat(S.dict ? '<button class="alt mic" data-act="mic" data-alvo="dita">Ditar</button>' : "", '<button data-act="interp" id="btnInterp">P\xF4r no or\xE7amento</button><span class="note" id="interpMsg"></span></div></div>\n   <h3 style="margin-top:26px">Despesas previstas (valores anuais)</h3>\n   <p class="note" style="margin-top:-4px">Em \xABQuem paga\xBB escolhe que fra\xE7\xF5es pagam cada despesa (por exemplo, as garagens n\xE3o pagam o elevador) e se \xE9 por permilagem ou em partes iguais.</p>\n   <div class="scroll"><table class="stack"><thead><tr><th style="width:46%">Descri\xE7\xE3o</th><th class="n">Valor anual</th><th>Quem paga</th><th></th></tr></thead><tbody>').concat(itens || '<tr><td colspan="4" class="note">Sem linhas. Dite acima ou acrescente uma linha.</td></tr>', '</tbody></table></div>\n   <button class="alt sm" data-act="addit" style="margin-top:10px">+ Acrescentar linha</button>\n  </section>\n  <aside class="card"><span class="note">Total anual a pagar pelos cond\xF3minos</span><div class="big">').concat(eur(t.tot), '</div>\n   <table style="margin-top:12px"><tr><td>Despesas</td><td class="n">').concat(eur(t.sub), '</td></tr>\n   <tr><td><label class="row" style="gap:6px">Fundo comum de reserva <input id="oFcr" value="').concat(esc(o.fcr), '" inputmode="decimal" style="width:64px"> %</label></td><td class="n">').concat(eur(t.fcr), '</td></tr>\n   <tr><td><b>Total</b></td><td class="n"><b>').concat(eur(t.tot), '</b></td></tr></table>\n   <p class="note">').concat(+o.fcr < 10 ? '<span class="warn">A lei exige pelo menos 10% para o fundo comum de reserva.</span>' : "O fundo comum de reserva tem de ser pelo menos 10%.", '</p>\n   <label class="f">Pagamento das quotas<select id="oPer">').concat(Object.entries(PERS).sort((a, b) => b[0] - a[0]).map(([k, v]) => '<option value="'.concat(k, '"').concat(+k === per ? " selected" : "", ">").concat(v, "</option>")).join(""), '</select></label>\n  </aside></div>\n  <section style="margin-top:36px"><h2>Quanto paga cada fra\xE7\xE3o</h2>\n  ').concat(Math.abs(pt - 1e3) > 0.01 ? '<p class="warn">As permilagens somam '.concat(esc(+pt.toFixed(3)), "\u2030 em vez de 1000\u2030 \u2014 reveja as fra\xE7\xF5es.</p>") : "", "\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Cond\xF3mino</th><th class="n">Permilagem</th><th class="n">Por ano</th><th class="n">'.concat(PERS[per], "</th></tr></thead><tbody>").concat(mapa, "</tbody></table></div>") : '<p class="card">Registe as fra\xE7\xF5es para ver as quotas.</p>', "\n  </section>");
   }, vQuotas2 = function() {
     const o = orc();
     if (!o) return "<h2>Quotas de ".concat(esc(S.ano), '</h2><p class="card">Primeiro fa\xE7a o or\xE7amento de ').concat(esc(S.ano), ' \u2014 as quotas saem da\xED. <a href="#orcamento">Ir para o or\xE7amento</a></p>');
@@ -172,21 +213,37 @@ var _a, _b, _c;
       return;
     }
     const dl = $("#dlg");
-    dl.innerHTML = '<h3>Rubricas por confirmar</h3><p class="note">Estas linhas n\xE3o correspondem exatamente a nenhuma rubrica. Escolha a rubrica certa ou crie uma nova.</p>\n  '.concat(pend.map((p, k) => {
-      const sug = rubParecidas(p.desc).filter((r) => !o.itens.some((i) => i.rub === r.id));
-      return '<div class="f" style="margin:12px 0"><span>\xAB'.concat(esc(p.desc), "\xBB \u2014 ").concat(eur(p.valor), '</span><select data-pk="').concat(k, '">').concat(sug.map((r) => '<option value="'.concat(esc(r.id), '">Usar \xAB').concat(esc(r.nome), "\xBB</option>")).join(""), '<option value="__novo">Criar rubrica nova \xAB').concat(esc(cap(p.desc)), "\xBB</option>").concat(rubs().filter((r) => !sug.includes(r) && !o.itens.some((i) => i.rub === r.id)).map((r) => '<option value="'.concat(esc(r.id), '">Usar \xAB').concat(esc(r.nome), "\xBB</option>")).join(""), '<option value="__nao">N\xE3o incluir</option></select></div>');
-    }).join(""), '\n  <div class="row" style="margin-top:12px"><button data-d="ok">Confirmar</button><button class="alt" data-d="x">Cancelar estas linhas</button></div>');
+    const opcoes = (p) => {
+      const sugR = rubParecidas(p.desc);
+      const itSem = o.itens.filter((i) => !i.rub && !S.rub.some((r) => norm(r.nome) === norm(i.desc)));
+      const sugI = itSem.filter((i) => i.id === p.sugIt || rubParecidas(p.desc).length === 0 && chave(i.desc).some((w) => chave(p.desc).some((x) => x.slice(0, 5) === w.slice(0, 5))));
+      const out = [];
+      sugR.forEach((r) => out.push(["r:".concat(r.id), "Usar a rubrica \xAB".concat(r.nome, "\xBB")]));
+      sugI.forEach((i) => out.push(["i:".concat(i.id), "Usar a linha \xAB".concat(i.desc, "\xBB")]));
+      out.push(["__novo", "Criar rubrica nova \xAB".concat(cap(p.desc), "\xBB")]);
+      rubs().filter((r) => !sugR.includes(r)).forEach((r) => out.push(["r:".concat(r.id), "Usar a rubrica \xAB".concat(r.nome, "\xBB")]));
+      out.push(["__nao", "N\xE3o incluir"]);
+      return out;
+    };
+    dl.innerHTML = '<h3>Confirmar rubricas</h3><p class="note">Estas linhas n\xE3o t\xEAm exatamente o nome de uma rubrica. Escolha a rubrica certa ou crie uma nova.</p>\n  '.concat(pend.map((p, k) => '<div class="f" style="margin:12px 0"><span>Disse \xAB'.concat(esc(p.desc), "\xBB \u2014 ").concat(eur(p.valor), '</span><select data-pk="').concat(k, '">').concat(opcoes(p).map(([v, t]) => '<option value="'.concat(esc(v), '">').concat(esc(t), "</option>")).join(""), "</select></div>")).join(""), '\n  <div class="row" style="margin-top:12px"><button data-d="ok">Confirmar</button><button class="alt" data-d="x">Cancelar estas linhas</button></div>');
     dl.onclick = (ev) => {
       const k = ev.target.dataset.d;
       if (!k) return;
       if (k === "ok") dl.querySelectorAll("[data-pk]").forEach((sel) => {
         const p = pend[+sel.dataset.pk], v = sel.value;
         if (v === "__nao") return;
-        const r = v === "__novo" ? novaRub(p.desc) : S.rub.find((x) => x.id === v);
+        if (v.startsWith("i:")) {
+          const it = o.itens.find((i) => i.id === v.slice(2));
+          if (it) it.valor = p.valor;
+          return;
+        }
+        const r = v === "__novo" ? novaRub(p.desc) : S.rub.find((x) => x.id === v.slice(2));
         if (!r) return;
-        const ex = o.itens.find((i) => i.rub === r.id);
-        if (ex) ex.valor = p.valor;
-        else o.itens.push(itemDeRub(r, p.valor));
+        const ex = o.itens.find((i) => i.rub === r.id || norm(i.desc) === norm(r.nome));
+        if (ex) {
+          ex.valor = p.valor;
+          ex.rub = r.id;
+        } else o.itens.push(itemDeRub(r, p.valor));
       });
       dl.close();
       saveOrc(o);
@@ -195,7 +252,7 @@ var _a, _b, _c;
     };
     dl.showModal();
   }, dlgAddLinha2 = function() {
-    const o = orc(), dl = $("#dlg"), livres = rubs().filter((r) => !o.itens.some((i) => i.rub === r.id));
+    const o = orcEd(), dl = $("#dlg"), livres = rubs().filter((r) => !o.itens.some((i) => i.rub === r.id));
     dl.innerHTML = '<h3>Acrescentar linha</h3><div class="fields" style="grid-template-columns:minmax(0,1fr)"><label class="f">Rubrica<select id="alRub">'.concat(livres.map((r) => '<option value="'.concat(esc(r.id), '">').concat(esc(r.nome), "</option>")).join(""), '<option value="__novo">+ Rubrica nova\u2026</option></select></label>\n  <label class="f" id="alNovaL" ').concat(livres.length ? "hidden" : "", '>Nome da rubrica nova<input id="alNova"></label><label class="f">Valor anual (\u20AC)<input id="alVal" inputmode="decimal" placeholder="0,00"></label></div>\n  <div class="row" style="margin-top:16px"><button data-d="ok">Acrescentar</button><button class="alt" data-d="x">Cancelar</button></div>');
     if (!livres.length) $("#alRub").value = "__novo";
     $("#alRub").onchange = (e) => {
@@ -403,10 +460,10 @@ var _a, _b, _c;
     if (micAlvo === "notas") ta.dispatchEvent(new Event("change", { bubbles: true }));
   }, parseLocal2 = function(txt3) {
     const out = [];
-    const re = /([^\d\n;]+?)\s*(?:de|:|-|=)?\s*(\d[\d.\s]*(?:,\d{1,2})?)\s*(?:€|euros?)?(\s*(?:por|ao|\/|à)\s*m[eê]s|\s*mensa(?:l|is))?/gi;
+    const re = /([^\d\n;]+?)(?:\s+de\s+|\s*[:=-]\s*|\s+)(\d[\d.\s]*(?:,\d{1,2})?)\s*(?:€|euros?)?(\s*(?:por|ao|\/|à)\s*m[eê]s|\s*mensa(?:l|is))?/gi;
     let m;
     while (m = re.exec(txt3)) {
-      let d = m[1].replace(/^[\s,.;e]+|^(mais|e)\s+/gi, "").replace(/[\s,]+$/, "").trim();
+      let d = m[1].replace(/^[\s,.;]+/, "").replace(/^(mais|e)\s+/i, "").replace(/[\s,]+$/, "").trim();
       if (!d) continue;
       let v = num(m[2]);
       if (m[3]) v *= 12;
@@ -428,9 +485,10 @@ var _a, _b, _c;
     for (const p of parseLocal2(txt3)) {
       const desc = p.desc.replace(/^(altera|alterar|muda|mudar|passa|poe|põe|pôr|mete)\s+(a|o|as|os)?\s*/i, "").replace(/\s+(passa\s+)?(para|a)$/i, "").trim();
       const it = procura(o, desc);
-      if (it) {
-        it.valor = p.valor;
-        alt.push(it.desc);
+      const exIt = o.itens.find((i) => norm(i.desc) === norm(desc));
+      if (exIt) {
+        exIt.valor = p.valor;
+        alt.push(exIt.desc);
         n++;
         continue;
       }
@@ -440,7 +498,7 @@ var _a, _b, _c;
         add.push(ex.nome);
         n++;
       } else {
-        pend.push({ desc, valor: p.valor });
+        pend.push({ desc, valor: p.valor, sugIt: it ? it.id : "" });
         n++;
       }
     }
@@ -485,7 +543,7 @@ var _a, _b, _c;
     };
     dl.showModal();
   }, dlgRateio2 = function(id) {
-    const o = orc(), it = o.itens.find((x) => x.id === id);
+    const o = orcEd(), it = o.itens.find((x) => x.id === id);
     if (it) dlgRateioObj2(it, () => saveOrc(o));
   }, dlgRateioObj2 = function(it, gravar) {
     var _a2;
@@ -713,7 +771,7 @@ var _a, _b, _c;
     assin2(doc, 160, "O Administrador");
     guardar(doc, "Recibo ".concat(p.n.replace("/", "-"), " fracao ").concat(f.letra, ".pdf"));
   }, pdfOrc2 = function() {
-    const o = orc(), doc = novoPdf2();
+    const o = tab() === "orcamento" ? orcEd() : orc(), doc = novoPdf2();
     if (!doc || !o) return;
     const t = totals(o), per = +o.per || 12;
     cab2(doc);
@@ -903,12 +961,11 @@ var _a, _b, _c;
       ready();
     }, err);
     db.collection("orcamentos").onSnapshot((s) => {
-      const o = {};
-      s.docs.forEach((d) => {
-        const v = d.data();
-        o[v.ano || d.id] = __spreadProps(__spreadValues({}, v), { itens: (v.itens || []).map((i) => __spreadValues({}, i)) });
+      S.orcs = s.docs.map((d) => {
+        const v = d.data(), ano = v.ano || d.id;
+        return __spreadProps(__spreadValues({}, v), { id: v.id || d.id, ano, nome: v.nome || "Or\xE7amento de " + ano, itens: (v.itens || []).map((i) => __spreadValues({}, i)) });
       });
-      S.orc = o;
+      recalcAtivos2();
       ready();
     }, err);
     db.collection("pagamentos").onSnapshot((s) => {
@@ -1016,8 +1073,8 @@ var _a, _b, _c;
       }
     };
   };
-  var vFracoes = vFracoes2, vOrc = vOrc2, vQuotas = vQuotas2, qrAT = qrAT2, memoriaForn = memoriaForn2, vRub = vRub2, perguntarRubricas = perguntarRubricas2, dlgAddLinha = dlgAddLinha2, vDesp = vDesp2, guardarDesp = guardarDesp2, dlgDesp = dlgDesp2, pdfContas = pdfContas2, vReu = vReu2, micToggle = micToggle2, micOff = micOff2, appendTxt = appendTxt2, parseLocal = parseLocal2, aplicarLocal = aplicarLocal2, dlgPag = dlgPag2, dlgRateio = dlgRateio2, dlgRateioObj = dlgRateioObj2, ataModelo = ataModelo2, novoPdf = novoPdf2, cab = cab2, rodape = rodape2, moradaPdf = moradaPdf2, txt = txt2, titulo = titulo2, assin = assin2, grupos = grupos2, pdfRecibo = pdfRecibo2, pdfOrc = pdfOrc2, pdfConv = pdfConv2, pdfAta = pdfAta2, ligarDb = ligarDb2, ligarDitado = ligarDitado2, ditadoBrowser = ditadoBrowser2, tmo2 = tmo22, login = login2;
-  const VERSAO = "6";
+  var recalcAtivos = recalcAtivos2, vFracoes = vFracoes2, dlgNovoOrc = dlgNovoOrc2, listaOrc = listaOrc2, vOrc = vOrc2, vQuotas = vQuotas2, qrAT = qrAT2, memoriaForn = memoriaForn2, vRub = vRub2, perguntarRubricas = perguntarRubricas2, dlgAddLinha = dlgAddLinha2, vDesp = vDesp2, guardarDesp = guardarDesp2, dlgDesp = dlgDesp2, pdfContas = pdfContas2, vReu = vReu2, micToggle = micToggle2, micOff = micOff2, appendTxt = appendTxt2, parseLocal = parseLocal2, aplicarLocal = aplicarLocal2, dlgPag = dlgPag2, dlgRateio = dlgRateio2, dlgRateioObj = dlgRateioObj2, ataModelo = ataModelo2, novoPdf = novoPdf2, cab = cab2, rodape = rodape2, moradaPdf = moradaPdf2, txt = txt2, titulo = titulo2, assin = assin2, grupos = grupos2, pdfRecibo = pdfRecibo2, pdfOrc = pdfOrc2, pdfConv = pdfConv2, pdfAta = pdfAta2, ligarDb = ligarDb2, ligarDitado = ligarDitado2, ditadoBrowser = ditadoBrowser2, tmo2 = tmo22, login = login2;
+  const VERSAO = "8";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r2 = (n) => Math.round((+n || 0) * 100) / 100;
@@ -1079,7 +1136,36 @@ var _a, _b, _c;
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="'.concat(w || 1200, '" height="').concat(h || 340, '" preserveAspectRatio="xMaxYMax slice">\n<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b27d"/><stop offset=".55" stop-color="#f9d3ae"/><stop offset="1" stop-color="#fde9d6"/></linearGradient>\n<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>\n<linearGradient id="fac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3ea"/><stop offset="1" stop-color="#eaddd0"/></linearGradient>\n<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e3"/><stop offset=".6" stop-color="#ffe2b5" stop-opacity=".9"/><stop offset="1" stop-color="#ffd2a0" stop-opacity="0"/></radialGradient></defs>\n<rect width="1200" height="340" fill="url(#sky)"/><circle cx="1040" cy="120" r="110" fill="url(#sun)"/>\n<path d="M0 230 C120 190 220 205 330 180 S560 150 700 175 S980 150 1200 170 V340 H0Z" fill="#e7a98a"/>\n<g fill="#d48e72"><rect x="1008" y="118" width="14" height="66"/><path d="M1004 118h22l-11-20z"/><rect x="976" y="152" width="80" height="34"/></g>\n<path d="M0 262 C160 230 300 240 420 222 S700 205 860 226 S1080 214 1200 222 V340 H0Z" fill="#cf866b"/>\n<rect x="540" y="66" width="340" height="252" fill="url(#fac)"/><rect x="880" y="66" width="30" height="252" fill="#d9c7b8"/>\n<rect x="530" y="56" width="390" height="14" rx="2" fill="#4a3a33"/>').concat(fl, '\n<rect x="540" y="306" width="340" height="12" fill="#d9c7b8"/>\n<rect x="680" y="270" width="60" height="48" rx="3" fill="#4a3a33"/><rect x="686" y="276" width="48" height="42" fill="#7c8f99"/>\n<rect x="696" y="252" width="28" height="14" rx="3" fill="#b9502f"/><text x="710" y="263" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">55</text>\n<rect x="910" y="246" width="180" height="72" fill="#efe3d8"/><rect x="904" y="240" width="192" height="9" fill="#4a3a33"/>\n').concat([0, 1, 2].map((i) => '<rect x="'.concat(924 + i * 56, '" y="266" width="44" height="52" fill="#a99486"/>').concat([0, 1, 2, 3, 4, 5].map((j) => '<path d="M'.concat(924 + i * 56, " ").concat(272 + j * 8, 'h44" stroke="#968173" stroke-width="2"/>')).join(""))).join(""), '\n<g fill="#6f8a5a"><circle cx="470" cy="262" r="34"/><circle cx="500" cy="244" r="28"/><circle cx="446" cy="244" r="24"/><circle cx="1130" cy="262" r="30"/><circle cx="1160" cy="246" r="24"/></g>\n<g fill="#58704a"><circle cx="486" cy="276" r="22"/><circle cx="1150" cy="276" r="20"/></g><rect x="472" y="282" width="8" height="36" fill="#5a463d"/><rect x="1140" y="282" width="7" height="36" fill="#5a463d"/>\n<rect y="318" width="1200" height="8" fill="#cdb9a9"/><rect y="326" width="1200" height="14" fill="#4a3a33"/></svg>');
   };
   $("#banner").innerHTML = BANNER();
+  {
+    const dg = $("#dlg");
+    if (typeof dg.showModal !== "function") {
+      dg.showModal = function() {
+        this.setAttribute("open", "");
+        this.classList.add("poly");
+        document.body.classList.add("modal");
+      };
+      dg.close = function() {
+        this.removeAttribute("open");
+        this.classList.remove("poly");
+        document.body.classList.remove("modal");
+      };
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dg.hasAttribute("open")) dg.close();
+      });
+    }
+  }
+  addEventListener("error", (e) => {
+    toast("Erro (v" + VERSAO + "): " + (e.message || "desconhecido"), 9e3);
+  });
+  addEventListener("unhandledrejection", (e) => {
+    const r = e.reason;
+    toast("Erro (v" + VERSAO + "): " + (r && (r.message || r.code) || r || "desconhecido"), 9e3);
+  });
   $("#versao").textContent = VERSAO;
+  {
+    const u = navigator.userAgent, m = u.match(/(Edg|Chrome|Firefox)\/(\d+)/) || /Safari/.test(u) && u.match(/Version\/([\d.]+)/) && ["", "Safari", u.match(/Version\/([\d.]+)/)[1]];
+    if (m) $("#versao").textContent = VERSAO + " \xB7 " + (m[1] === "Edg" ? "Edge" : m[1]) + " " + m[2];
+  }
   $("#hVer").textContent = "Vers\xE3o " + VERSAO;
   $("#bVer").textContent = "v" + VERSAO;
   {
@@ -1107,13 +1193,15 @@ var _a, _b, _c;
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(BANNER(W, H));
   })();
-  const S = { modo: "claude", fotoUrl: null, info: {}, rub: [], fr: [], orc: {}, pag: {}, reu: [], desp: [], assets: null, lendo: false, ano: null, db: null, sample: null, dict: null, dl: null, loaded: false, sel: null, editFr: null, pending: false };
+  const S = { modo: "claude", fotoUrl: null, info: {}, rub: [], orcs: [], selOrc: null, fr: [], orc: {}, pag: {}, reu: [], desp: [], assets: null, lendo: false, ano: null, db: null, sample: null, dict: null, dl: null, loaded: false, sel: null, editFr: null, pending: false };
   const yNow = (/* @__PURE__ */ new Date()).getFullYear();
   S.ano = String((/* @__PURE__ */ new Date()).getMonth() >= 9 ? yNow + 1 : yNow);
   const INFO = () => Object.assign({ nome: "Condom\xEDnio do Lote 6", morada: "Rua Filipe Terzi, n.\xBA 55, Lote 6", cp: "3030-014 Coimbra", nif: "", admin: "", iban: "", local: "" }, S.info);
   const frs = () => [...S.fr].sort((a, b) => String(a.letra).localeCompare(String(b.letra), "pt", { numeric: true }));
   const permTot = () => S.fr.reduce((s, f) => s + (+f.permil || 0), 0);
   const orc = () => S.orc[S.ano];
+  const orcsAno = (a) => S.orcs.filter((x) => x.ano === a).sort((x, y) => (x.criado || 0) - (y.criado || 0));
+  const orcEd = () => S.orcs.find((x) => x.id === S.selOrc && x.ano === S.ano) || S.orc[S.ano];
   const totals = (o) => {
     const sub = ((o == null ? void 0 : o.itens) || []).reduce((s, i) => s + (+i.valor || 0), 0);
     const fcr = sub * (+(o == null ? void 0 : o.fcr) || 0) / 100;
@@ -1169,7 +1257,10 @@ var _a, _b, _c;
       toast("N\xE3o foi poss\xEDvel apagar.");
     }
   };
-  const saveOrc = (o) => put("orcamentos/" + o.ano, o);
+  const saveOrc = (o) => {
+    if (!o.id) o.id = o.ano;
+    put("orcamentos/" + o.id, o);
+  };
   const saveReu = (r) => put("reunioes/" + r.id, r);
   const TABS = ["fracoes", "rubricas", "orcamento", "quotas", "despesas", "assembleias"];
   const tab = () => {
@@ -1190,7 +1281,7 @@ var _a, _b, _c;
     $("#hMorada").textContent = I.morada + " \xB7 " + I.cp;
     $("#foot").textContent = I.nome + " \xB7 " + I.morada + " \xB7 " + I.cp;
     $("#bNome").textContent = I.nome;
-    const anos = /* @__PURE__ */ new Set([...Object.keys(S.orc), S.ano, String(yNow), String(yNow + 1)]);
+    const anos = /* @__PURE__ */ new Set([...S.orcs.map((x) => x.ano), S.ano, String(yNow), String(yNow + 1)]);
     $("#ano").innerHTML = [...anos].sort().map((y) => "<option".concat(y === S.ano ? " selected" : "", ">").concat(esc(y), "</option>")).join("");
     if (!S.loaded) {
       if (S.modo !== "fb" || S.user) $("#view").innerHTML = '<p class="note">A abrir o condom\xEDnio\u2026</p>';
@@ -1204,7 +1295,8 @@ var _a, _b, _c;
   }, 0));
   $("#ano").addEventListener("change", (e) => {
     S.ano = e.target.value;
-    render();
+    S.selOrc = null;
+    render(true);
   });
   const loadJsQR = () => window.jsQR ? Promise.resolve() : new Promise((ok, ko) => {
     const sc = document.createElement("script");
@@ -1360,7 +1452,7 @@ var _a, _b, _c;
     d[k] = k === "valor" ? r2(num(t.value)) : t.value;
     guardarDesp2(d);
   });
-  const tudo = () => ({ app: "condominio-lote6", versao: 1, exportado: (/* @__PURE__ */ new Date()).toISOString(), info: S.info, rubricas: S.rub, fracoes: S.fr, orcamentos: Object.values(S.orc), pagamentos: Object.values(S.pag), despesas: S.desp, reunioes: S.reu });
+  const tudo = () => ({ app: "condominio-lote6", versao: 1, exportado: (/* @__PURE__ */ new Date()).toISOString(), info: S.info, rubricas: S.rub, fracoes: S.fr, orcamentos: S.orcs, pagamentos: Object.values(S.pag), despesas: S.desp, reunioes: S.reu });
   async function expJson() {
     if (!S.dl) {
       toast("Para descarregar, abra a app no claude.ai com sess\xE3o iniciada.");
@@ -1396,7 +1488,7 @@ var _a, _b, _c;
     const fl = (id) => S.fr.find((f) => f.id === id) || {};
     add("Fra\xE7\xF5es", frs().map((f) => ({ "Fra\xE7\xE3o": f.letra, "Andar": f.andar, "Tipo": tiposTxt(f), "Permilagem": +f.permil, "Cond\xF3mino": f.nome, "NIF": f.nif, "Contacto": f.contacto, "Morada cartas": moradaDe(f).join(", ") })));
     add("Rubricas", rubs().map((r) => ({ "Rubrica": r.nome, "Quem paga": rateioTxt(r) })));
-    add("Or\xE7amentos", Object.values(S.orc).sort((a, b) => a.ano - b.ano).flatMap((o) => [...o.itens.map((i) => ({ "Ano": +o.ano, "Rubrica": i.desc, "Valor anual": +i.valor, "Quem paga": rateioTxt(i), "Estado": o.estado })), { "Ano": +o.ano, "Rubrica": "Fundo comum de reserva (".concat(o.fcr, "%)"), "Valor anual": r2(totals(o).fcr), "Quem paga": "", "Estado": o.estado }]));
+    add("Or\xE7amentos", [...S.orcs].sort((a, b) => a.ano - b.ano).flatMap((o) => [...o.itens.map((i) => ({ "Ano": +o.ano, "Or\xE7amento": o.nome, "Em uso": o === S.orc[o.ano] ? "Sim" : "", "Rubrica": i.desc, "Valor anual": +i.valor, "Quem paga": rateioTxt(i), "Estado": o.estado })), { "Ano": +o.ano, "Or\xE7amento": o.nome, "Em uso": o === S.orc[o.ano] ? "Sim" : "", "Rubrica": "Fundo comum de reserva (".concat(o.fcr, "%)"), "Valor anual": r2(totals(o).fcr), "Quem paga": "", "Estado": o.estado }]));
     add("Quotas por fra\xE7\xE3o", Object.values(S.orc).sort((a, b) => a.ano - b.ano).flatMap((o) => frs().map((f) => {
       const q = quota(o, f);
       return { "Ano": +o.ano, "Fra\xE7\xE3o": f.letra, "Cond\xF3mino": f.nome, "Por ano": q.anual, [PERS[+o.per || 12]]: q.per };
@@ -1438,7 +1530,7 @@ var _a, _b, _c;
       if (d.info) await put("cond/info", d.info);
       for (const r of d.rubricas || []) if (r.id) await put("rubricas/" + r.id, r);
       for (const f of d.fracoes || []) if (f.id) await put("fracoes/" + f.id, f);
-      for (const o of d.orcamentos || []) if (o.ano) await put("orcamentos/" + o.ano, o);
+      for (const o of d.orcamentos || []) if (o.ano) await put("orcamentos/" + (o.id || o.ano), o);
       for (const p of d.pagamentos || []) if (p.id) await put("pagamentos/" + p.id, p);
       for (const x of d.despesas || []) if (x.id) await put("despesas/" + x.id, x);
       for (const r of d.reunioes || []) if (r.id) await put("reunioes/" + r.id, r);
@@ -1482,7 +1574,7 @@ var _a, _b, _c;
     }
   });
   document.addEventListener("change", (e) => {
-    const t = e.target, o = orc();
+    const t = e.target, o = orcEd();
     if (t.dataset.it && o) {
       const it = o.itens.find((x) => x.id === t.dataset.it);
       if (!it) return;
@@ -1493,8 +1585,12 @@ var _a, _b, _c;
       o.fcr = num(t.value);
       saveOrc(o);
     }
+    if (t.id === "oNome" && o) {
+      o.nome = t.value.trim() || "Or\xE7amento de " + o.ano;
+      saveOrc(o);
+    }
     if (t.id === "oPer" && o) {
-      if (Object.keys(S.pag).some((k) => k.startsWith(S.ano + "_"))) {
+      if (o === orc() && Object.keys(S.pag).some((k) => k.startsWith(S.ano + "_"))) {
         toast("J\xE1 h\xE1 quotas pagas neste ano: a periodicidade n\xE3o pode mudar.");
         t.value = o.per;
         return;
@@ -1519,7 +1615,7 @@ var _a, _b, _c;
     }
   });
   document.addEventListener("click", async (e) => {
-    var _a2, _b2, _c2, _d;
+    var _a2, _b2;
     const b = e.target.closest("[data-act]");
     if (!b) return;
     const a = b.dataset.act;
@@ -1548,14 +1644,71 @@ var _a, _b, _c;
         b.textContent = "Confirmar apagar?";
       }
     }
-    if (a === "novoorc") {
-      const prev = S.orc[String(+S.ano - 1)];
-      const o = { ano: S.ano, itens: b.dataset.copia && prev ? prev.itens.map((i) => __spreadProps(__spreadValues({}, i), { id: uid() })) : rubs().map((r) => itemDeRub(r, 0)), fcr: (_b2 = prev == null ? void 0 : prev.fcr) != null ? _b2 : 10, per: (_c2 = prev == null ? void 0 : prev.per) != null ? _c2 : 12, estado: "rascunho" };
-      S.orc[S.ano] = o;
-      saveOrc(o);
-      render();
-    }
+    if (a === "novoorc") dlgNovoOrc2();
     if (a === "addit") dlgAddLinha2();
+    if (a === "anoorc") {
+      S.ano = b.dataset.ano;
+      S.selOrc = b.dataset.id;
+      render(true);
+    }
+    if (a === "rubfalta") {
+      const o = orcEd();
+      if (!S.rub.length) {
+        toast("Ainda n\xE3o h\xE1 rubricas. Crie-as no separador Rubricas.");
+        return;
+      }
+      let n = 0;
+      rubs().forEach((r) => {
+        if (!o.itens.some((i) => i.rub === r.id || norm(i.desc) === norm(r.nome))) {
+          o.itens.push(itemDeRub(r, 0));
+          n++;
+        }
+      });
+      if (n) {
+        saveOrc(o);
+        render(true);
+      }
+      toast(n ? n + " rubrica(s) nova(s) acrescentada(s) ao or\xE7amento." : "O or\xE7amento j\xE1 tem todas as rubricas.");
+    }
+    if (a === "delorc") {
+      const o = orcEd();
+      const ativo = o === orc();
+      const pg = ativo ? Object.keys(S.pag).filter((k) => k.startsWith(S.ano + "_")).length : 0;
+      if (!b.dataset.ok) {
+        b.dataset.ok = 1;
+        b.textContent = pg ? "H\xE1 ".concat(pg, " quotas pagas \u2014 apagar mesmo?") : "Confirmar apagar?";
+        return;
+      }
+      del("orcamentos/" + o.id);
+      S.orcs = S.orcs.filter((x) => x !== o);
+      S.selOrc = null;
+      recalcAtivos2();
+      const nv = S.orc[S.ano];
+      if (ativo && nv && !nv.ativo) {
+        nv.ativo = true;
+        saveOrc(nv);
+      }
+      render(true);
+      toast("\xAB" + o.nome + "\xBB apagado.");
+    }
+    if (a === "abrirorc") {
+      S.selOrc = b.dataset.id;
+      render(true);
+      scrollTo({ top: document.querySelector("nav").offsetTop, behavior: "smooth" });
+    }
+    if (a === "ativarorc") {
+      const o = orcEd();
+      orcsAno(S.ano).forEach((x) => {
+        const v = x === o;
+        if (!!x.ativo !== v) {
+          x.ativo = v;
+          saveOrc(x);
+        }
+      });
+      recalcAtivos2();
+      render(true);
+      toast("\xAB" + o.nome + "\xBB passa a ser o usado nas quotas.");
+    }
     if (a === "ratrub") {
       const r = S.rub.find((x) => x.id === b.dataset.id);
       if (r) dlgRateioObj2(r, () => saveRub(r));
@@ -1575,13 +1728,13 @@ var _a, _b, _c;
       render(true);
     }
     if (a === "delit") {
-      const o = orc();
+      const o = orcEd();
       o.itens = o.itens.filter((i) => i.id !== b.dataset.id);
       saveOrc(o);
       render(true);
     }
     if (a === "estado") {
-      const o = orc();
+      const o = orcEd();
       o.estado = o.estado === "aprovado" ? "rascunho" : "aprovado";
       saveOrc(o);
       render();
@@ -1593,7 +1746,7 @@ var _a, _b, _c;
       S.desp.push(d);
       guardarDesp2(d);
       render();
-      (_d = document.querySelector('tr[data-d="'.concat(d.id, '"] select'))) == null ? void 0 : _d.focus();
+      (_b2 = document.querySelector('tr[data-d="'.concat(d.id, '"] select'))) == null ? void 0 : _b2.focus();
     }
     if (a === "deldesp") {
       if (b.dataset.ok) {
@@ -1689,7 +1842,14 @@ var _a, _b, _c;
     return sc ? best : null;
   };
   async function interpretar() {
-    const ta = $("#dita"), txt3 = ta.value.trim(), o = orc(), msg = $("#interpMsg");
+    if (micBtn && S.dict) {
+      try {
+        await S.dict.stop();
+      } catch (e) {
+      }
+      await new Promise((r) => setTimeout(r, 700));
+    }
+    const ta = $("#dita"), txt3 = ta.value.trim(), o = orcEd(), msg = $("#interpMsg");
     if (!txt3) {
       toast("Escreva ou dite primeiro o que quer p\xF4r no or\xE7amento.");
       return;
