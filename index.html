@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#b9502f">
+<title>Condomínio do Lote 6</title>
+<meta name="claude:search" content="Aplicação simples de gestão de um condomínio: registo das frações e permilagens, orçamento anual ditado ou escrito em forma de tabela, mapa de quotas por fração com registo de pagamentos e recibos em PDF, registo de faturas por rubrica a partir de uma fotografia, e convocatórias e atas de assembleia prontas a imprimir e enviar por carta. Alternativa simples e online a programas de gestão de condomínios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ec,#1a1513);--card:light-dark(#fffdfa,#241d1a);--ink:light-dark(#2b2320,#f3ebe5);--mute:light-dark(#76665e,#b5a69d);--pri:light-dark(#b9502f,#f08a66);--dark:light-dark(#3a2a24,#120e0c);--acc:light-dark(#e2a13a,#f2bd5e);--soft:light-dark(#f1e7df,#2c2320);--line:light-dark(#e3d6cc,#3b2f2a);--ok:light-dark(#3d7a4a,#7fcf8f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-family:Outfit,Figtree,sans-serif;letter-spacing:-.01em}h2{font-size:clamp(26px,4vw,34px);font-weight:800}h3{font-size:20px;font-weight:800}
+.scroll{overflow-x:auto}
+button,.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--pri);background:var(--pri);color:light-dark(#fff,#1a1513);cursor:pointer;box-shadow:0 2px 0 light-dark(#8e3a20,#b8613f)}
+button.alt{background:var(--card);color:var(--pri);box-shadow:none;border-color:var(--line)}button.alt:hover{border-color:var(--pri)}button.sm{min-height:36px;padding:0 12px;font-size:15px}button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{position:relative;min-height:clamp(230px,32vw,340px);overflow:hidden;background:#f7c99c}
+header #banner{position:absolute;inset:0}header #banner svg{width:100%;height:100%;display:block}
+header .in{position:relative;max-width:1240px;margin:auto;padding:clamp(24px,4vw,44px) 20px;color:#2b2320}
+header h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin:0;max-width:11ch;line-height:1.02}header p{margin:.5em 0 0;font-weight:600;max-width:24ch;opacity:.85}
+@media(max-width:600px){header .in{background:linear-gradient(90deg,rgba(253,231,211,.85),rgba(253,231,211,0) 80%)}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+nav .in{max-width:1240px;margin:auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto;align-items:center}
+nav a{flex:none;padding:14px 14px;font-weight:600;color:var(--mute);text-decoration:none;border-bottom:4px solid transparent}
+nav a.on{color:var(--pri);border-color:var(--acc)}
+nav .ano{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}nav .ano select{width:auto;padding:6px 8px}
+</style>
+<header><div id="banner"></div><div class="in"><h1 id="hNome">Condomínio do Lote 6</h1><p id="hMorada">Rua Filipe Terzi, n.º 55 · 3030-014 Coimbra</p></div></header>
+<nav><div class="in" id="tabs"><a href="#fracoes">Frações</a><a href="#orcamento">Orçamento</a><a href="#quotas">Quotas e recibos</a><a href="#despesas">Despesas</a><a href="#assembleias">Assembleias</a><label class="ano">Ano <select id="ano"></select></label></div></nav>
+
+<style>
+main{max-width:1240px;margin:auto;padding:32px 20px 70px}
+footer{background:var(--dark);color:#e9ddd4;text-align:center;padding:22px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(60,30,20,.05),0 8px 24px -12px rgba(60,30,20,.18)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.f{display:grid;gap:4px;font-size:15px;color:var(--mute);font-weight:600}.f>*{color:var(--ink);font-weight:400}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--pri);line-height:1.1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.kpis b{display:block;font-size:24px}.kpis span{font-size:14px;color:var(--mute)}
+.note{font-size:15px;color:var(--mute)}.warn{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
+.mic.on{background:var(--bad);border-color:var(--bad)}
+.dita textarea{min-height:110px}
+.rat{white-space:normal;text-align:left;line-height:1.2;font-size:14px;padding:4px 10px}
+.cell{min-height:40px;width:100%;padding:4px 6px;border-radius:8px;font-size:14px;line-height:1.2;white-space:nowrap}
+.cell.pago{background:light-dark(#e3f3e8,#173524);color:var(--ok);border-color:var(--ok)}.cell.falta{background:transparent;color:var(--ink);border:1.5px dashed var(--line)}
+td.it input{border-color:transparent;background:transparent}td.it input:hover,td.it input:focus{border-color:var(--line);background:var(--card)}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--soft);color:var(--pri);font-family:Figtree,sans-serif;vertical-align:middle}
+dialog{border:0;border-radius:20px;padding:24px;max-width:480px;width:92vw;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(10,20,40,.45)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;display:none;z-index:20;max-width:92vw}
+.list a{display:block;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);margin-bottom:8px;font-weight:600}.list a.on{outline:2px solid var(--pri)}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}.bar i.over{background:var(--bad)}
+.rub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(170px,auto);gap:6px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.foto{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.foto label.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;font-size:17px;box-shadow:0 2px 0 light-dark(#8e3a20,#b8613f)}.foto input{position:absolute;width:1px;height:1px;opacity:0}
+.desp{min-width:900px}.desp td{padding:4px}.desp select{min-width:200px}.desp input,.desp select{padding:7px 8px;font-size:15px;border-color:transparent;background:transparent}.desp input:hover,.desp input:focus,.desp select:hover,.desp select:focus{border-color:var(--line);background:var(--card)}
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.pres label{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}.pres input{width:22px;height:22px}
+</style>
+<main id="view"><p class="note">A abrir o condomínio…</p></main>
+<footer><span id="foot"></span> · <a href="#fracoes" style="color:inherit">Cópias de segurança</a><span id="sair" hidden> · <a href="#" style="color:inherit">Sair</a></span></footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=n=>Math.round((+n||0)*100)/100;
+const eur=n=>{n=r2(n);const[i,d]=Math.abs(n).toFixed(2).split('.');return(n<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+d+' €'};
+const num=s=>{s=String(s??'').trim().replace(/€|euros?/gi,'').replace(/\s/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/[.,](?=\d{3}(\D|$))/g,'').replace(',','.');return parseFloat(s)||0};
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dtxt=s=>{if(!s)return'';const[y,m,d]=s.split('-');return(+d)+' de '+MESES[m-1]+' de '+y};
+const dcurta=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const PERS={12:'Mensal',4:'Trimestral',2:'Semestral',1:'Anual'};
+const perLabel=(per,i)=>per==12?cap(MESES[i]):per==4?(i+1)+'.º trimestre':per==2?(i+1)+'.º semestre':'Ano';
+const toast=(t,ms=3200)=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms)};
+
+
+/* ---------- ilustração do prédio ---------- */
+const BANNER=(w,h)=>{const win=(x,y,lit)=>`<rect x="${x}" y="${y}" width="34" height="40" rx="2" fill="${lit?'#ffd58a':'#6d7f8c'}"/><rect x="${x}" y="${y}" width="34" height="40" rx="2" fill="url(#gl)"/>`;
+ let fl='';const lit=[1,0,0,1,1,0,1,0,0,1,0,1,1,0,0,1,0,1,0,0];let k=0;
+ for(let f=0;f<5;f++){const y=96+f*44;for(let c=0;c<5;c++){const x=560+c*62;fl+=win(x,y,lit[k++%lit.length]);if(c%2==0)fl+=`<rect x="${x-6}" y="${y+28}" width="46" height="14" fill="#efe4da"/><path d="M${x-6} ${y+30}h46" stroke="#b9a493" stroke-width="2"/>`}}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="${w||1200}" height="${h||340}" preserveAspectRatio="xMaxYMax slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b27d"/><stop offset=".55" stop-color="#f9d3ae"/><stop offset="1" stop-color="#fde9d6"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3ea"/><stop offset="1" stop-color="#eaddd0"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e3"/><stop offset=".6" stop-color="#ffe2b5" stop-opacity=".9"/><stop offset="1" stop-color="#ffd2a0" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="340" fill="url(#sky)"/><circle cx="1040" cy="120" r="110" fill="url(#sun)"/>
+<path d="M0 230 C120 190 220 205 330 180 S560 150 700 175 S980 150 1200 170 V340 H0Z" fill="#e7a98a"/>
+<g fill="#d48e72"><rect x="1008" y="118" width="14" height="66"/><path d="M1004 118h22l-11-20z"/><rect x="976" y="152" width="80" height="34"/></g>
+<path d="M0 262 C160 230 300 240 420 222 S700 205 860 226 S1080 214 1200 222 V340 H0Z" fill="#cf866b"/>
+<rect x="540" y="66" width="340" height="252" fill="url(#fac)"/><rect x="880" y="66" width="30" height="252" fill="#d9c7b8"/>
+<rect x="530" y="56" width="390" height="14" rx="2" fill="#4a3a33"/>${fl}
+<rect x="540" y="306" width="340" height="12" fill="#d9c7b8"/>
+<rect x="680" y="270" width="60" height="48" rx="3" fill="#4a3a33"/><rect x="686" y="276" width="48" height="42" fill="#7c8f99"/>
+<rect x="696" y="252" width="28" height="14" rx="3" fill="#b9502f"/><text x="710" y="263" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">55</text>
+<rect x="910" y="246" width="180" height="72" fill="#efe3d8"/><rect x="904" y="240" width="192" height="9" fill="#4a3a33"/>
+${[0,1,2].map(i=>`<rect x="${924+i*56}" y="266" width="44" height="52" fill="#a99486"/>${[0,1,2,3,4,5].map(j=>`<path d="M${924+i*56} ${272+j*8}h44" stroke="#968173" stroke-width="2"/>`).join('')}`).join('')}
+<g fill="#6f8a5a"><circle cx="470" cy="262" r="34"/><circle cx="500" cy="244" r="28"/><circle cx="446" cy="244" r="24"/><circle cx="1130" cy="262" r="30"/><circle cx="1160" cy="246" r="24"/></g>
+<g fill="#58704a"><circle cx="486" cy="276" r="22"/><circle cx="1150" cy="276" r="20"/></g><rect x="472" y="282" width="8" height="36" fill="#5a463d"/><rect x="1140" y="282" width="7" height="36" fill="#5a463d"/>
+<rect y="318" width="1200" height="8" fill="#cdb9a9"/><rect y="326" width="1200" height="14" fill="#4a3a33"/></svg>`};
+$('#banner').innerHTML=BANNER();
+let BANPNG=null;
+(()=>{const W=2480,H=402,img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H);BANPNG=c.toDataURL('image/jpeg',.9)}catch(e){}};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BANNER(W,H))})();
+
+const S={modo:'claude',fotoUrl:null,info:{},fr:[],orc:{},pag:{},reu:[],desp:[],assets:null,lendo:false,ano:null,db:null,sample:null,dict:null,dl:null,loaded:false,sel:null,editFr:null,pending:false};
+const yNow=new Date().getFullYear();S.ano=String(new Date().getMonth()>=9?yNow+1:yNow);
+const INFO=()=>Object.assign({nome:'Condomínio do Lote 6',morada:'Rua Filipe Terzi, n.º 55, Lote 6',cp:'3030-014 Coimbra',nif:'',admin:'',iban:'',local:''},S.info);
+const frs=()=>[...S.fr].sort((a,b)=>String(a.letra).localeCompare(String(b.letra),'pt',{numeric:true}));
+const permTot=()=>S.fr.reduce((s,f)=>s+(+f.permil||0),0);
+const orc=()=>S.orc[S.ano];
+const totals=o=>{const sub=(o?.itens||[]).reduce((s,i)=>s+(+i.valor||0),0);const fcr=sub*(+o?.fcr||0)/100;return{sub,fcr,tot:sub+fcr}};
+const TIPOS=['Habitação','Garagem','Loja','Arrecadação','Outra'];
+const pagantes=i=>{const r=i.rateio||{};return r.fr&&r.fr.length?S.fr.filter(x=>r.fr.includes(x.id)):S.fr};
+const parte=(i,f)=>{const part=pagantes(i);if(!part.some(x=>x.id===f.id))return 0;const v=+i.valor||0;if(i.rateio?.modo==='igual')return v/part.length;const tp=part.reduce((s,x)=>s+(+x.permil||0),0);return tp?v*(+f.permil||0)/tp:0};
+const quota=(o,f)=>{const per=+o.per||12;const sub=(o.itens||[]).reduce((s,i)=>s+parte(i,f),0);const anual=sub*(1+(+o.fcr||0)/100);return{anual:r2(anual),per:r2(anual/per)}};
+const rateioTxt=i=>{const r=i.rateio||{},part=pagantes(i),todas=part.length===S.fr.length;const fora=S.fr.filter(x=>!part.includes(x)).map(x=>x.letra).sort();return(todas?'Todas':part.length+' frações (sem '+fora.join(', ')+')')+' · '+(r.modo==='igual'?'partes iguais':'permilagem')};
+const moradaDe=f=>{const I=INFO();return(f.morada&&f.morada.trim())?f.morada.trim().split('\n'):[I.morada+(f.andar?', '+f.andar:''),I.cp]};
+
+/* ---------- gravação ---------- */
+const put=async(path,obj)=>{if(!S.db){toast('Sem ligação: não foi possível gravar.');return}try{await S.db.doc(path).set(obj)}catch(e){toast('Não foi possível gravar ('+(e.code||e.message||'erro')+').')}};
+const del=async path=>{if(!S.db)return;try{await S.db.doc(path).delete()}catch(e){toast('Não foi possível apagar.')}};
+const saveOrc=o=>put('orcamentos/'+o.ano,o);
+const saveReu=r=>put('reunioes/'+r.id,r);
+
+/* ---------- navegação ---------- */
+const TABS=['fracoes','orcamento','quotas','despesas','assembleias'];
+const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:(S.fr.length?'orcamento':'fracoes')};
+const render=()=>{
+  const a=document.activeElement;if(a&&$('#view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&!/checkbox|file|radio/.test(a.type)){S.pending=true;return}
+  S.pending=false;const t=tab();
+  document.querySelectorAll('#tabs a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+t));
+  const I=INFO();$('#hNome').textContent=I.nome;$('#hMorada').textContent=I.morada+' · '+I.cp;$('#foot').textContent=I.nome+' · '+I.morada+' · '+I.cp;
+  const anos=new Set([...Object.keys(S.orc),S.ano,String(yNow),String(yNow+1)]);
+  $('#ano').innerHTML=[...anos].sort().map(y=>`<option${y===S.ano?' selected':''}>${esc(y)}</option>`).join('');
+  if(!S.loaded){if(S.modo!=='fb'||S.user)$('#view').innerHTML='<p class="note">A abrir o condomínio…</p>';return}
+  $('#view').innerHTML=({fracoes:vFracoes,orcamento:vOrc,quotas:vQuotas,despesas:vDesp,assembleias:vReu})[t]();
+};
+addEventListener('hashchange',render);
+$('#view').addEventListener('focusout',()=>setTimeout(()=>{if(S.pending)render()},0));
+$('#ano').addEventListener('change',e=>{S.ano=e.target.value;render()});
+
+/* ---------- FRAÇÕES ---------- */
+function vFracoes(){
+  const I=INFO(),pt=permTot(),e=S.editFr||{};
+  const rows=frs().map(f=>`<tr><td><b>${esc(f.letra)}</b></td><td>${esc(f.andar)}</td><td>${esc(f.tipo||'Habitação')}</td><td class="n">${esc(f.permil)}‰</td><td>${esc(f.nome)}</td><td class="note">${esc(moradaDe(f).join(', '))}</td><td><button class="alt sm" data-act="edfr" data-id="${esc(f.id)}">Editar</button></td></tr>`).join('');
+  return `<div class="grid2"><section><h2>Frações e condóminos</h2>
+  <p class="note">Soma das permilagens: <b class="${Math.abs(pt-1000)<0.01?'good':'warn'}">${esc(+pt.toFixed(3))}‰</b>${Math.abs(pt-1000)<0.01?' — certo.':' — deve dar 1000‰.'}</p>
+  ${S.fr.length?`<div><table class="stack"><thead><tr><th>Fração</th><th>Andar</th><th>Tipo</th><th class="n">Permilagem</th><th>Condómino</th><th>Morada para cartas</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="card">Ainda não há frações. Acrescente a primeira no quadro ao lado — fração, andar, permilagem e o nome do condómino.</p>'}
+  </section>
+  <section class="card"><h3>${e.id?'Editar fração '+esc(e.letra):'Nova fração'}</h3>
+  <form id="frForm" class="fields">
+   <label class="f">Fração<input id="fLetra" value="${esc(e.letra)}" placeholder="A" required></label>
+   <label class="f">Andar<input id="fAndar" value="${esc(e.andar)}" placeholder="R/C Esq."></label>
+   <label class="f">Tipo<select id="fTipo">${TIPOS.map(t=>`<option${(e.tipo||'Habitação')===t?' selected':''}>${t}</option>`).join('')}</select></label>
+   <label class="f">Permilagem (‰)<input id="fPermil" inputmode="decimal" value="${esc(e.permil)}" placeholder="125" required></label>
+   <label class="f" style="grid-column:1/-1">Condómino<input id="fNome" value="${esc(e.nome)}" placeholder="Nome completo"></label>
+   <label class="f">NIF<input id="fNif" value="${esc(e.nif)}" inputmode="numeric"></label>
+   <label class="f">Telefone / e-mail<input id="fCont" value="${esc(e.contacto)}"></label>
+   <label class="f" style="grid-column:1/-1">Morada para as cartas (se não mora no prédio)<textarea id="fMorada" rows="2" placeholder="Deixe vazio se mora na fração">${esc(e.morada)}</textarea></label>
+   <div class="row" style="grid-column:1/-1"><button type="submit">${e.id?'Guardar alterações':'Acrescentar fração'}</button>${e.id?'<button type="button" class="alt" data-act="cancfr">Cancelar</button><button type="button" class="alt" data-act="delfr">Apagar</button>':''}</div>
+  </form></section></div>
+  <section style="margin-top:36px"><h2>Dados do condomínio</h2><p class="note">Aparecem nos recibos, convocatórias e atas.</p>
+  <form id="infoForm" class="fields card">
+   <label class="f" style="grid-column:1/-1">Nome<input id="iNome" value="${esc(I.nome)}"></label>
+   <label class="f" style="grid-column:span 2">Morada<input id="iMorada" value="${esc(I.morada)}"></label>
+   <label class="f">Código postal e localidade<input id="iCp" value="${esc(I.cp)}"></label>
+   <label class="f">NIF do condomínio<input id="iNif" value="${esc(I.nif)}" inputmode="numeric"></label>
+   <label class="f">Administrador<input id="iAdmin" value="${esc(I.admin)}" placeholder="Nome de quem assina"></label>
+   <label class="f">IBAN para pagamentos<input id="iIban" value="${esc(I.iban)}"></label>
+   <label class="f" style="grid-column:span 2">Local habitual das assembleias<input id="iLocal" value="${esc(I.local)}" placeholder="Hall de entrada do prédio"></label>
+   <div style="grid-column:1/-1"><button type="submit">Guardar dados</button></div>
+  </form></section>
+  <section id="copias" style="margin-top:36px"><h2>Cópias de segurança e exportação</h2>
+  <p class="note" style="max-width:70ch">Tudo fica guardado online e não se perde ao fechar a página: frações, orçamentos de todos os anos, quotas pagas e recibos, faturas e assembleias. Mesmo assim, convém descarregar uma cópia de vez em quando, por exemplo depois de cada assembleia.</p>
+  <div class="card row"><button data-act="expjson">Cópia de segurança completa</button><button class="alt" data-act="expxlsx">Exportar para Excel</button><label class="btn alt" for="impIn" style="display:inline-flex;align-items:center;background:var(--card);color:var(--pri);border-color:var(--line);box-shadow:none">Repor uma cópia…</label><input type="file" id="impIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"><span class="note">${S.fr.length} frações · ${Object.keys(S.orc).length} orçamentos · ${Object.keys(S.pag).length} pagamentos · ${S.desp.length} faturas · ${S.reu.length} assembleias</span></div></section>`;
+}
+
+/* ---------- ORÇAMENTO ---------- */
+function vOrc(){
+  const o=orc(),prev=S.orc[String(+S.ano-1)];
+  if(!o)return `<h2>Orçamento de ${esc(S.ano)}</h2><div class="card"><p>Ainda não há orçamento para ${esc(S.ano)}.</p><div class="row"><button data-act="novoorc">Começar orçamento de ${esc(S.ano)}</button>${prev?`<button class="alt" data-act="novoorc" data-copia="1">Copiar o de ${esc(+S.ano-1)} e ajustar</button>`:''}</div></div>`;
+  const t=totals(o),pt=permTot();
+  const itens=(o.itens||[]).map(i=>`<tr><td class="it"><input data-it="${esc(i.id)}" data-k="desc" value="${esc(i.desc)}" aria-label="Descrição"></td><td class="it n" style="width:150px"><input data-it="${esc(i.id)}" data-k="valor" value="${esc(String(r2(i.valor)).replace('.',','))}" inputmode="decimal" style="text-align:right" aria-label="Valor anual"></td><td><button class="alt sm rat" data-act="rat" data-id="${esc(i.id)}">${esc(rateioTxt(i))}</button></td><td style="width:50px"><button class="alt sm" data-act="delit" data-id="${esc(i.id)}" aria-label="Apagar linha">✕</button></td></tr>`).join('');
+  const per=+o.per||12;
+  const mapa=frs().map(f=>{const q=quota(o,f);return `<tr><td><b>${esc(f.letra)}</b> ${esc(f.andar)}</td><td>${esc(f.nome)}</td><td class="n">${esc(f.permil)}‰</td><td class="n">${eur(q.anual)}</td><td class="n"><b>${eur(q.per)}</b></td></tr>`}).join('');
+  return `<div class="row" style="justify-content:space-between"><h2>Orçamento de ${esc(S.ano)} <span class="pill">${o.estado==='aprovado'?'Aprovado em assembleia':'Rascunho'}</span></h2>
+  <div class="row"><button class="alt" data-act="estado">${o.estado==='aprovado'?'Voltar a rascunho':'Marcar como aprovado'}</button><button data-act="pdforc">Descarregar PDF</button></div></div>
+  <div class="grid2"><section>
+   <div class="card dita"><h3>Diga ou escreva o que entra no orçamento</h3>
+   <p class="note">Por exemplo: «limpeza 80 euros por mês, eletricidade 600, seguro do prédio 450, tira a manutenção do elevador». ${S.dict?'Carregue em «Ditar» e fale; carregue outra vez para parar.':'Para ditar: no telemóvel, o microfone do teclado; no Mac, carregue duas vezes na tecla fn.'}</p>
+   <textarea id="dita" placeholder="Escreva ou dite aqui…"></textarea>
+   <div class="row" style="margin-top:10px">${S.dict?'<button class="alt mic" data-act="mic" data-alvo="dita">Ditar</button>':''}<button data-act="interp" id="btnInterp">Pôr no orçamento</button><span class="note" id="interpMsg"></span></div></div>
+   <h3 style="margin-top:26px">Despesas previstas (valores anuais)</h3>
+   <p class="note" style="margin-top:-4px">Em «Quem paga» escolhe que frações pagam cada despesa (por exemplo, as garagens não pagam o elevador) e se é por permilagem ou em partes iguais.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th style="width:46%">Descrição</th><th class="n">Valor anual</th><th>Quem paga</th><th></th></tr></thead><tbody>${itens||'<tr><td colspan="4" class="note">Sem linhas. Dite acima ou acrescente uma linha.</td></tr>'}</tbody></table></div>
+   <button class="alt sm" data-act="addit" style="margin-top:10px">+ Acrescentar linha</button>
+  </section>
+  <aside class="card"><span class="note">Total anual a pagar pelos condóminos</span><div class="big">${eur(t.tot)}</div>
+   <table style="margin-top:12px"><tr><td>Despesas</td><td class="n">${eur(t.sub)}</td></tr>
+   <tr><td><label class="row" style="gap:6px">Fundo comum de reserva <input id="oFcr" value="${esc(o.fcr)}" inputmode="decimal" style="width:64px"> %</label></td><td class="n">${eur(t.fcr)}</td></tr>
+   <tr><td><b>Total</b></td><td class="n"><b>${eur(t.tot)}</b></td></tr></table>
+   <p class="note">${+o.fcr<10?'<span class="warn">A lei exige pelo menos 10% para o fundo comum de reserva.</span>':'O fundo comum de reserva tem de ser pelo menos 10%.'}</p>
+   <label class="f">Pagamento das quotas<select id="oPer">${Object.entries(PERS).sort((a,b)=>b[0]-a[0]).map(([k,v])=>`<option value="${k}"${+k===per?' selected':''}>${v}</option>`).join('')}</select></label>
+  </aside></div>
+  <section style="margin-top:36px"><h2>Quanto paga cada fração</h2>
+  ${Math.abs(pt-1000)>0.01?`<p class="warn">As permilagens somam ${esc(+pt.toFixed(3))}‰ em vez de 1000‰ — reveja as frações.</p>`:''}
+  ${S.fr.length?`<div><table class="stack"><thead><tr><th>Fração</th><th>Condómino</th><th class="n">Permilagem</th><th class="n">Por ano</th><th class="n">${PERS[per]}</th></tr></thead><tbody>${mapa}</tbody></table></div>`:'<p class="card">Registe as frações para ver as quotas.</p>'}
+  </section>`;
+}
+
+/* ---------- QUOTAS ---------- */
+function vQuotas(){
+  const o=orc();
+  if(!o)return `<h2>Quotas de ${esc(S.ano)}</h2><p class="card">Primeiro faça o orçamento de ${esc(S.ano)} — as quotas saem daí. <a href="#orcamento">Ir para o orçamento</a></p>`;
+  const per=+o.per||12;let rec=0,dev=0;
+  const head=Array.from({length:per},(_,i)=>`<th>${esc(perLabel(per,i))}</th>`).join('');
+  const rows=frs().map(f=>{const q=quota(o,f);return `<tr><td style="white-space:nowrap"><b>${esc(f.letra)}</b> <span class="note">${esc(f.nome||f.andar)}</span></td>${Array.from({length:per},(_,i)=>{const p=S.pag[S.ano+'_'+f.id+'_'+i];if(p){rec+=+p.valor;return `<td><button class="cell pago" data-act="pg" data-f="${esc(f.id)}" data-i="${i}">Pago ${esc(dcurta(p.data).slice(0,5))}<br>Recibo ${esc(p.n)}</button></td>`}dev+=q.per;return `<td><button class="cell falta" data-act="pg" data-f="${esc(f.id)}" data-i="${i}">${eur(q.per)}</button></td>`}).join('')}</tr>`}).join('');
+  return `<h2>Quotas e recibos de ${esc(S.ano)}</h2>
+  <p class="note">Carregue numa quota para a dar como paga e emitir o recibo. Carregue numa quota paga para voltar a descarregar o recibo.</p>
+  <div class="kpis"><div><b class="good">${eur(rec)}</b><span>recebido</span></div><div><b>${eur(dev)}</b><span>por receber</span></div><div><b>${eur(totals(o).tot)}</b><span>orçamento anual</span></div></div>
+  ${S.fr.length?`<div class="scroll"><table><thead><tr><th>Fração</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="card">Registe as frações primeiro.</p>'}`;
+}
+
+
+
+/* ---------- QR code das faturas (AT) ---------- */
+const loadJsQR=()=>window.jsQR?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
+async function lerQR(file){
+  try{await loadJsQR();const bm=await createImageBitmap(file);
+    for(const max of [1400,2200,900]){const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0,c.width,c.height);
+      const r=jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&/A:\d{9}\*/.test(r.data))return qrAT(r.data)}
+  }catch(e){}return null}
+function qrAT(t){const f={};t.split('*').forEach(p=>{const i=p.indexOf(':');if(i>0)f[p.slice(0,i)]=p.slice(i+1)});
+  const dt=/^\d{8}$/.test(f.F||'')?f.F.slice(0,4)+'-'+f.F.slice(4,6)+'-'+f.F.slice(6,8):'';
+  return{nif:f.A||'',num:f.G||'',data:dt,valor:f.O?r2(parseFloat(f.O)):0,tipo:f.D||''}}
+function memoriaForn(nif){const ds=S.desp.filter(d=>d.nif===nif&&nif).sort((a,b)=>String(b.data).localeCompare(String(a.data)));const d=ds[0];if(!d)return{};const rb=(S.orc[S.ano]?.itens||[]).find(i=>i.id===d.rub)||(S.orc[S.ano]?.itens||[]).find(i=>i.desc===d.rubNome);return{forn:d.forn,rub:rb?.id||''}}
+
+/* ---------- DESPESAS ---------- */
+const rubricas=()=>(orc()?.itens||[]).filter(i=>i.desc);
+const rubNome=d=>{const it=(S.orc[d.ano]?.itens||[]).find(i=>i.id===d.rub);return it?it.desc:(d.rubNome||'Sem rubrica')};
+const despAno=()=>S.desp.filter(d=>d.ano===S.ano).sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+function vDesp(){
+  const o=orc(),ds=despAno(),rb=rubricas();
+  const gasto={};ds.forEach(d=>{const k=rubNome(d);gasto[k]=(gasto[k]||0)+(+d.valor||0)});
+  const tot=ds.reduce((s,d)=>s+(+d.valor||0),0),porPagar=ds.filter(d=>!d.dataPag).reduce((s,d)=>s+(+d.valor||0),0);
+  const linhas=[...rb.map(i=>({n:i.desc,orc:+i.valor||0})),...Object.keys(gasto).filter(k=>!rb.some(i=>i.desc===k)).map(k=>({n:k,orc:0}))];
+  const opts=sel=>`<option value="">— rubrica —</option>${rb.map(i=>`<option value="${esc(i.id)}"${i.id===sel?' selected':''}>${esc(i.desc)}</option>`).join('')}`;
+  const rows=ds.map(d=>`<tr data-d="${esc(d.id)}"><td style="width:140px"><input type="date" data-dk="data" value="${esc(d.data)}"></td><td><select data-dk="rub">${opts(d.rub)}${d.rub&&!rb.some(i=>i.id===d.rub)?`<option selected value="${esc(d.rub)}">${esc(d.rubNome||'?')}</option>`:''}</select></td><td><input data-dk="forn" value="${esc(d.forn)}" placeholder="Fornecedor"></td><td style="width:110px"><input data-dk="num" value="${esc(d.num)}" placeholder="N.º"></td><td style="width:110px"><input data-dk="valor" inputmode="decimal" style="text-align:right" value="${esc(r2(d.valor).toFixed(2).replace('.',','))}"></td><td style="width:140px"><input type="date" data-dk="dataPag" value="${esc(d.dataPag)}" title="Data de pagamento"></td><td style="width:44px">${d.foto?`<button class="alt sm" data-act="verfoto" data-id="${esc(d.foto)}">Ver</button>`:''}</td><td style="width:44px"><button class="alt sm" data-act="deldesp" data-id="${esc(d.id)}" aria-label="Apagar">✕</button></td></tr>`).join('');
+  return `<div class="row" style="justify-content:space-between"><h2>Despesas de ${esc(S.ano)}</h2>${ds.length?'<button class="alt" data-act="pdfcontas">Relatório de contas (PDF)</button>':''}</div>
+  ${!o?`<p class="card">Faça primeiro o orçamento de ${esc(S.ano)}: as rubricas das despesas são as linhas do orçamento. <a href="#orcamento">Ir para o orçamento</a></p>`:''}
+  <div class="card foto"><label class="btn" for="fotoIn">Fotografar ou escolher fatura</label><input type="file" id="fotoIn" accept="image/*" capture="environment">
+   <div><b>A app lê o código QR da fatura</b><div class="note">Número, data, valor e NIF do fornecedor. Depois do primeiro registo, lembra-se do nome e da rubrica de cada fornecedor. A fotografia fica guardada com a despesa.</div></div><span class="note" id="fotoMsg">${S.lendo?'A ler a fatura…':''}</span></div>
+  <div class="kpis"><div><b>${eur(tot)}</b><span>gasto até agora</span></div><div><b>${eur(o?totals(o).sub:0)}</b><span>orçamentado (sem fundo de reserva)</span></div><div><b class="${porPagar?'warn':''}">${eur(porPagar)}</b><span>faturas por pagar</span></div></div>
+  <section><h3>Faturas</h3><div class="scroll"><table class="desp"><thead><tr><th>Data</th><th>Rubrica</th><th>Fornecedor</th><th>N.º fatura</th><th class="n">Valor</th><th>Paga em</th><th></th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="note" style="padding:12px">Ainda não há faturas este ano.</td></tr>'}</tbody></table></div>
+  <button class="alt sm" data-act="adddesp" style="margin-top:10px">+ Nova linha</button></section>
+  <aside class="card" style="margin-top:28px"><h3>Orçado e gasto por rubrica</h3>${linhas.map(l=>{const g=gasto[l.n]||0,p=l.orc?Math.min(100,g/l.orc*100):(g?100:0);return `<div class="rub"><span>${esc(l.n)}</span><div class="bar"><i class="${g>l.orc?'over':''}" style="width:${p.toFixed(1)}%"></i></div><span class="n" style="white-space:nowrap">${eur(g)} <span class="note">/ ${eur(l.orc)}</span></span></div>`}).join('')||'<p class="note">Sem rubricas.</p>'}</aside>`;
+}
+const novaDesp=x=>({id:uid(),ano:S.ano,data:today(),rub:'',rubNome:'',forn:'',nif:'',num:'',valor:0,dataPag:'',foto:'',...x});
+function guardarDesp(d){const it=(S.orc[d.ano]?.itens||[]).find(i=>i.id===d.rub);d.rubNome=it?it.desc:(d.rubNome||'');put('despesas/'+d.id,d)}
+async function encolher(file,max=1600,q=.8){try{const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',q))}catch(e){return file}}
+async function lerFatura(file){
+  if(!file)return;S.lendo=true;render();const img=await encolher(file);let foto='',lido={};
+  const qr=await lerQR(file);
+  if(qr){const m=memoriaForn(qr.nif);lido={nif:qr.nif,num:qr.num,data:qr.data,valor:qr.valor,forn:m.forn||'',rub:m.rub||'',pago:/FR|RC|RG/.test(qr.tipo)}}
+  try{if(S.assets){const a=await S.assets.upload(img);foto=a.id}}catch(e){toast(e?.message||'Não foi possível guardar a fotografia.')}
+  try{
+    if(S.sample&&(!qr||!lido.forn)&&(await S.sample.limits()).images){
+      const rb=rubricas().map(i=>({id:i.id,rubrica:i.desc}));
+      const r=await S.sample.json(`Esta é a fotografia de uma fatura ou recibo de uma despesa de um condomínio em Portugal. Lê-a e devolve APENAS JSON:
+{"fornecedor":"nome do fornecedor","nif":"NIF do fornecedor","num":"número da fatura","data":"AAAA-MM-DD","valor":total a pagar com IVA em euros (número),"rub":"id da rubrica que melhor corresponde, ou vazio","pago":true se for fatura-recibo ou recibo}
+Rubricas do orçamento: ${JSON.stringify(rb)}
+Escolhe a rubrica pelo tipo de serviço (água, luz, elevador, limpeza, seguro, obras, manutenção…). Se não conseguires ler um campo, deixa-o vazio.`,{images:[img]})||{};
+      lido={...r,fornecedor:undefined,forn:r.fornecedor,...Object.fromEntries(Object.entries(lido).filter(([k,v])=>v))};
+    }
+  }catch(e){}
+  S.lendo=false;
+  const ok=v=>typeof v==='string'?v.slice(0,120):'';const data=/^\d{4}-\d{2}-\d{2}$/.test(lido.data||'')?lido.data:today();
+  const d=novaDesp({foto,nif:ok(lido.nif),forn:ok(lido.forn),num:ok(lido.num),data,valor:r2(num(lido.valor)),rub:rubricas().some(i=>i.id===lido.rub)?lido.rub:'',dataPag:lido.pago?data:''});
+  if(S.orc[data.slice(0,4)])d.ano=data.slice(0,4);
+  render();dlgDesp(d,qr?'Li o código QR da fatura.'+(lido.forn?'':' É a primeira deste fornecedor: escreva o nome e a rubrica — da próxima vez já me lembro.'):(S.sample?'':'Não encontrei o código QR. Preencha os campos à mão.'));
+}
+function dlgDesp(d,aviso){
+  const dl=$('#dlg'),rb=(S.orc[d.ano]?.itens||[]).filter(i=>i.desc);
+  dl.innerHTML=`<h3>Confirmar despesa</h3>${aviso?`<p class="note">${esc(aviso)}</p>`:''}${d.foto?`<img id="dFoto" alt="Fatura" style="width:100%;max-height:200px;object-fit:contain;border-radius:10px;background:var(--soft);margin-bottom:10px">`:''}
+  <div class="fields"><label class="f" style="grid-column:1/-1">Rubrica<select id="dRub"><option value="">— escolher —</option>${rb.map(i=>`<option value="${esc(i.id)}"${i.id===d.rub?' selected':''}>${esc(i.desc)}</option>`).join('')}</select></label>
+  <label class="f" style="grid-column:span 2">Fornecedor<input id="dForn" value="${esc(d.forn)}"></label><label class="f">NIF<input id="dNif" value="${esc(d.nif)}" inputmode="numeric"></label><label class="f">N.º fatura<input id="dNum" value="${esc(d.num)}"></label><label class="f">Valor (€)<input id="dVal" inputmode="decimal" value="${esc(r2(d.valor).toFixed(2).replace('.',','))}"></label>
+  <label class="f">Data da fatura<input type="date" id="dData" value="${esc(d.data)}"></label><label class="f">Paga em<input type="date" id="dPag" value="${esc(d.dataPag)}"></label></div>
+  <div class="row" style="margin-top:16px"><button data-d="ok">Guardar despesa</button><button class="alt" data-d="x">Cancelar</button></div>`;
+  if(d.foto&&S.fotoUrl)S.fotoUrl(d.foto).then(u=>{const im=$('#dFoto');if(im&&u)im.src=u}).catch(()=>{});
+  dl.onclick=ev=>{const k=ev.target.dataset.d;if(!k)return;if(k==='x'){dl.close();return}
+    Object.assign(d,{rub:$('#dRub').value,forn:$('#dForn').value.trim(),nif:$('#dNif').value.trim(),num:$('#dNum').value.trim(),valor:r2(num($('#dVal').value)),data:$('#dData').value||today(),dataPag:$('#dPag').value});d.ano=d.data.slice(0,4);
+    S.desp=S.desp.filter(x=>x.id!==d.id).concat(d);guardarDesp(d);dl.close();render();toast('Despesa guardada.')};
+  dl.showModal();
+}
+function pdfContas(){
+  const o=orc(),doc=novoPdf();if(!doc)return;const ds=despAno().reverse();cab(doc);
+  const rec=Object.values(S.pag).filter(p=>p.ano===S.ano).reduce((s,p)=>s+(+p.valor||0),0);const gas=ds.reduce((s,d)=>s+(+d.valor||0),0);
+  let y=titulo(doc,`Relatório de contas de ${S.ano}`,52,`Situação a ${dtxt(today())}`);
+  const box=(x,l,v,c)=>{col(doc,C.soft,'f');doc.roundedRect(x,y,56,20,3,3,'F');doc.setFont('helvetica','normal');doc.setFontSize(8.5);col(doc,C.mute);doc.text(clean(l),x+4,y+7);doc.setFont('helvetica','bold');doc.setFontSize(14);col(doc,c||C.ink);doc.text(clean(eur(v)),x+4,y+15.5)};
+  box(20,'Quotas recebidas',rec);box(82,'Despesas',gas);box(144,'Saldo',rec-gas,rec-gas<0?[179,38,30]:C.pri);y+=30;
+  const th=(cols,y)=>{col(doc,C.pri,'f');doc.roundedRect(15,y-5,180,8,1.5,1.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);cols.forEach(([t,x,al])=>doc.text(clean(t),x,y,al?{align:al}:{}));col(doc,C.ink);return y+8};
+  const H1=[['Rubrica',19],['Orçado',120,'right'],['Realizado',155,'right'],['Diferença',191,'right']];y=th(H1,y);
+  const g={};ds.forEach(d=>{const k=rubNome(d);g[k]=(g[k]||0)+(+d.valor||0)});
+  const L=[...(o?.itens||[]).map(i=>[i.desc,+i.valor||0]),...Object.keys(g).filter(k=>!(o?.itens||[]).some(i=>i.desc===k)).map(k=>[k,0])];
+  L.forEach(([n,v],k)=>{if(y>270){doc.addPage();y=24;y=th(H1,y)}if(k%2){col(doc,C.soft,'f');doc.rect(15,y-4.6,180,7,'F')}const r=g[n]||0;doc.setFont('helvetica','normal');doc.setFontSize(9.5);col(doc,C.ink);doc.text(clean(n).slice(0,60),19,y);doc.text(clean(eur(v)),120,y,{align:'right'});doc.text(clean(eur(r)),155,y,{align:'right'});col(doc,r>v?[179,38,30]:C.ink);doc.text(clean(eur(v-r)),191,y,{align:'right'});col(doc,C.ink);y+=7});
+  y+=8;if(y>240){doc.addPage();y=24}doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('Faturas registadas',20,y);y+=8;
+  const H2=[['Data',19],['Rubrica',42],['Fornecedor',92],['N.º',140],['Valor',172,'right'],['Paga',191,'right']];y=th(H2,y);
+  ds.forEach((d,k)=>{if(y>276){doc.addPage();y=24;y=th(H2,y)}if(k%2){col(doc,C.soft,'f');doc.rect(15,y-4.6,180,7,'F')}doc.setFont('helvetica','normal');doc.setFontSize(8.8);col(doc,C.ink);doc.text(clean(dcurta(d.data)),19,y);doc.text(clean(rubNome(d)).slice(0,28),42,y);doc.text(clean(d.forn||'').slice(0,26),92,y);doc.text(clean(d.num||'').slice(0,16),140,y);doc.text(clean(eur(d.valor)),172,y,{align:'right'});doc.text(d.dataPag?clean(dcurta(d.dataPag)):'-',191,y,{align:'right'});y+=7});
+  guardar(doc,`Contas ${S.ano}.pdf`);
+}
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='fotoIn'){const f=t.files?.[0];t.value='';lerFatura(f);return}
+  const tr=t.closest('tr[data-d]');if(!tr||!t.dataset.dk)return;const d=S.desp.find(x=>x.id===tr.dataset.d);if(!d)return;
+  const k=t.dataset.dk;d[k]=k==='valor'?r2(num(t.value)):t.value;guardarDesp(d)});
+
+
+/* ---------- cópias ---------- */
+const tudo=()=>({app:'condominio-lote6',versao:1,exportado:new Date().toISOString(),info:S.info,fracoes:S.fr,orcamentos:Object.values(S.orc),pagamentos:Object.values(S.pag),despesas:S.desp,reunioes:S.reu});
+async function expJson(){if(!S.dl){toast('Para descarregar, abra a app no claude.ai com sessão iniciada.');return}
+  try{await S.dl.save({filename:`Condominio Lote 6 - copia ${today()}.json`,data:JSON.stringify(tudo(),null,1)});toast('Cópia de segurança descarregada.')}catch(e){if(e?.code!=='declined')toast('Não foi possível descarregar.')}}
+const loadXlsx=()=>window.XLSX?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
+async function expXlsx(){if(!S.dl){toast('Para descarregar, abra a app no claude.ai com sessão iniciada.');return}
+  toast('A preparar o Excel…');try{await loadXlsx()}catch(e){toast('Não foi possível preparar o Excel.');return}
+  const X=window.XLSX,wb=X.utils.book_new(),add=(n,rows)=>X.utils.book_append_sheet(wb,X.utils.json_to_sheet(rows.length?rows:[{}]),n);
+  const fl=id=>S.fr.find(f=>f.id===id)||{};
+  add('Frações',frs().map(f=>({'Fração':f.letra,'Andar':f.andar,'Tipo':f.tipo||'Habitação','Permilagem':+f.permil,'Condómino':f.nome,'NIF':f.nif,'Contacto':f.contacto,'Morada cartas':moradaDe(f).join(', ')})));
+  add('Orçamentos',Object.values(S.orc).sort((a,b)=>a.ano-b.ano).flatMap(o=>[...o.itens.map(i=>({'Ano':+o.ano,'Rubrica':i.desc,'Valor anual':+i.valor,'Quem paga':rateioTxt(i),'Estado':o.estado})),{'Ano':+o.ano,'Rubrica':`Fundo comum de reserva (${o.fcr}%)`,'Valor anual':r2(totals(o).fcr),'Quem paga':'','Estado':o.estado}]));
+  add('Quotas por fração',Object.values(S.orc).sort((a,b)=>a.ano-b.ano).flatMap(o=>frs().map(f=>{const q=quota(o,f);return{'Ano':+o.ano,'Fração':f.letra,'Condómino':f.nome,'Por ano':q.anual,[PERS[+o.per||12]]:q.per}})));
+  add('Pagamentos e recibos',Object.values(S.pag).sort((a,b)=>String(a.n).localeCompare(String(b.n))).map(p=>({'Recibo':p.n,'Ano':+p.ano,'Fração':fl(p.fid).letra,'Condómino':fl(p.fid).nome,'Período':perLabel(+(S.orc[p.ano]?.per||12),p.i),'Valor':+p.valor,'Data':dcurta(p.data)})));
+  add('Despesas',[...S.desp].sort((a,b)=>String(a.data).localeCompare(String(b.data))).map(d=>({'Ano':+d.ano,'Data':dcurta(d.data),'Rubrica':rubNome(d),'Fornecedor':d.forn,'N.º fatura':d.num,'Valor':+d.valor,'Paga em':dcurta(d.dataPag)})));
+  add('Assembleias',S.reu.map(r=>({'Data':dcurta(r.data),'Tipo':r.tipo==='extra'?'Extraordinária':'Ordinária','Ata n.º':r.numAta,'Local':r.local,'Ordem de trabalhos':r.ordem,'Presentes':frs().filter(f=>(r.presentes||[]).includes(f.id)).map(f=>f.letra).join(', '),'Ata':r.ata})));
+  const out=X.write(wb,{bookType:'xlsx',type:'array'});
+  try{await S.dl.save({filename:`Condominio Lote 6 - ${today()}.xlsx`,data:new Uint8Array(out)});toast('Excel descarregado.')}catch(e){if(e?.code!=='declined')toast('Não foi possível descarregar.')}}
+async function impJson(file){
+  let d;try{d=JSON.parse(await file.text())}catch(e){toast('Este ficheiro não é uma cópia válida.');return}
+  if(d?.app!=='condominio-lote6'){toast('Este ficheiro não é uma cópia desta app.');return}
+  const dl=$('#dlg');dl.innerHTML=`<h3>Repor cópia de ${esc(dcurta((d.exportado||'').slice(0,10)))}?</h3><p>Vai repor ${(d.fracoes||[]).length} frações, ${(d.orcamentos||[]).length} orçamentos, ${(d.pagamentos||[]).length} pagamentos, ${(d.despesas||[]).length} faturas e ${(d.reunioes||[]).length} assembleias. O que tiver o mesmo registo é substituído pela versão da cópia; o resto fica como está.</p><div class="row"><button data-d="ok">Repor</button><button class="alt" data-d="x">Cancelar</button></div>`;
+  dl.onclick=async ev=>{const k=ev.target.dataset.d;if(!k)return;dl.close();if(k!=='ok')return;
+    toast('A repor…',8000);if(d.info)await put('cond/info',d.info);
+    for(const f of d.fracoes||[])if(f.id)await put('fracoes/'+f.id,f);
+    for(const o of d.orcamentos||[])if(o.ano)await put('orcamentos/'+o.ano,o);
+    for(const p of d.pagamentos||[])if(p.id)await put('pagamentos/'+p.id,p);
+    for(const x of d.despesas||[])if(x.id)await put('despesas/'+x.id,x);
+    for(const r of d.reunioes||[])if(r.id)await put('reunioes/'+r.id,r);
+    toast('Cópia reposta.')};
+  dl.showModal();
+}
+document.addEventListener('change',e=>{if(e.target.id==='impIn'){const f=e.target.files?.[0];e.target.value='';if(f)impJson(f)}});
+
+/* ---------- ASSEMBLEIAS ---------- */
+const ORDEM=a=>`1. Apreciação, discussão e votação das contas do exercício de ${+a-1}.\n2. Apreciação, discussão e votação do orçamento para ${a}.\n3. Eleição do administrador para ${a}.\n4. Outros assuntos de interesse para o condomínio.`;
+function vReu(){
+  const rs=[...S.reu].sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+  const r=S.reu.find(x=>x.id===S.sel)||rs[0];if(r)S.sel=r.id;
+  const list=rs.map(x=>`<a href="#assembleias" data-act="selreu" data-id="${esc(x.id)}" class="${x===r?'on':''}">${esc(dtxt(x.data)||'Sem data')}<br><span class="note">${esc(x.tipo==='extra'?'Extraordinária':'Ordinária')}</span></a>`).join('');
+  let ed='<p class="card">Ainda não há assembleias. Crie a primeira para fazer as convocatórias.</p>';
+  if(r){
+    const pres=new Set(r.presentes||[]);const pp=S.fr.filter(f=>pres.has(f.id)).reduce((s,f)=>s+(+f.permil||0),0);
+    ed=`<div class="card"><h3>Convocatória</h3><div class="fields">
+    <label class="f">Tipo<select data-r="tipo"><option value="ord"${r.tipo!=='extra'?' selected':''}>Ordinária</option><option value="extra"${r.tipo==='extra'?' selected':''}>Extraordinária</option></select></label>
+    <label class="f">Dia<input type="date" data-r="data" value="${esc(r.data)}"></label>
+    <label class="f">Hora<input type="time" data-r="hora" value="${esc(r.hora)}"></label>
+    <label class="f" style="grid-column:1/-1">Local<input data-r="local" value="${esc(r.local)}"></label>
+    <label class="f">2.ª convocatória — dia<input type="date" data-r="data2" value="${esc(r.data2)}"></label>
+    <label class="f">2.ª convocatória — hora<input type="time" data-r="hora2" value="${esc(r.hora2)}"></label>
+    <label class="f" style="grid-column:1/-1">Ordem de trabalhos<textarea data-r="ordem" rows="5">${esc(r.ordem)}</textarea></label>
+    <label class="f">Data da carta<input type="date" data-r="dataCarta" value="${esc(r.dataCarta)}"></label></div>
+    <p class="note">A lei pede envio por carta registada (ou entrega em mão com assinatura) com pelo menos 10 dias de antecedência.</p>
+    <div class="row"><button data-act="pdfconv">Convocatórias para imprimir (uma por condómino)</button>${orc()?'<button class="alt" data-act="pdforc">Orçamento em anexo</button>':''}</div></div>
+    <div class="card" style="margin-top:20px"><h3>Ata</h3>
+    <div class="fields"><label class="f">Ata n.º<input data-r="numAta" value="${esc(r.numAta)}" inputmode="numeric"></label>
+    <label class="f">Reuniu em<select data-r="conv"><option value="1"${r.conv!=='2'?' selected':''}>1.ª convocatória</option><option value="2"${r.conv==='2'?' selected':''}>2.ª convocatória</option></select></label></div>
+    <p style="margin:14px 0 6px;font-weight:600">Presentes ou representados — <span class="${pp>500?'good':''}">${esc(+pp.toFixed(3))}‰</span> <span class="note">${pp>500?'(há quórum em 1.ª convocatória)':'(em 1.ª convocatória é preciso mais de 500‰)'}</span></p>
+    <div class="pres">${frs().map(f=>`<label><input type="checkbox" data-pres="${esc(f.id)}"${pres.has(f.id)?' checked':''}> <span><b>${esc(f.letra)}</b> ${esc(f.nome)} <span class="note">${esc(f.permil)}‰</span></span></label>`).join('')}</div>
+    <div class="dita" style="margin-top:16px"><label class="f">O que se decidiu (dite ou escreva, ponto por ponto)<textarea data-r="notas" id="notas" rows="5" placeholder="Ponto 1: contas aprovadas por unanimidade.&#10;Ponto 2: orçamento aprovado com o voto contra da fração C.&#10;Ponto 3: …">${esc(r.notas)}</textarea></label>
+    <div class="row" style="margin-top:10px">${S.dict?'<button class="alt mic" data-act="mic" data-alvo="notas">Ditar</button>':''}${S.sample?'<button data-act="redigir" id="btnRed">Redigir a ata com Claude</button>':''}<button class="${S.sample?'alt':''}" data-act="modelo">Preparar a ata a partir das notas</button></div></div>
+    <label class="f" style="margin-top:16px">Texto da ata (pode corrigir à vontade)<textarea data-r="ata" id="ataTxt" rows="16">${esc(r.ata)}</textarea></label>
+    <div class="row" style="margin-top:12px"><button data-act="pdfata">Ata para imprimir</button><button class="alt" data-act="pdfatacartas">Cartas com a ata para todos</button><button class="alt" data-act="delreu">Apagar assembleia</button></div></div>`;
+  }
+  return `<div class="row" style="justify-content:space-between"><h2>Assembleias</h2><button data-act="novareu">Nova assembleia</button></div>
+  <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,3fr)"><div class="list">${list}</div><div>${ed}</div></div>`;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('submit',e=>{
+  e.preventDefault();if(e.target.id==='lgForm')return;
+  if(e.target.id==='frForm'){
+    const v=id=>$('#'+id).value.trim();const id=S.editFr?.id||uid();
+    const f={id,letra:v('fLetra'),andar:v('fAndar'),tipo:$('#fTipo').value,permil:num(v('fPermil')),nome:v('fNome'),nif:v('fNif'),contacto:v('fCont'),morada:$('#fMorada').value.trim()};
+    if(!f.letra||!f.permil){toast('Indique a fração e a permilagem.');return}
+    S.editFr=null;put('fracoes/'+id,f);document.activeElement?.blur();toast('Fração '+f.letra+' guardada.');
+  }
+  if(e.target.id==='infoForm'){
+    const v=id=>$('#'+id).value.trim();
+    put('cond/info',{nome:v('iNome'),morada:v('iMorada'),cp:v('iCp'),nif:v('iNif'),admin:v('iAdmin'),iban:v('iIban'),local:v('iLocal')});document.activeElement?.blur();toast('Dados do condomínio guardados.');
+  }
+});
+
+document.addEventListener('change',e=>{
+  const t=e.target,o=orc();
+  if(t.dataset.it&&o){const it=o.itens.find(x=>x.id===t.dataset.it);if(!it)return;it[t.dataset.k]=t.dataset.k==='valor'?num(t.value):t.value.trim();saveOrc(o)}
+  if(t.id==='oFcr'&&o){o.fcr=num(t.value);saveOrc(o)}
+  if(t.id==='oPer'&&o){if(Object.keys(S.pag).some(k=>k.startsWith(S.ano+'_'))){toast('Já há quotas pagas neste ano: a periodicidade não pode mudar.');t.value=o.per;return}o.per=+t.value;saveOrc(o)}
+  const r=S.reu.find(x=>x.id===S.sel);
+  if(r&&t.dataset.r){r[t.dataset.r]=t.value;if(t.dataset.r==='data'&&t.value&&!r.data2Manual){r.data2=addDays(t.value,7);}if(t.dataset.r==='data2')r.data2Manual=true;saveReu(r)}
+  if(r&&t.dataset.pres){const s=new Set(r.presentes||[]);t.checked?s.add(t.dataset.pres):s.delete(t.dataset.pres);r.presentes=[...s];saveReu(r)}
+});
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='mic')return micToggle(b);
+  if(a==='edfr'){S.editFr={...S.fr.find(f=>f.id===b.dataset.id)};render();$('#fLetra')?.focus()}
+  if(a==='cancfr'){S.editFr=null;render()}
+  if(a==='delfr'){if(b.dataset.ok){const id=S.editFr.id;S.editFr=null;del('fracoes/'+id)}else{b.dataset.ok=1;b.textContent='Confirmar apagar?'}}
+  if(a==='novoorc'){const prev=S.orc[String(+S.ano-1)];const o={ano:S.ano,itens:b.dataset.copia&&prev?prev.itens.map(i=>({...i,id:uid()})):[],fcr:prev?.fcr??10,per:prev?.per??12,estado:'rascunho'};S.orc[S.ano]=o;saveOrc(o);render()}
+  if(a==='addit'){const o=orc();o.itens.push({id:uid(),desc:'',valor:0});saveOrc(o);render();const ins=document.querySelectorAll('td.it input[data-k=desc]');ins[ins.length-1]?.focus()}
+  if(a==='delit'){const o=orc();o.itens=o.itens.filter(i=>i.id!==b.dataset.id);saveOrc(o);render()}
+  if(a==='estado'){const o=orc();o.estado=o.estado==='aprovado'?'rascunho':'aprovado';saveOrc(o);render()}
+  if(a==='interp')interpretar();
+  if(a==='rat')dlgRateio(b.dataset.id);
+  if(a==='adddesp'){const d=novaDesp();S.desp.push(d);guardarDesp(d);render();document.querySelector(`tr[data-d="${d.id}"] select`)?.focus()}
+  if(a==='deldesp'){if(b.dataset.ok){S.desp=S.desp.filter(x=>x.id!==b.dataset.id);del('despesas/'+b.dataset.id);render()}else{b.dataset.ok=1;b.textContent='Apagar?'}}
+  if(a==='pdfcontas')pdfContas();
+  if(a==='verfoto'){const dl=$('#dlg');dl.innerHTML='<p class="note">A abrir a fatura…</p><img id="vf" alt="Fatura" style="width:100%;max-height:75vh;object-fit:contain"><div class="row" style="margin-top:12px"><button data-d="x">Fechar</button></div>';dl.onclick=ev=>{if(ev.target.dataset.d)dl.close()};dl.showModal();try{const u=await S.fotoUrl(b.dataset.id);if(u){$('#vf').src=u;dl.querySelector('.note').remove()}}catch(e){}}
+  if(a==='expjson')expJson();
+  if(a==='expxlsx')expXlsx();
+  if(a==='pg')dlgPag(b.dataset.f,+b.dataset.i);
+  if(a==='novareu'){const I=INFO(),d=addDays(today(),14);const r={id:uid(),tipo:'ord',data:d,hora:'20:30',data2:addDays(d,7),hora2:'20:30',local:I.local||'Hall de entrada do prédio',ordem:ORDEM(S.ano),dataCarta:today(),presentes:[],notas:'',ata:'',conv:'1',numAta:String(S.reu.length+1)};S.reu.push(r);S.sel=r.id;saveReu(r);render()}
+  if(a==='selreu'){e.preventDefault();S.sel=b.dataset.id;render()}
+  if(a==='delreu'){if(b.dataset.ok){del('reunioes/'+S.sel);S.reu=S.reu.filter(x=>x.id!==S.sel);S.sel=null;render()}else{b.dataset.ok=1;b.textContent='Confirmar apagar?'}}
+  if(a==='redigir')redigir();
+  if(a==='modelo'){const r=S.reu.find(x=>x.id===S.sel);if(!r)return;const ta=$('#ataTxt');if(ta.value.trim()&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Substituir o texto atual?';return}r.ata=ataModelo(r);ta.value=r.ata;saveReu(r);b.textContent='Preparar a ata a partir das notas';delete b.dataset.ok}
+  if(a==='pdforc')pdfOrc();
+  if(a==='pdfconv')pdfConv();
+  if(a==='pdfata')pdfAta(false);
+  if(a==='pdfatacartas')pdfAta(true);
+});
+
+/* ---------- ditado ---------- */
+let micBtn=null,micAlvo=null;
+function micToggle(b){
+  const d=S.dict;if(!d)return;
+  if(micBtn){d.stop().catch(()=>{});return}
+  micBtn=b;micAlvo=b.dataset.alvo;
+  d.start().catch(err=>{micOff();toast(err?.code==='not_granted'?'Sem autorização para o microfone. Pode continuar a escrever.':'Não foi possível ligar o microfone.')});
+}
+function micOff(){document.querySelectorAll('.mic').forEach(x=>{x.classList.remove('on');x.textContent='Ditar'});micBtn=null}
+function appendTxt(t){const ta=document.getElementById(micAlvo);if(!ta||!t)return;ta.value=(ta.value.trim()?ta.value.replace(/\s*$/,' '):'')+t.trim();if(micAlvo==='notas')ta.dispatchEvent(new Event('change',{bubbles:true}))}
+
+/* ---------- interpretar o orçamento ---------- */
+function parseLocal(txt){
+  const out=[];const re=/([^\d\n;]+?)\s*(?:de|:|-|=)?\s*(\d[\d.\s]*(?:,\d{1,2})?)\s*(?:€|euros?)?(\s*(?:por|ao|\/|à)\s*m[eê]s|\s*mensa(?:l|is))?/gi;let m;
+  while((m=re.exec(txt))){let d=m[1].replace(/^[\s,.;e]+|^(mais|e)\s+/gi,'').replace(/[\s,]+$/,'').trim();if(!d)continue;let v=num(m[2]);if(m[3])v*=12;out.push({id:uid(),desc:cap(d),valor:r2(v)})}
+  return out;
+}
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const STOP=new Set(['a','o','as','os','de','do','da','dos','das','e','para','com','em','no','na']);
+const chave=t=>norm(t).split(' ').filter(w=>w.length>2&&!STOP.has(w));
+const procura=(o,t)=>{const k=chave(t);if(!k.length)return null;let best=null,sc=0;for(const i of o.itens){const ki=chave(i.desc);const c=k.filter(w=>ki.some(x=>x.startsWith(w.slice(0,5))||w.startsWith(x.slice(0,5)))).length;if(c>sc){sc=c;best=i}}return sc?best:null};
+function aplicarLocal(o,txt){let n=0,rem=[],alt=[],add=[];
+  txt=txt.replace(/\b(?:tira|tirar|retira|retirar|remove|remover|apaga|apagar|elimina|eliminar)\s+(?:a|o|as|os)?\s*([^,;.\n\d]+?)(?=$|[,;.\n]|\s+e\s)/gi,(m,w)=>{const it=procura(o,w);if(it){o.itens=o.itens.filter(x=>x!==it);rem.push(it.desc);n++}return ' '});
+  for(const p of parseLocal(txt)){const desc=p.desc.replace(/^(altera|alterar|muda|mudar|passa|poe|põe|pôr|mete)\s+(a|o|as|os)?\s*/i,'').replace(/\s+(passa\s+)?(para|a)$/i,'').trim();const it=procura(o,desc);
+    if(it){it.valor=p.valor;alt.push(it.desc);n++}else{o.itens.push({...p,desc:cap(desc)});add.push(desc);n++}}
+  const partes=[];if(add.length)partes.push(add.length+' acrescentada(s)');if(alt.length)partes.push(alt.length+' alterada(s)');if(rem.length)partes.push('retirada(s): '+rem.join(', '));
+  return{n,txt:'Linhas '+partes.join(' · ')+'.'}}
+async function interpretar(){
+  const ta=$('#dita'),txt=ta.value.trim(),o=orc(),msg=$('#interpMsg');if(!txt){toast('Escreva ou dite primeiro o que quer pôr no orçamento.');return}
+  const btn=$('#btnInterp');btn.disabled=true;msg.textContent='A tratar…';
+  try{
+    if(S.sample){
+      const atual=o.itens.map(i=>({desc:i.desc,valor:r2(i.valor)}));
+      const res=await S.sample.json(`És o assistente de um administrador de um condomínio em Portugal que está a preparar o orçamento anual de ${S.ano}.
+Orçamento atual (JSON, valores anuais em euros): ${JSON.stringify(atual)}
+O administrador disse: «${txt}»
+Devolve APENAS JSON neste formato: {"itens":[{"desc":"texto","valor":numero}],"nota":"uma frase curta em português de Portugal a dizer o que mudou"}
+Regras: devolve a lista COMPLETA já atualizada; acrescenta, altera ou retira linhas conforme o pedido; mantém tal e qual as linhas em que ele não tocou; valores sempre ANUAIS em euros (se ele disser por mês, multiplica por 12; por trimestre, por 4); descrições curtas, com maiúscula inicial, em português de Portugal; não incluas o fundo comum de reserva, que é calculado à parte; se ele não disser um valor, usa 0.`);
+      if(!res||!Array.isArray(res.itens))throw new Error('resposta');
+      const antes=new Map(o.itens.map(i=>[String(i.desc).trim().toLowerCase(),i]));
+      o.itens=res.itens.filter(i=>i&&i.desc).map(i=>{const d=String(i.desc).slice(0,120),old=antes.get(d.trim().toLowerCase());const n={id:old?.id||uid(),desc:d,valor:r2(num(i.valor))};if(old?.rateio)n.rateio=old.rateio;return n});
+      msg.textContent=res.nota?String(res.nota).slice(0,200):'Orçamento atualizado.';
+    }else{
+      const r=aplicarLocal(o,txt);if(!r.n){msg.textContent='Não percebi. Diga, por exemplo: «limpeza 80 euros por mês, seguro 450, tira o elevador».';return}
+      msg.textContent=r.txt;
+    }
+    ta.value='';saveOrc(o);render();const m2=$('#interpMsg');if(m2)m2.textContent=msg.textContent;
+  }catch(err){
+    if(err?.code==='rate_limited')msg.textContent='Muitos pedidos seguidos — tente daqui a um minuto.';
+    else if(err?.code==='not_granted'){S.sample=null;aplicarLocal(o,txt);ta.value='';saveOrc(o);render()}
+    else msg.textContent='Não consegui tratar o pedido. Tente outra vez ou acrescente a linha à mão.';
+  }finally{const b2=$('#btnInterp');if(b2)b2.disabled=false}
+}
+
+/* ---------- pagamentos ---------- */
+function dlgPag(fid,i){
+  const o=orc(),f=S.fr.find(x=>x.id===fid),key=S.ano+'_'+fid+'_'+i,p=S.pag[key],q=quota(o,f),dl=$('#dlg');
+  const lbl=perLabel(+o.per,i)+(+o.per===1?' '+S.ano:' de '+S.ano);
+  dl.innerHTML=p?`<h3>Fração ${esc(f.letra)} — ${esc(lbl)}</h3><p>Paga em ${esc(dcurta(p.data))}: <b>${eur(p.valor)}</b><br>Recibo n.º ${esc(p.n)}</p><div class="row"><button data-d="rec">Descarregar recibo</button><button class="alt" data-d="anular">Anular pagamento</button><button class="alt" data-d="x">Fechar</button></div>`
+  :`<h3>Registar pagamento</h3><p>Fração <b>${esc(f.letra)}</b> ${esc(f.nome)}<br>${esc(lbl)}</p><div class="fields"><label class="f">Valor<input id="pValor" value="${esc(String(q.per).replace('.',','))}" inputmode="decimal"></label><label class="f">Data do pagamento<input id="pData" type="date" value="${today()}"></label></div><div class="row" style="margin-top:16px"><button data-d="ok">Registar e emitir recibo</button><button class="alt" data-d="x">Cancelar</button></div>`;
+  dl.onclick=async ev=>{const d=ev.target.dataset.d;if(!d)return;
+    if(d==='x')dl.close();
+    if(d==='ok'){const ns=Object.values(S.pag).filter(x=>x.ano===S.ano).map(x=>+String(x.n).split('/')[1]||0);const n=S.ano+'/'+String((ns.length?Math.max(...ns):0)+1).padStart(3,'0');
+      const np={id:key,ano:S.ano,fid,i,valor:r2(num($('#pValor').value)),data:$('#pData').value||today(),n};S.pag[key]=np;put('pagamentos/'+key,np);dl.close();render();pdfRecibo(np)}
+    if(d==='rec'){pdfRecibo(p)}
+    if(d==='anular'){if(ev.target.dataset.ok){delete S.pag[key];del('pagamentos/'+key);dl.close();render()}else{ev.target.dataset.ok=1;ev.target.textContent='Confirmar anular?'}}
+  };
+  dl.showModal();
+}
+
+/* ---------- quem paga ---------- */
+function dlgRateio(id){
+  const o=orc(),it=o.itens.find(x=>x.id===id),dl=$('#dlg');if(!it)return;
+  if(!S.fr.length){toast('Registe primeiro as frações.');return}
+  const sel=new Set(pagantes(it).map(f=>f.id));const modo=it.rateio?.modo||'perm';
+  const tipos=[...new Set(S.fr.map(f=>f.tipo||'Habitação'))];
+  dl.innerHTML=`<h3>Quem paga «${esc(it.desc||'esta despesa')}»</h3>
+  <div class="row" style="margin-bottom:10px"><label class="row" style="gap:6px"><input type="radio" name="rm" value="perm"${modo!=='igual'?' checked':''} style="width:20px;height:20px"> Por permilagem</label><label class="row" style="gap:6px"><input type="radio" name="rm" value="igual"${modo==='igual'?' checked':''} style="width:20px;height:20px"> Partes iguais</label></div>
+  <div class="row" style="margin-bottom:10px"><button class="alt sm" data-d="todas">Todas</button>${tipos.length>1?tipos.map(t=>`<button class="alt sm" data-d="so" data-t="${esc(t)}">Só ${esc(t.toLowerCase())}</button>`).join(''):''}</div>
+  <div class="pres" style="max-height:45vh;overflow:auto">${frs().map(f=>`<label><input type="checkbox" data-rf="${esc(f.id)}"${sel.has(f.id)?' checked':''}> <span><b>${esc(f.letra)}</b> ${esc(f.nome||f.tipo||'')} <span class="note">${esc(f.tipo||'Habitação')} · ${esc(f.permil)}‰</span></span></label>`).join('')}</div>
+  <p class="note">Tire o visto a quem não paga. O valor é repartido pelos restantes, na proporção das permilagens deles.</p>
+  <div class="row" style="margin-top:16px"><button data-d="ok">Guardar</button><button class="alt" data-d="x">Cancelar</button></div>`;
+  dl.onclick=ev=>{const d=ev.target.dataset.d;if(!d)return;const cbs=[...dl.querySelectorAll('[data-rf]')];
+    if(d==='x')dl.close();
+    if(d==='todas')cbs.forEach(c=>c.checked=true);
+    if(d==='so')cbs.forEach(c=>{const f=S.fr.find(x=>x.id===c.dataset.rf);c.checked=(f.tipo||'Habitação')===ev.target.dataset.t});
+    if(d==='ok'){const ids=cbs.filter(c=>c.checked).map(c=>c.dataset.rf);if(!ids.length){toast('Escolha pelo menos uma fração.');return}
+      const m=dl.querySelector('input[name=rm]:checked').value;it.rateio={modo:m,fr:ids.length===S.fr.length?null:ids};if(m==='perm'&&!it.rateio.fr)delete it.rateio;saveOrc(o);dl.close();render()}
+  };
+  dl.showModal();
+}
+
+
+const EXT=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezasseis','dezassete','dezoito','dezanove','vinte','vinte e um','vinte e dois','vinte e três','vinte e quatro','vinte e cinco','vinte e seis','vinte e sete','vinte e oito','vinte e nove','trinta','trinta e um'];
+function ataModelo(r){const I=INFO(),d=r.conv==='2'?r.data2:r.data,h=(r.conv==='2'?r.hora2:r.hora)||'',[y,m,dd]=(d||'').split('-');
+  const pres=frs().filter(f=>(r.presentes||[]).includes(f.id)),pp=pres.reduce((s,f)=>s+(+f.permil||0),0);
+  const notas=String(r.notas||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const pts=String(r.ordem||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const porPonto=pts.map((p,i)=>{const n=i+1;const rx=new RegExp('^(ponto\\s*'+n+'|'+n+'[.)º:-])\\s*[:.-]?\\s*','i');const nt=notas.filter(x=>rx.test(x)).map(x=>x.replace(rx,''));return`Ponto ${n} — ${p.replace(/^\d+[.)]\s*/,'')}\n${nt.length?nt.join(' '):'[a completar]'}`});
+  const soltas=notas.filter(x=>!/^(ponto\s*\d+|\d+[.)º:-])/i.test(x));
+  return `Aos ${EXT[+dd]||dd} dias do mês de ${MESES[(+m||1)-1]} de ${y}, pelas ${h} horas, reuniu em ${r.local}, em ${r.conv==='2'?'segunda':'primeira'} convocatória, a assembleia ${r.tipo==='extra'?'extraordinária':'ordinária'} de condóminos do ${I.nome}, sito na ${I.morada}, ${I.cp}${I.nif?', NIF '+I.nif:''}, convocada nos termos legais.
+
+Estiveram presentes ou representados os condóminos das frações ${pres.map(f=>f.letra+' ('+(f.nome||'')+', '+f.permil+'‰)').join(', ')||'[a completar]'}, correspondendo a ${+pp.toFixed(3)}‰ do valor total do prédio${r.conv==='2'?'':', pelo que a assembleia se considerou regularmente constituída'}.
+
+Foi lida a ordem de trabalhos constante da convocatória, passando-se à discussão de cada um dos pontos:
+
+${porPonto.join('\n\n')}${soltas.length?'\n\n'+soltas.join('\n'):''}
+
+Nada mais havendo a tratar, foi encerrada a sessão, da qual se lavrou a presente ata que, depois de lida e aprovada, vai ser assinada pelo presidente da mesa e pelo secretário.`}
+
+/* ---------- Claude: ata ---------- */
+async function redigir(){
+  const r=S.reu.find(x=>x.id===S.sel);if(!r||!S.sample)return;const I=INFO(),ta=$('#ataTxt'),b=$('#btnRed');
+  const pres=frs().filter(f=>(r.presentes||[]).includes(f.id));const pp=pres.reduce((s,f)=>s+(+f.permil||0),0);
+  b.disabled=true;b.textContent='A redigir…';
+  try{
+    const res=await S.sample(`Redige a ata n.º ${r.numAta||''} de uma assembleia de condóminos, em português de Portugal, no estilo formal habitual das atas de condomínio.
+Condomínio: ${I.nome}, ${I.morada}, ${I.cp}${I.nif?', NIF '+I.nif:''}.
+Assembleia ${r.tipo==='extra'?'extraordinária':'ordinária'}, em ${r.conv==='2'?'segunda':'primeira'} convocatória, no dia ${dtxt(r.conv==='2'?r.data2:r.data)}, às ${(r.conv==='2'?r.hora2:r.hora)||''}, em ${r.local}.
+Presentes ou representados (${pp}‰ do valor total do prédio): ${pres.map(f=>`fração ${f.letra} (${f.andar||''}) – ${f.nome||'?'} – ${f.permil}‰`).join('; ')||'nenhum indicado'}.
+Administrador: ${I.admin||'[a completar]'}.
+Ordem de trabalhos:
+${r.ordem}
+Notas do que se passou e decidiu:
+${r.notas||'(sem notas)'}
+Regras: texto corrido, um parágrafo por ponto da ordem de trabalhos; usa só o que está nas notas e não inventes deliberações, votações ou valores — onde faltar informação escreve [a completar]; começa por «Aos ... dias do mês de ... de ..., pelas ... horas, reuniu...»; termina com o encerramento da sessão e a indicação de que a ata vai ser assinada; sem títulos nem formatação markdown; só o texto da ata.`,{cache:false,onText:({text})=>{ta.value=text}});
+    ta.value=res.text.replace(/\*\*/g,'');r.ata=ta.value;saveReu(r);
+  }catch(err){toast(err?.code==='rate_limited'?'Muitos pedidos seguidos — tente daqui a um minuto.':'Não consegui redigir a ata. Pode escrevê-la à mão.')}
+  finally{b.disabled=false;b.textContent='Redigir a ata com Claude'}
+}
+
+/* ---------- PDF ---------- */
+const clean=s=>String(s??'').replace(/[\u202F\u00A0\u2009]/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/‰/g,' por mil').replace(/[^\x00-\xFF€]/g,'');
+function novoPdf(){if(!window.jspdf){toast('O gerador de PDF ainda não carregou. Tente de novo.');return null}return new window.jspdf.jsPDF({unit:'mm',format:'a4'})}
+const C={pri:[185,80,47],ink:[43,35,32],mute:[118,102,94],soft:[246,238,231],line:[227,214,204],acc:[226,161,58]};
+const col=(doc,c,k='t')=>k==='t'?doc.setTextColor(...c):k==='f'?doc.setFillColor(...c):doc.setDrawColor(...c);
+function cab(doc){const I=INFO();
+  if(BANPNG)doc.addImage(BANPNG,'JPEG',0,0,210,34);else{col(doc,[249,211,174],'f');doc.rect(0,0,210,34,'F')}
+  col(doc,C.ink);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text(clean(I.nome),15,15);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(clean(I.morada),15,21);doc.text(clean(I.cp+(I.nif?'   ·   NIF '+I.nif:'')),15,25.5);
+  col(doc,C.pri,'f');doc.rect(0,34,210,1.4,'F');col(doc,C.ink)}
+function rodape(doc,semPag){const I=INFO(),n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);col(doc,C.line,'d');doc.setLineWidth(.3);doc.line(15,284,195,284);doc.setFont('helvetica','normal');doc.setFontSize(8);col(doc,C.mute);doc.text(clean(I.nome+' · '+I.morada+' · '+I.cp+(I.iban?' · IBAN '+I.iban:'')),15,289);if(!semPag)doc.text(p+' / '+n,195,289,{align:'right'})}col(doc,C.ink)}
+function moradaPdf(doc,linhas){doc.setFontSize(7.5);col(doc,C.mute);doc.text(clean(INFO().nome+' · '+INFO().morada),110,47);col(doc,C.line,'d');doc.setLineWidth(.2);doc.line(110,48.5,195,48.5);col(doc,C.ink);doc.setFontSize(11);linhas.forEach((l,i)=>{doc.setFont('helvetica',i?'normal':'bold');doc.text(clean(l),110,55+i*5.6)})}
+function txt(doc,t,y,o={}){doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10.5);col(doc,o.c||C.ink);const lh=(o.s||10.5)*.52;const x=o.x||20,w=o.w||170;for(const par of String(t).split('\n')){if(!par.trim())continue;const ls=doc.splitTextToSize(clean(par),w);ls.forEach((l,ix)=>{if(y>276){doc.addPage();y=22}const last=ix===ls.length-1;doc.text(l,x,y,o.j&&!last?{maxWidth:w,align:'justify'}:{});y+=lh});y+=o.gap??2}col(doc,C.ink);return y}
+function titulo(doc,t,y,sub){doc.setFont('helvetica','bold');doc.setFontSize(18);col(doc,C.ink);doc.text(clean(t),20,y);col(doc,C.pri,'f');doc.rect(20,y+3,18,1.2,'F');if(sub){doc.setFont('helvetica','normal');doc.setFontSize(10);col(doc,C.mute);doc.text(clean(sub),20,y+10)}col(doc,C.ink);return y+(sub?18:12)}
+function assin(doc,y,papel){const I=INFO();if(y>245){doc.addPage();y=40}col(doc,C.ink,'d');doc.setLineWidth(.3);doc.line(115,y+20,185,y+20);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text(clean(papel),150,y+25.5,{align:'center'});doc.setFont('helvetica','normal');if(I.admin&&/Admin/.test(papel))doc.text(clean(I.admin),150,y+30.5,{align:'center'})}
+async function guardar(doc,nome,semPag){
+  rodape(doc,semPag);
+  if(!S.dl){toast('Para descarregar o PDF, abra a app no claude.ai com sessão iniciada.',5000);return}
+  try{await S.dl.save({filename:nome,data:doc.output('blob')});toast('PDF pronto: '+nome)}catch(e){if(e?.code!=='declined')toast('Não foi possível guardar o PDF.')}
+}
+function grupos(){const m=new Map();const fs=frs().sort((a,b)=>((a.tipo||'Habitação')==='Habitação'?0:1)-((b.tipo||'Habitação')==='Habitação'?0:1));for(const f of fs){if(!f.nome)continue;const k=f.nome.trim().toLowerCase()+'|'+(f.morada||'').trim().toLowerCase();if(!m.has(k))m.set(k,{nome:f.nome.trim(),morada:moradaDe(f),fr:[]});m.get(k).fr.push(f)}return[...m.values()].map(g=>(g.fr.sort((a,b)=>String(a.letra).localeCompare(String(b.letra),'pt',{numeric:true})),g))}
+
+function pdfRecibo(p){
+  const doc=novoPdf();if(!doc)return;const o=S.orc[p.ano],f=S.fr.find(x=>x.id===p.fid)||{},I=INFO();
+  const lbl=+o.per===1?'Ano de '+p.ano:(+o.per===12?cap(MESES[p.i])+' de '+p.ano:perLabel(+o.per,p.i)+' de '+p.ano);
+  const fcr=r2(p.valor*(+o.fcr||0)/(100+(+o.fcr||0)));const loc=I.cp.replace(/^\d{4}-\d{3}\s*/,'')||'Coimbra';
+  cab(doc);
+  col(doc,C.soft,'f');col(doc,C.line,'d');doc.setLineWidth(.3);doc.roundedRect(15,46,180,112,4,4,'FD');
+  doc.setFont('helvetica','bold');doc.setFontSize(9);col(doc,C.pri);doc.text('RECIBO DE QUOTA DE CONDOMINIO',23,57);
+  col(doc,C.ink);doc.setFontSize(20);doc.text(clean('N.º '+p.n),23,67);
+  col(doc,C.pri,'f');doc.roundedRect(128,51,60,22,3,3,'F');doc.setTextColor(255,255,255);doc.setFontSize(8.5);doc.setFont('helvetica','normal');doc.text('VALOR RECEBIDO',158,58,{align:'center'});doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text(clean(eur(p.valor)),158,68,{align:'center'});
+  const campo=(l,v,x,y,w)=>{doc.setFont('helvetica','normal');doc.setFontSize(8.5);col(doc,C.mute);doc.text(clean(l.toUpperCase()),x,y);doc.setFont('helvetica','bold');doc.setFontSize(11.5);col(doc,C.ink);doc.text(doc.splitTextToSize(clean(v),w),x,y+6)};
+  campo('Recebido de',(f.nome||'-')+(f.nif?'  ·  NIF '+f.nif:''),23,84,160);
+  campo('Fração',f.letra+(f.andar?' - '+f.andar:''),23,103,50);campo('Referente a',lbl,83,103,55);campo('Data do pagamento',dcurta(p.data),143,103,45);
+  col(doc,C.line,'d');doc.line(23,117,187,117);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);col(doc,C.ink);
+  doc.text('Despesas correntes',23,125);doc.text(clean(eur(p.valor-fcr)),187,125,{align:'right'});
+  doc.text(clean('Fundo comum de reserva ('+(+o.fcr||0)+'%)'),23,132);doc.text(clean(eur(fcr)),187,132,{align:'right'});
+  doc.setFont('helvetica','bold');doc.text('Total',23,140);doc.text(clean(eur(p.valor)),187,140,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(9);col(doc,C.mute);doc.text(clean(`Declaro ter recebido a quantia acima, para pagamento da quota de condomínio indicada.`),23,150);
+  col(doc,C.ink);doc.setFontSize(10.5);doc.text(clean(`${loc}, ${dtxt(p.data)}`),20,172);
+  assin(doc,160,'O Administrador');
+  guardar(doc,`Recibo ${p.n.replace('/','-')} fracao ${f.letra}.pdf`);
+}
+function pdfOrc(){
+  const o=orc(),doc=novoPdf();if(!doc||!o)return;const t=totals(o),per=+o.per||12;cab(doc);
+  let y=titulo(doc,`Orçamento para ${o.ano}`,52,o.estado==='aprovado'?'Aprovado em assembleia de condóminos':'Proposta a apresentar em assembleia de condóminos');
+  const th=(cols,y)=>{col(doc,C.pri,'f');doc.roundedRect(15,y-5,180,8,1.5,1.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);cols.forEach(([t,x,al])=>doc.text(clean(t),x,y,al?{align:al}:{}));col(doc,C.ink);return y+8};
+  y=th([['Despesa',19],['Quem paga',105],['Valor anual',191,'right']],y);
+  o.itens.forEach((i,k)=>{const rt=rateioTxt(i),rtl=doc.splitTextToSize(clean(rt==='Todas · permilagem'?'Todas as frações':rt),58),dl=doc.splitTextToSize(clean(i.desc||'-'),82),h=Math.max(rtl.length,dl.length)*4.6+3;if(y+h>276){doc.addPage();y=24;y=th([['Despesa',19],['Quem paga',105],['Valor anual',191,'right']],y)}
+    if(k%2){col(doc,C.soft,'f');doc.rect(15,y-4.6,180,h,'F')}doc.setFont('helvetica','normal');doc.setFontSize(10);col(doc,C.ink);doc.text(dl,19,y);doc.setFontSize(8.5);col(doc,C.mute);doc.text(rtl,105,y);doc.setFontSize(10);col(doc,C.ink);doc.text(clean(eur(i.valor)),191,y,{align:'right'});y+=h});
+  y+=3;const tl=(a,b,bold,c)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(bold?11.5:10);col(doc,c||C.ink);doc.text(clean(a),120,y);doc.text(clean(b),191,y,{align:'right'});y+=6.5};
+  col(doc,C.line,'d');doc.line(115,y-3,195,y-3);tl('Total de despesas',eur(t.sub));tl(`Fundo comum de reserva (${o.fcr}%)`,eur(t.fcr));col(doc,C.pri,'d');doc.setLineWidth(.6);doc.line(115,y-3.5,195,y-3.5);doc.setLineWidth(.3);tl('Total do orçamento',eur(t.tot),true,C.pri);
+  y+=8;if(y>230){doc.addPage();y=24}doc.setFont('helvetica','bold');doc.setFontSize(13);col(doc,C.ink);doc.text(clean(`Quotas por fração · pagamento ${PERS[per].toLowerCase()}`),20,y);y+=8;
+  const hq=[['Fração',19],['Condómino',45],['Permil.',130,'right'],['Por ano',160,'right'],[PERS[per],191,'right']];y=th(hq,y);
+  frs().forEach((f,k)=>{if(y>276){doc.addPage();y=24;y=th(hq,y)}const q=quota(o,f);if(k%2){col(doc,C.soft,'f');doc.rect(15,y-4.6,180,7,'F')}doc.setFont('helvetica','normal');doc.setFontSize(9.5);col(doc,C.ink);doc.text(clean(f.letra+' '+(f.andar||'')),19,y);doc.text(clean((f.nome||'').slice(0,46)),45,y);doc.text(clean(String(f.permil)),130,y,{align:'right'});doc.text(clean(eur(q.anual)),160,y,{align:'right'});doc.setFont('helvetica','bold');doc.text(clean(eur(q.per)),191,y,{align:'right'});y+=7});
+  if(INFO().iban)txt(doc,'Pagamentos por transferência para o IBAN '+INFO().iban+', indicando a fração.',y+6,{s:9.5,c:C.mute});
+  guardar(doc,`Orcamento ${o.ano}.pdf`);
+}
+function pdfConv(){
+  const r=S.reu.find(x=>x.id===S.sel),doc=novoPdf();if(!doc||!r)return;const I=INFO(),gs=grupos();
+  if(!gs.length){toast('Registe os nomes dos condóminos nas frações.');return}
+  const loc=I.cp.replace(/^\d{4}-\d{3}\s*/,'')||'Coimbra';
+  gs.forEach((g,k)=>{if(k)doc.addPage();cab(doc);moradaPdf(doc,[g.nome,...g.morada]);
+    let y=txt(doc,`${loc}, ${dtxt(r.dataCarta||today())}`,92,{c:C.mute});
+    y=txt(doc,`Assunto: Convocatória para assembleia ${r.tipo==='extra'?'extraordinária':'ordinária'} de condóminos`,y+4,{b:true,s:12,c:C.pri});
+    y=txt(doc,`Exmo.(a) Senhor(a) ${g.nome},\ncondómino da${g.fr.length>1?'s frações':' fração'} ${g.fr.map(f=>f.letra+(f.andar?' ('+f.andar+')':'')).join(', ')}`,y+4);
+    y=txt(doc,`Nos termos dos artigos 1431.º e 1432.º do Código Civil, convoco V. Ex.ª para a assembleia ${r.tipo==='extra'?'extraordinária':'ordinária'} de condóminos do ${I.nome}, a realizar no dia ${dtxt(r.data)}, pelas ${r.hora||'__:__'} horas, em ${r.local}, com a seguinte ordem de trabalhos:`,y+3,{j:true});
+    y=txt(doc,r.ordem||'',y+1,{gap:1.2,x:26,w:164,b:true,s:10.5});
+    y=txt(doc,`Se à hora marcada não estiver presente ou representado mais de metade do valor total do prédio, a assembleia reunirá em segunda convocatória no dia ${dtxt(r.data2)}, pelas ${r.hora2||r.hora} horas, no mesmo local, podendo então deliberar por maioria dos votos dos condóminos presentes, desde que estes representem pelo menos um quarto do valor total do prédio.`,y+3,{j:true});
+    y=txt(doc,'Os condóminos que não possam estar presentes podem fazer-se representar por procurador, mediante documento escrito assinado.',y+1,{j:true});
+    y=txt(doc,'Com os melhores cumprimentos,',y+3);assin(doc,y,'O Administrador');
+  });
+  guardar(doc,`Convocatorias ${r.data}.pdf`,true);
+}
+function pdfAta(cartas){
+  const r=S.reu.find(x=>x.id===S.sel),doc=novoPdf();if(!doc||!r)return;const I=INFO();
+  if(!r.ata?.trim()){toast('Escreva ou redija primeiro o texto da ata.');return}
+  const loc=I.cp.replace(/^\d{4}-\d{3}\s*/,'')||'Coimbra';
+  const corpo=y=>{y=titulo(doc,`Ata n.º ${r.numAta||''}`,y,`Assembleia ${r.tipo==='extra'?'extraordinária':'ordinária'} de condóminos · ${dtxt(r.conv==='2'?r.data2:r.data)}`);y=txt(doc,r.ata,y,{j:true,gap:2.5});y+=4;if(y>245){doc.addPage();y=30}doc.line(25,y+18,95,y+18);doc.line(115,y+18,185,y+18);doc.setFontSize(10);doc.text('O Presidente da mesa',60,y+23,{align:'center'});doc.text(clean('O Secretário'),150,y+23,{align:'center'})};
+  if(!cartas){cab(doc);corpo(52);guardar(doc,`Ata ${r.numAta||''} ${r.data}.pdf`);return}
+  const gs=grupos();if(!gs.length){toast('Registe os nomes dos condóminos nas frações.');return}
+  gs.forEach((g,k)=>{if(k)doc.addPage();cab(doc);moradaPdf(doc,[g.nome,...g.morada]);
+    let y=txt(doc,`${loc}, ${dtxt(today())}`,92,{c:C.mute});
+    y=txt(doc,`Assunto: Ata da assembleia de condóminos de ${dtxt(r.conv==='2'?r.data2:r.data)}`,y+4,{b:true,s:12,c:C.pri});
+    y=txt(doc,`Exmo.(a) Senhor(a) ${g.nome},\nJunto enviamos cópia da ata n.º ${r.numAta||''} da assembleia de condóminos do ${I.nome}, para seu conhecimento. Os condóminos que não estiveram presentes dispõem de 90 dias, a contar da receção desta carta, para comunicar por escrito o seu assentimento ou discordância das deliberações tomadas, nos termos do artigo 1432.º do Código Civil.`,y+4,{j:true});
+    y=txt(doc,'Com os melhores cumprimentos,',y+3);assin(doc,y,'O Administrador');
+    doc.addPage();cab(doc);corpo(52);
+  });
+  guardar(doc,`Cartas com ata ${r.numAta||''}.pdf`,true);
+}
+
+/* ---------- arranque ---------- */
+render();
+const tmo=setTimeout(()=>{if(!S.loaded){$('#view').innerHTML='<div class="card"><p><b>Não consegui abrir os dados do condomínio.</b></p><p class="note">Confirme que tem sessão iniciada no claude.ai e que a ligação à internet está boa, e volte a abrir a página.</p></div>'}},10000);
+function ligarDb(db){
+  S.db=db;let got=0;const ready=()=>{if(++got>=6&&!S.loaded){S.loaded=true;clearTimeout(tmo)}render()};
+  const err=e=>{clearTimeout(tmo);toast('Erro ao ler os dados'+(e?.code==='permission-denied'?': esta conta não tem acesso.':'. Volte a abrir a página.'),6000)};
+  db.doc('cond/info').onSnapshot(s=>{S.info=s.exists?s.data():{};ready()},err);
+  db.collection('fracoes').onSnapshot(s=>{S.fr=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));ready()},err);
+  db.collection('orcamentos').onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();o[v.ano||d.id]={...v,itens:(v.itens||[]).map(i=>({...i}))}});S.orc=o;ready()},err);
+  db.collection('pagamentos').onSnapshot(s=>{const p={};s.docs.forEach(d=>{p[d.data().id||d.id]={...d.data()}});S.pag=p;ready()},err);
+  db.collection('despesas').onSnapshot(s=>{S.desp=s.docs.map(d=>({...d.data()}));ready()},err);
+  db.collection('reunioes').onSnapshot(s=>{S.reu=s.docs.map(d=>({...d.data(),presentes:[...(d.data().presentes||[])]}));ready()},err);
+}
+const blobUrl=(blob,nome)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+const toDataUrl=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(b)});
+if(window.FIREBASE_CONFIG&&window.firebase){
+  /* ---- versão online (GitHub + Firebase) ---- */
+  S.modo='fb';clearTimeout(tmo);
+  firebase.initializeApp(window.FIREBASE_CONFIG);
+  const fdb=firebase.firestore();try{fdb.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
+  fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  S.dl={save:async({filename,data})=>{blobUrl(data instanceof Blob?data:new Blob([data]),filename);return{status:'saved'}}};
+  S.assets={upload:async blob=>{let u=await toDataUrl(blob);if(u.length>950000){const sm=await encolher(blob,1200,.6);u=await toDataUrl(sm)}const id=uid();await fdb.doc('fotos/'+id).set({data:u,em:today()});return{id}}};
+  S.fotoUrl=async id=>{const s=await fdb.doc('fotos/'+id).get();return s.exists?s.data().data:''};
+  ligarDitado(ditadoBrowser());
+  firebase.auth().onAuthStateChanged(u=>{S.user=u;if(u){$('#sair').hidden=false;$('#view').innerHTML='<p class="note">A abrir o condomínio…</p>';if(!S.db){tmo2();ligarDb(fdb)}}else{$('#sair').hidden=true;login()}});
+  $('#sair').onclick=e=>{e.preventDefault();firebase.auth().signOut().then(()=>location.reload())};
+}else{
+  (async()=>{
+    const db=await claude.use('db');
+    if(!db){clearTimeout(tmo);$('#view').innerHTML='<div class="card"><p><b>Para usar a app é preciso ter sessão iniciada no claude.ai.</b></p></div>';return}
+    ligarDb(db);
+  })();
+  claude.use('downloads').then(d=>{S.dl=d});
+  claude.use('assets').then(a=>{S.assets=a});
+  S.fotoUrl=async id=>'/_blob/'+encodeURIComponent(id);
+  claude.use('sample').then(s=>{S.sample=s;if(s)render()});
+  claude.use('dictation').then(ligarDitado);
+}
+function ligarDitado(d){S.dict=d;if(!d)return;d.onFinal(({text})=>appendTxt(text));d.onState(({state})=>{if(state==='listening'&&micBtn){micBtn.classList.add('on');micBtn.textContent='Parar'}if(state==='idle')micOff()});render()}
+function ditadoBrowser(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,fin=null,st=null;
+  return{start(){rec=new SR();rec.lang='pt-PT';rec.continuous=true;rec.interimResults=false;
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal&&fin)fin({text:e.results[i][0].transcript})};
+    rec.onstart=()=>st&&st({state:'listening'});rec.onend=()=>st&&st({state:'idle'});
+    rec.onerror=ev=>{if(ev.error==='not-allowed')toast('O browser não deu acesso ao microfone. Autorize nas definições do site.',6000);else if(ev.error!=='no-speech'&&ev.error!=='aborted')toast('O ditado parou ('+ev.error+'). Tente outra vez.')};
+    try{rec.start();return Promise.resolve()}catch(e){return Promise.reject(e)}},
+   stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},onFinal(f){fin=f},onState(f){st=f}}}
+function tmo2(){setTimeout(()=>{if(!S.loaded)$('#view').innerHTML='<div class="card"><p><b>Não consegui abrir os dados.</b></p><p class="note">Verifique a ligação à internet e volte a abrir a página.</p></div>'},15000)}
+function login(){
+  $('#view').innerHTML=`<div class="card" style="max-width:440px;margin:20px auto"><h2>Entrar</h2><p class="note">Use o e-mail e a palavra-passe do condomínio. Fica com a sessão aberta neste aparelho.</p>
+  <form id="lgForm" class="fields" style="grid-template-columns:minmax(0,1fr)"><label class="f">E-mail<input id="lgMail" type="email" autocomplete="username" required></label><label class="f">Palavra-passe<input id="lgPass" type="password" autocomplete="current-password" required></label><button type="submit">Entrar</button><span class="note" id="lgMsg"></span></form>
+  <p class="note" style="margin-top:12px"><a href="#" id="lgEsq">Esqueci-me da palavra-passe</a></p></div>`;
+  $('#lgForm').onsubmit=async e=>{e.preventDefault();e.stopPropagation();$('#lgMsg').textContent='A entrar…';try{await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);await firebase.auth().signInWithEmailAndPassword($('#lgMail').value.trim(),$('#lgPass').value)}catch(err){$('#lgMsg').textContent='E-mail ou palavra-passe errados.'}};
+  $('#lgEsq').onclick=async e=>{e.preventDefault();const m=$('#lgMail').value.trim();if(!m){$('#lgMsg').textContent='Escreva primeiro o e-mail.';return}try{await firebase.auth().sendPasswordResetEmail(m);$('#lgMsg').textContent='Enviámos um e-mail para mudar a palavra-passe.'}catch(err){$('#lgMsg').textContent='Não foi possível enviar o e-mail.'}};
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({dita:$('#dita')?.value||''}));
+hot?.ready?.(d=>{const ta=$('#dita');if(ta&&d?.dita)ta.value=d.dita});
+}
+</script>
+</body>
+</html>

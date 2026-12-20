@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Só estas contas podem ler e escrever os dados do condomínio.
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email in ['EMAIL_DO_PAI@gmail.com', 'EMAIL_DO_RUI@gmail.com'];
+    }
+  }
+}
