@@ -115,7 +115,7 @@ var __spreadValues = (a, b) => {
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 (function() {
   var _a, _b, _c;
-  const VERSAO = "14";
+  const VERSAO = "17";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r2 = (n) => Math.round((+n || 0) * 100) / 100;
@@ -416,7 +416,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       return "<tr><td><b>".concat(esc(f.letra), "</b> ").concat(esc(f.andar), "</td><td>").concat(esc(f.nome), '</td><td class="n">').concat(esc(f.permil), '\u2030</td><td class="n">').concat(eur(q.anual), '</td><td><select data-perfr="').concat(esc(f.id), '" style="width:auto;padding:5px 8px">').concat([12, 4, 2, 1].map((k) => '<option value="'.concat(k, '"').concat(k === pf ? " selected" : "", ">").concat(PERS[k], "</option>")).join(""), '</select></td><td class="n"><b>').concat(eur(q.per), '</b> <span class="note">\xD7 ').concat(pf, "</span></td></tr>");
     }).join("");
     const ativo = o === orc();
-    return listaOrc(o) + '<div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:18px"><div style="flex:1 1 420px"><input id="oNome" value="'.concat(esc(o.nome), '" aria-label="Nome do or\xE7amento" title="Carregue para mudar o nome" style="font:800 clamp(22px,3vw,30px) Outfit,Figtree,sans-serif;border-color:transparent;background:transparent;padding:2px 6px;margin-left:-6px;width:100%;text-overflow:ellipsis"><div class="row" style="gap:8px;margin-top:4px"><span class="pill">').concat(o.estado === "aprovado" ? "Aprovado em assembleia" : "Rascunho", "</span>").concat(ativo ? '<span class="pill" style="color:var(--ok)">Em uso nas quotas de ' + esc(S.ano) + "</span>" : '<button class="alt sm" data-act="ativarorc">Usar este nas quotas</button>', '</div></div>\n  <div class="row"><button class="alt" data-act="copiarorc">Copiar para novo or\xE7amento</button><button class="alt" data-act="fecharorc">Fechar</button><button class="alt" data-act="rubfalta">Atualizar a partir das rubricas</button><button class="alt" data-act="delorc">Apagar or\xE7amento</button><button class="alt" data-act="estado">').concat(o.estado === "aprovado" ? "Voltar a rascunho" : "Marcar como aprovado", '</button><button class="alt" data-act="pdforc">PDF do or\xE7amento</button><button data-act="cartasquotas">Cartas com as quotas</button><button data-act="mailquotas">Enviar quotas por e-mail</button></div></div>\n  <div class="grid2"><section>\n   <div class="card dita"><h3>Diga ou escreva o que entra no or\xE7amento</h3>\n   <p class="note">Por exemplo: \xABlimpeza 80 euros por m\xEAs, eletricidade 600, seguro do pr\xE9dio 450, tira a manuten\xE7\xE3o do elevador\xBB. ').concat(S.dict ? "Carregue em \xABDitar\xBB e fale; carregue outra vez para parar." : "Para ditar: no telem\xF3vel, o microfone do teclado; no Mac, carregue duas vezes na tecla fn.", '</p>\n   <textarea id="dita" placeholder="Escreva ou dite aqui\u2026"></textarea>\n   <div class="row" style="margin-top:10px">').concat(S.dict ? '<button class="alt mic" data-act="mic" data-alvo="dita">Ditar</button>' : "", '<button data-act="interp" id="btnInterp">P\xF4r no or\xE7amento</button><span class="note" id="interpMsg"></span></div></div>\n   <h3 style="margin-top:26px">Despesas previstas (valores anuais)</h3>\n   <p class="note" style="margin-top:-4px">Em \xABQuem paga\xBB escolhe que fra\xE7\xF5es pagam cada despesa (por exemplo, as garagens n\xE3o pagam o elevador) e se \xE9 por permilagem ou em partes iguais.</p>\n   <div class="scroll"><table class="stack"><thead><tr><th style="width:46%">Descri\xE7\xE3o</th><th class="n">Valor anual</th><th>Quem paga</th><th></th></tr></thead><tbody>').concat(itens || '<tr><td colspan="4" class="note">Sem linhas. Dite acima ou acrescente uma linha.</td></tr>', '</tbody></table></div>\n   <button class="alt sm" data-act="addit" style="margin-top:10px">+ Acrescentar linha</button>\n  </section>\n  <aside class="card"><span class="note">Total anual a pagar pelos cond\xF3minos</span><div class="big">').concat(eur(t.tot), '</div>\n   <table style="margin-top:12px"><tr><td>Despesas</td><td class="n">').concat(eur(t.sub), '</td></tr>\n   <tr><td><label class="row" style="gap:6px">Fundo comum de reserva <input id="oFcr" value="').concat(esc(o.fcr), '" inputmode="decimal" style="width:64px"> %</label></td><td class="n">').concat(eur(t.fcr), '</td></tr>\n   <tr><td><b>Total</b></td><td class="n"><b>').concat(eur(t.tot), '</b></td></tr></table>\n   <p class="note">').concat(+o.fcr < 10 ? '<span class="warn">A lei exige pelo menos 10% para o fundo comum de reserva.</span>' : "O fundo comum de reserva tem de ser pelo menos 10%.", '</p>\n   <label class="f">Pagamento por defeito (cada fra\xE7\xE3o pode ter o seu, na tabela em baixo)<select id="oPer">').concat(Object.entries(PERS).sort((a, b) => b[0] - a[0]).map(([k, v]) => '<option value="'.concat(k, '"').concat(+k === per ? " selected" : "", ">").concat(v, "</option>")).join(""), '</select></label>\n  </aside></div>\n  <section style="margin-top:36px"><h2>Quanto paga cada fra\xE7\xE3o</h2>\n  ').concat(Math.abs(pt - 1e3) > 0.01 ? '<p class="warn">As permilagens somam '.concat(esc(+pt.toFixed(3)), "\u2030 em vez de 1000\u2030 \u2014 reveja as fra\xE7\xF5es.</p>") : "", "\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Cond\xF3mino</th><th class="n">Permilagem</th><th class="n">Por ano</th><th>Pagamento</th><th class="n">Cada presta\xE7\xE3o</th></tr></thead><tbody>'.concat(mapa, "</tbody></table></div>") : '<p class="card">Registe as fra\xE7\xF5es para ver as quotas.</p>', "\n  </section>");
+    return listaOrc(o) + '<div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:18px"><div style="flex:1 1 420px"><input id="oNome" value="'.concat(esc(o.nome), '" aria-label="Nome do or\xE7amento" title="Carregue para mudar o nome" style="font:800 clamp(22px,3vw,30px) Outfit,Figtree,sans-serif;border-color:transparent;background:transparent;padding:2px 6px;margin-left:-6px;width:100%;text-overflow:ellipsis"><div class="row" style="gap:8px;margin-top:4px"><span class="pill">').concat(o.estado === "aprovado" ? "Aprovado em assembleia" : "Rascunho", "</span>").concat(ativo ? '<span class="pill" style="color:var(--ok)">Em uso nas quotas de ' + esc(S.ano) + "</span>" : '<button class="alt sm" data-act="ativarorc">Usar este nas quotas</button>', '</div></div>\n  <div class="row"><button class="alt" data-act="copiarorc">Copiar para novo or\xE7amento</button><button class="alt" data-act="fecharorc">Fechar</button><button class="alt" data-act="rubfalta">Atualizar a partir das rubricas</button><button class="alt" data-act="delorc">Apagar or\xE7amento</button><button class="alt" data-act="estado">').concat(o.estado === "aprovado" ? "Voltar a rascunho" : "Marcar como aprovado", '</button><button class="alt" data-act="pdforc">PDF do or\xE7amento</button><button data-act="cartasquotas">Cartas com as quotas</button><button data-act="mailquotas">Notificar cond\xF3minos</button></div></div>\n  <div class="grid2"><section>\n   <div class="card dita"><h3>Diga ou escreva o que entra no or\xE7amento</h3>\n   <p class="note">Por exemplo: \xABlimpeza 80 euros por m\xEAs, eletricidade 600, seguro do pr\xE9dio 450, tira a manuten\xE7\xE3o do elevador\xBB. ').concat(S.dict ? "Carregue em \xABDitar\xBB e fale; carregue outra vez para parar." : "Para ditar: no telem\xF3vel, o microfone do teclado; no Mac, carregue duas vezes na tecla fn.", '</p>\n   <textarea id="dita" placeholder="Escreva ou dite aqui\u2026"></textarea>\n   <div class="row" style="margin-top:10px">').concat(S.dict ? '<button class="alt mic" data-act="mic" data-alvo="dita">Ditar</button>' : "", '<button data-act="interp" id="btnInterp">P\xF4r no or\xE7amento</button><span class="note" id="interpMsg"></span></div></div>\n   <h3 style="margin-top:26px">Despesas previstas (valores anuais)</h3>\n   <p class="note" style="margin-top:-4px">Em \xABQuem paga\xBB escolhe que fra\xE7\xF5es pagam cada despesa (por exemplo, as garagens n\xE3o pagam o elevador) e se \xE9 por permilagem ou em partes iguais.</p>\n   <div class="scroll"><table class="stack"><thead><tr><th style="width:46%">Descri\xE7\xE3o</th><th class="n">Valor anual</th><th>Quem paga</th><th></th></tr></thead><tbody>').concat(itens || '<tr><td colspan="4" class="note">Sem linhas. Dite acima ou acrescente uma linha.</td></tr>', '</tbody></table></div>\n   <button class="alt sm" data-act="addit" style="margin-top:10px">+ Acrescentar linha</button>\n  </section>\n  <aside class="card"><span class="note">Total anual a pagar pelos cond\xF3minos</span><div class="big">').concat(eur(t.tot), '</div>\n   <table style="margin-top:12px"><tr><td>Despesas</td><td class="n">').concat(eur(t.sub), '</td></tr>\n   <tr><td><label class="row" style="gap:6px">Fundo comum de reserva <input id="oFcr" value="').concat(esc(o.fcr), '" inputmode="decimal" style="width:64px"> %</label></td><td class="n">').concat(eur(t.fcr), '</td></tr>\n   <tr><td><b>Total</b></td><td class="n"><b>').concat(eur(t.tot), '</b></td></tr></table>\n   <p class="note">').concat(+o.fcr < 10 ? '<span class="warn">A lei exige pelo menos 10% para o fundo comum de reserva.</span>' : "O fundo comum de reserva tem de ser pelo menos 10%.", '</p>\n   <label class="f">Pagamento por defeito (cada fra\xE7\xE3o pode ter o seu, na tabela em baixo)<select id="oPer">').concat(Object.entries(PERS).sort((a, b) => b[0] - a[0]).map(([k, v]) => '<option value="'.concat(k, '"').concat(+k === per ? " selected" : "", ">").concat(v, "</option>")).join(""), '</select></label>\n  </aside></div>\n  <section style="margin-top:36px"><h2>Quanto paga cada fra\xE7\xE3o</h2>\n  ').concat(Math.abs(pt - 1e3) > 0.01 ? '<p class="warn">As permilagens somam '.concat(esc(+pt.toFixed(3)), "\u2030 em vez de 1000\u2030 \u2014 reveja as fra\xE7\xF5es.</p>") : "", "\n  ").concat(S.fr.length ? '<div><table class="stack"><thead><tr><th>Fra\xE7\xE3o</th><th>Cond\xF3mino</th><th class="n">Permilagem</th><th class="n">Por ano</th><th>Pagamento</th><th class="n">Cada presta\xE7\xE3o</th></tr></thead><tbody>'.concat(mapa, "</tbody></table></div>") : '<p class="card">Registe as fra\xE7\xF5es para ver as quotas.</p>', "\n  </section>");
   }
   function vQuotas() {
     const o = orc();
@@ -993,119 +993,150 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     dl.showModal();
   }
   const gkey = (g) => norm(g.nome);
+  const nomeF = (tipo, g) => (tipo + " - Fra\xE7\xE3o " + g.fr.map((f) => f.letra).join(" e ") + " - " + g.nome).normalize("NFC").replace(new RegExp("[^\\p{L}\\p{N} ._-]+", "gu"), " ").replace(/\s+/g, " ").trim().slice(0, 150) + ".pdf";
   function dlgEnvio(cfg) {
     const { k, titulo: titulo2, itens, docLote, base, reg } = cfg;
-    if (!mailPronto() && !docLote) return semMail();
     const dl = $("#dlg"), tp = tplDe(k), com = itens.filter((i) => i.email);
     const enviado = (i) => reg && reg.map()[gkey(i.g)];
     const pend = () => itens.filter((i) => !i.email || !enviado(i));
-    const desenhar = () => {
-      var _a2, _b2;
-      const pe = pend();
-      dl.innerHTML = "<h3>".concat(esc(titulo2), '</h3><p class="note">Cada pessoa recebe um e-mail com o seu pr\xF3prio PDF em anexo, enviado pela conta Gmail do condom\xEDnio. Pode mudar o texto; as palavras entre { } s\xE3o preenchidas automaticamente.</p>\n  <div class="fields" style="grid-template-columns:minmax(0,1fr)"><label class="f">Assunto<input id="mAss" value="').concat(esc((_a2 = dl._a) != null ? _a2 : tp.a), '"></label><label class="f">Texto<textarea id="mTxt" rows="9">').concat(esc((_b2 = dl._t) != null ? _b2 : tp.t), '</textarea></label></div>\n  <p style="font-weight:600;margin:14px 0 6px">1. Enviar por e-mail (').concat(com.length, ')</p><div class="pres">').concat(com.map((i, n) => '<label><input type="checkbox" data-mi="'.concat(n, '" ').concat(enviado(i) ? "" : "checked", "> <span>").concat(esc(i.g.nome), ' <span class="note">').concat(esc(i.email), "</span>").concat(enviado(i) ? ' <span class="good" style="font-size:13px">\u2713 enviado '.concat(esc(dcurta(enviado(i))), "</span>") : "", "</span></label>")).join("") || '<span class="note">Ningu\xE9m tem e-mail registado.</span>', "</div>\n  ").concat(!mailPronto() ? '<p class="warn">O envio por e-mail ainda n\xE3o est\xE1 configurado nesta app.</p>' : "", '\n  <p class="note" id="mProg"></p><div class="row" style="margin-top:8px"><button data-d="env" ').concat(com.length && mailPronto() ? "" : "disabled", '>Enviar e-mails</button><button class="alt" data-d="tpl">Guardar este texto como modelo</button></div>\n  ').concat(pe.length ? '<div class="card" style="margin-top:16px;padding:14px"><b>2. Por carta \u2014 quem n\xE3o tem e-mail ou ainda n\xE3o o recebeu ('.concat(pe.length, ')</b><p class="note" style="margin:4px 0 10px">').concat(esc(pe.map((i) => i.g.nome).join(", ")), '</p><div class="row">').concat(docLote ? '<button class="alt" data-d="impsem">Imprimir estas cartas</button>' : "", '<button class="alt" data-d="savesem">Guardar um PDF por pessoa</button></div></div>') : '<p class="good" style="margin-top:14px">Todos receberam por e-mail. N\xE3o \xE9 preciso imprimir nada.</p>', '\n  <div class="row" style="margin-top:14px"><button class="alt" data-d="x">Fechar</button></div>');
+    let A = tp.a, T = tp.t, pvUrl = "";
+    const limpaPv = () => {
+      if (pvUrl) {
+        URL.revokeObjectURL(pvUrl);
+        pvUrl = "";
+      }
     };
-    desenhar();
+    const lista = () => {
+      limpaPv();
+      const pe = pend();
+      dl.innerHTML = "<h3>".concat(esc(titulo2), '</h3>\n    <details style="margin:6px 0 12px"><summary class="note" style="cursor:pointer">Texto do e-mail (modelo para todos)</summary><div class="fields" style="grid-template-columns:minmax(0,1fr);margin-top:8px"><label class="f">Assunto<input id="mAss" value="').concat(esc(A), '"></label><label class="f">Texto<textarea id="mTxt" rows="8">').concat(esc(T), '</textarea></label></div><button class="alt sm" data-d="tpl" style="margin-top:8px">Guardar como modelo</button></details>\n    <p style="font-weight:600;margin:6px 0">Cond\xF3minos com e-mail (').concat(com.length, ')</p>\n    <div class="scroll"><table><tbody>').concat(com.map((i, n) => "<tr><td><b>".concat(esc(i.g.nome), '</b><br><span class="note">').concat(esc(i.email), "</span></td><td>").concat(enviado(i) ? '<span class="good">\u2713 enviado '.concat(esc(dcurta(enviado(i))), "</span>") : '<span class="note">por enviar</span>', '</td><td style="text-align:right"><button class="').concat(enviado(i) ? "alt " : "", 'sm" data-d="ver" data-n="').concat(n, '">').concat(enviado(i) ? "Ver / reenviar" : "Ver e enviar", "</button></td></tr>")).join("") || '<tr><td class="note">Ningu\xE9m tem e-mail registado.</td></tr>', "</tbody></table></div>\n    ").concat(pe.length ? '<div class="card" style="margin-top:16px;padding:14px"><b>Por carta \u2014 sem e-mail ou ainda n\xE3o enviados ('.concat(pe.length, ')</b><p class="note" style="margin:4px 0 10px">').concat(esc(pe.map((i) => i.g.nome).join(", ")), '</p><div class="row"><button class="alt" data-d="savesem">Guardar os documentos (um PDF por pessoa)</button>').concat(docLote ? '<button data-d="impsem">Imprimir estas cartas</button>' : "", '</div><p class="note" id="mProg" style="margin-top:8px"></p></div>') : '<p class="good" style="margin-top:14px">Todos receberam por e-mail. N\xE3o \xE9 preciso imprimir nada.</p>', '\n    <div class="row" style="margin-top:14px"><button class="alt" data-d="x">Fechar</button></div>');
+    };
+    const pessoa = (n) => {
+      limpaPv();
+      const i = com[n];
+      dl.innerHTML = "<h3>E-mail para ".concat(esc(i.g.nome), '</h3><div class="fields" style="grid-template-columns:minmax(0,1fr)">\n    <label class="f">Para<input id="pPara" value="').concat(esc(i.email), '"></label><label class="f">Assunto<input id="pAss" value="').concat(esc(encher(A, i.vars)), '"></label><label class="f">Texto<textarea id="pTxt" rows="9">').concat(esc(encher(T, i.vars)), '</textarea></label></div>\n    <p style="margin:10px 0 4px"><b>Anexo:</b> ').concat(esc(i.nomeFicheiro), ' <button class="alt sm" data-d="vanexo">Ver anexo</button></p><div id="pPv"></div>\n    <p class="note" id="pMsg"></p><div class="row" style="margin-top:10px">').concat(mailPronto() ? '<button data-d="enviar">Enviar</button>' : "", '<button class="').concat(mailPronto() ? "alt" : "", '" data-d="gmail">').concat(mailPronto() ? "Ou abrir no Gmail" : "Abrir no Gmail", ' (o anexo \xE9 guardado para juntar)</button><button class="alt" data-d="marcar">Marcar como enviado</button><button class="alt" data-d="voltar">Voltar \xE0 lista</button></div>');
+      dl._n = n;
+    };
+    lista();
+    if (cfg.direto && com.length) pessoa(0);
     dl.classList.add("pv");
-    const guardaTxt = () => {
-      dl._a = $("#mAss").value;
-      dl._t = $("#mTxt").value;
+    const docDe = (i) => {
+      const d = i.doc();
+      if (d) rodape(d, true);
+      return d;
     };
     dl.onclick = async (ev) => {
-      const d = ev.target.dataset.d;
-      if (!d) return;
+      const t = ev.target.closest("[data-d]");
+      if (!t) return;
+      const d = t.dataset.d;
+      if ($("#mAss")) {
+        A = $("#mAss").value;
+        T = $("#mTxt").value;
+      }
       if (d === "x") {
+        limpaPv();
         dl.close();
         dl.classList.remove("pv");
-        dl._a = dl._t = void 0;
         return;
       }
       if (d === "tpl") {
-        const tpl = __spreadProps(__spreadValues({}, S.info.tpl || {}), { [k]: { a: $("#mAss").value, t: $("#mTxt").value } });
+        const tpl = __spreadProps(__spreadValues({}, S.info.tpl || {}), { [k]: { a: A, t: T } });
         S.info = __spreadProps(__spreadValues({}, S.info), { tpl });
         put("cond/info", __spreadProps(__spreadValues(__spreadValues({}, INFO()), S.info), { tpl }));
         toast("Modelo guardado.");
         return;
       }
+      if (d === "ver") return pessoa(+t.dataset.n);
+      if (d === "voltar") return lista();
+      const i = com[dl._n];
+      if (d === "vanexo") {
+        const doc = docDe(i);
+        limpaPv();
+        pvUrl = URL.createObjectURL(doc.output("blob"));
+        $("#pPv").innerHTML = '<iframe src="'.concat(pvUrl, '" title="Anexo" style="width:100%;height:55vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>');
+        return;
+      }
+      if (d === "marcar") {
+        reg && reg.mark([gkey(i.g)]);
+        toast("Marcado como enviado.");
+        return lista();
+      }
+      if (d === "gmail") {
+        const doc = docDe(i);
+        try {
+          await guardarFicheiro(doc.output("blob"), i.nomeFicheiro);
+        } catch (e) {
+        }
+        const u = "https://mail.google.com/mail/?view=cm&fs=1&to=".concat(encodeURIComponent($("#pPara").value), "&su=").concat(encodeURIComponent($("#pAss").value), "&body=").concat(encodeURIComponent($("#pTxt").value));
+        window.open(u, "_blank", "noopener");
+        $("#pMsg").textContent = "O Gmail abriu noutro separador. Junte o anexo (est\xE1 na pasta Transfer\xEAncias: " + i.nomeFicheiro + "), envie, e depois carregue em \xABMarcar como enviado\xBB.";
+        return;
+      }
+      if (d === "enviar") {
+        if (t.disabled) return;
+        t.disabled = true;
+        const m = $("#pMsg");
+        m.textContent = "A enviar\u2026";
+        try {
+          await loadGIS();
+          const doc = docDe(i);
+          await enviarMail($("#pPara").value.trim(), $("#pAss").value, $("#pTxt").value, [{ nome: i.nomeFicheiro, blob: doc.output("blob") }]);
+          reg && reg.mark([gkey(i.g)]);
+          toast("E-mail enviado para " + i.g.nome + ".");
+          return lista();
+        } catch (e) {
+          m.textContent = "N\xE3o foi enviado: " + e.message;
+          t.disabled = false;
+        }
+        return;
+      }
       if (d === "impsem") {
-        const nEmail = pend().filter((i) => i.email).length;
-        if (nEmail && mailPronto() && !ev.target.dataset.ok) {
-          ev.target.dataset.ok = 1;
-          ev.target.textContent = "Aten\xE7\xE3o: ".concat(nEmail, " destes t\xEAm e-mail. Imprimir mesmo assim?");
-          toast("Sugest\xE3o: envie primeiro por e-mail a quem tem, para poupar papel.", 6e3);
+        const nEmail = pend().filter((x) => x.email).length;
+        if (nEmail && !t.dataset.ok) {
+          t.dataset.ok = 1;
+          t.textContent = "Aten\xE7\xE3o: ".concat(nEmail, " destes t\xEAm e-mail. Imprimir mesmo assim?");
           return;
         }
-        const doc = docLote(pend().map((i) => i.g));
+        const doc = docLote(pend().map((x) => x.g));
         if (doc) {
           dl.close();
           dl.classList.remove("pv");
-          guardar(doc, (base || "Cartas") + " - para imprimir.pdf", true);
+          imprimirDireto(doc, (base || "Cartas") + " - cartas para imprimir.pdf");
         }
         return;
       }
       if (d === "savesem") {
-        const b = ev.target;
-        b.disabled = true;
+        const nEmail = pend().filter((x) => x.email).length;
+        if (nEmail && !t.dataset.ok) {
+          t.dataset.ok = 1;
+          t.textContent = "Aten\xE7\xE3o: ".concat(nEmail, " destes t\xEAm e-mail e ainda n\xE3o receberam. Criar mesmo assim?");
+          return;
+        }
+        t.disabled = true;
         let n = 0;
-        for (const i of pend()) {
-          const doc = i.doc();
+        for (const x of pend()) {
+          const doc = docDe(x);
           if (!doc) continue;
-          rodape(doc, true);
           try {
-            await guardarFicheiro(doc.output("blob"), i.nomeFicheiro);
+            await guardarFicheiro(doc.output("blob"), x.nomeFicheiro);
             n++;
           } catch (e) {
           }
           await new Promise((r) => setTimeout(r, 600));
         }
-        $("#mProg").textContent = n + " PDF(s) guardado(s) na pasta Transfer\xEAncias.";
-        b.disabled = false;
-        return;
-      }
-      if (d === "env") {
-        const b = ev.target;
-        if (b.disabled) return;
-        b.disabled = true;
         const pr = $("#mProg");
-        try {
-          await loadGIS();
-          await obterToken();
-        } catch (e) {
-          pr.textContent = "N\xE3o foi poss\xEDvel entrar no Gmail: " + e.message;
-          b.disabled = false;
-          return;
-        }
-        const sel = [...dl.querySelectorAll("[data-mi]")].filter((c) => c.checked).map((c) => com[+c.dataset.mi]);
-        let ok = [], falhas = [];
-        if (!sel.length) {
-          pr.textContent = "Escolha pelo menos uma pessoa.";
-          b.disabled = false;
-          return;
-        }
-        for (const i of sel) {
-          pr.textContent = "A enviar ".concat(ok.length + falhas.length + 1, " de ").concat(sel.length, ": ").concat(i.g.nome, "\u2026");
-          try {
-            const doc = i.doc();
-            rodape(doc, true);
-            await enviarMail(i.email, encher($("#mAss").value, i.vars), encher($("#mTxt").value, i.vars), [{ nome: i.nomeFicheiro, blob: doc.output("blob") }]);
-            ok.push(i);
-          } catch (e) {
-            falhas.push(i.g.nome + " (" + e.message + ")");
-          }
-        }
-        if (ok.length && reg) reg.mark(ok.map((i) => gkey(i.g)));
-        guardaTxt();
-        desenhar();
-        $("#mProg").textContent = "Enviados ".concat(ok.length, " de ").concat(sel.length, ".") + (falhas.length ? " Falharam: " + falhas.join("; ") : "");
-        if (ok.length) toast(ok.length + " e-mail(s) enviado(s).");
+        if (pr) pr.textContent = n + " documento(s) guardado(s) na pasta Transfer\xEAncias.";
+        t.disabled = false;
+        return;
       }
     };
     dl.showModal();
   }
   function imprimirComAviso(cfg, imprimirTodos) {
     const naoEnv = cfg.itens.filter((i) => i.email && !(cfg.reg && cfg.reg.map()[gkey(i.g)]));
-    if (!mailPronto() || !naoEnv.length) return imprimirTodos();
+    if (!naoEnv.length) return imprimirTodos();
     const dl = $("#dlg");
-    dl.innerHTML = "<h3>Aten\xE7\xE3o</h3><p>".concat(naoEnv.length, " ").concat(naoEnv.length > 1 ? "cond\xF3minos t\xEAm" : "cond\xF3mino tem", " e-mail e ainda n\xE3o ").concat(naoEnv.length > 1 ? "receberam" : "recebeu", " isto por e-mail: ").concat(esc(naoEnv.map((i) => i.g.nome).join(", ")), '.</p><p class="note">Quer enviar primeiro por e-mail, para poupar papel? Depois s\xF3 imprime as cartas de quem n\xE3o tem e-mail.</p>\n  <div class="row" style="margin-top:14px"><button data-d="mail">Enviar primeiro por e-mail</button><button class="alt" data-d="todos">Imprimir todas as cartas</button><button class="alt" data-d="x">Cancelar</button></div>');
+    dl.innerHTML = "<h3>Aten\xE7\xE3o</h3><p>".concat(naoEnv.length, " ").concat(naoEnv.length > 1 ? "cond\xF3minos t\xEAm" : "cond\xF3mino tem", " e-mail e ainda n\xE3o ").concat(naoEnv.length > 1 ? "receberam" : "recebeu", " isto por e-mail: ").concat(esc(naoEnv.map((i) => i.g.nome).join(", ")), '.</p><p class="note">Quer enviar primeiro por e-mail, para poupar papel? Depois s\xF3 imprime as cartas de quem n\xE3o recebeu.</p>\n  <div class="row" style="margin-top:14px"><button data-d="mail">Enviar primeiro por e-mail</button><button class="alt" data-d="todos">Imprimir todas as cartas</button><button class="alt" data-d="x">Cancelar</button></div>');
     dl.onclick = (ev) => {
       const d = ev.target.dataset.d;
       if (!d) return;
@@ -1129,7 +1160,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (r) {
       const pres = new Set(r.presentes || []);
       const pp = S.fr.filter((f) => pres.has(f.id)).reduce((s, f) => s + (+f.permil || 0), 0);
-      ed = '<div class="card"><h3>Convocat\xF3ria</h3><div class="fields">\n    <label class="f">Tipo<select data-r="tipo"><option value="ord"'.concat(r.tipo !== "extra" ? " selected" : "", '>Ordin\xE1ria</option><option value="extra"').concat(r.tipo === "extra" ? " selected" : "", '>Extraordin\xE1ria</option></select></label>\n    <label class="f">Dia<input type="date" data-r="data" value="').concat(esc(r.data), '"></label>\n    <label class="f">Hora<input type="time" data-r="hora" value="').concat(esc(r.hora), '"></label>\n    <label class="f" style="grid-column:1/-1">Local<input data-r="local" value="').concat(esc(r.local), '"></label>\n    <label class="f">2.\xAA convocat\xF3ria \u2014 dia<input type="date" data-r="data2" value="').concat(esc(r.data2), '"></label>\n    <label class="f">2.\xAA convocat\xF3ria \u2014 hora<input type="time" data-r="hora2" value="').concat(esc(r.hora2), '"></label>\n    <label class="f" style="grid-column:1/-1">Ordem de trabalhos<textarea data-r="ordem" rows="5">').concat(esc(r.ordem), '</textarea></label>\n    <label class="f">Data da carta<input type="date" data-r="dataCarta" value="').concat(esc(r.dataCarta), '"></label></div>\n    <p class="note">A lei pede envio por carta registada (ou entrega em m\xE3o com assinatura) com pelo menos 10 dias de anteced\xEAncia.</p>\n    <div class="row"><button data-act="pdfconv">Convocat\xF3rias para imprimir (uma por cond\xF3mino)</button><button class="alt" data-act="mailconv">Enviar por e-mail</button>').concat(orc() ? '<button class="alt" data-act="pdforc">Or\xE7amento em anexo</button>' : "", '</div></div>\n    <div class="card" style="margin-top:20px"><h3>Ata</h3>\n    <div class="fields"><label class="f">Ata n.\xBA<input data-r="numAta" value="').concat(esc(r.numAta), '" inputmode="numeric"></label>\n    <label class="f">Reuniu em<select data-r="conv"><option value="1"').concat(r.conv !== "2" ? " selected" : "", '>1.\xAA convocat\xF3ria</option><option value="2"').concat(r.conv === "2" ? " selected" : "", '>2.\xAA convocat\xF3ria</option></select></label></div>\n    <p style="margin:14px 0 6px;font-weight:600">Presentes ou representados \u2014 <span class="').concat(pp > 500 ? "good" : "", '">').concat(esc(+pp.toFixed(3)), '\u2030</span> <span class="note">').concat(pp > 500 ? "(h\xE1 qu\xF3rum em 1.\xAA convocat\xF3ria)" : "(em 1.\xAA convocat\xF3ria \xE9 preciso mais de 500\u2030)", '</span></p>\n    <div class="pres">').concat(frs().map((f) => '<label><input type="checkbox" data-pres="'.concat(esc(f.id), '"').concat(pres.has(f.id) ? " checked" : "", "> <span><b>").concat(esc(f.letra), "</b> ").concat(esc(f.nome), ' <span class="note">').concat(esc(f.permil), "\u2030</span></span></label>")).join(""), '</div>\n    <div class="dita" style="margin-top:16px"><label class="f">O que se decidiu (dite ou escreva, ponto por ponto)<textarea data-r="notas" id="notas" rows="5" placeholder="Ponto 1: contas aprovadas por unanimidade.&#10;Ponto 2: or\xE7amento aprovado com o voto contra da fra\xE7\xE3o C.&#10;Ponto 3: \u2026">').concat(esc(r.notas), '</textarea></label>\n    <div class="row" style="margin-top:10px">').concat(S.dict ? '<button class="alt mic" data-act="mic" data-alvo="notas">Ditar</button>' : "").concat(S.sample ? '<button data-act="redigir" id="btnRed">Redigir a ata com Claude</button>' : "", '<button class="').concat(S.sample ? "alt" : "", '" data-act="modelo">Preparar a ata a partir das notas</button></div></div>\n    <label class="f" style="margin-top:16px">Texto da ata (pode corrigir \xE0 vontade)<textarea data-r="ata" id="ataTxt" rows="16">').concat(esc(r.ata), '</textarea></label>\n    <div class="row" style="margin-top:12px"><button data-act="pdfata">Ata para imprimir</button><button class="alt" data-act="pdfatacartas">Cartas com a ata para todos</button><button class="alt" data-act="mailata">Enviar a ata por e-mail</button><button class="alt" data-act="delreu">Apagar assembleia</button></div></div>');
+      ed = '<div class="card"><h3>Convocat\xF3ria</h3><div class="fields">\n    <label class="f">Tipo<select data-r="tipo"><option value="ord"'.concat(r.tipo !== "extra" ? " selected" : "", '>Ordin\xE1ria</option><option value="extra"').concat(r.tipo === "extra" ? " selected" : "", '>Extraordin\xE1ria</option></select></label>\n    <label class="f">Dia<input type="date" data-r="data" value="').concat(esc(r.data), '"></label>\n    <label class="f">Hora<input type="time" data-r="hora" value="').concat(esc(r.hora), '"></label>\n    <label class="f" style="grid-column:1/-1">Local<input data-r="local" value="').concat(esc(r.local), '"></label>\n    <label class="f">2.\xAA convocat\xF3ria \u2014 dia<input type="date" data-r="data2" value="').concat(esc(r.data2), '"></label>\n    <label class="f">2.\xAA convocat\xF3ria \u2014 hora<input type="time" data-r="hora2" value="').concat(esc(r.hora2), '"></label>\n    <label class="f" style="grid-column:1/-1">Ordem de trabalhos<textarea data-r="ordem" rows="5">').concat(esc(r.ordem), '</textarea></label>\n    <label class="f">Data da carta<input type="date" data-r="dataCarta" value="').concat(esc(r.dataCarta), '"></label></div>\n    <p class="note">A lei pede envio por carta registada (ou entrega em m\xE3o com assinatura) com pelo menos 10 dias de anteced\xEAncia.</p>\n    <div class="row"><button data-act="pdfconv">Convocat\xF3rias para imprimir (uma por cond\xF3mino)</button><button class="alt" data-act="mailconv">Notificar cond\xF3minos</button>').concat(orc() ? '<button class="alt" data-act="pdforc">Or\xE7amento em anexo</button>' : "", '</div></div>\n    <div class="card" style="margin-top:20px"><h3>Ata</h3>\n    <div class="fields"><label class="f">Ata n.\xBA<input data-r="numAta" value="').concat(esc(r.numAta), '" inputmode="numeric"></label>\n    <label class="f">Reuniu em<select data-r="conv"><option value="1"').concat(r.conv !== "2" ? " selected" : "", '>1.\xAA convocat\xF3ria</option><option value="2"').concat(r.conv === "2" ? " selected" : "", '>2.\xAA convocat\xF3ria</option></select></label></div>\n    <p style="margin:14px 0 6px;font-weight:600">Presentes ou representados \u2014 <span class="').concat(pp > 500 ? "good" : "", '">').concat(esc(+pp.toFixed(3)), '\u2030</span> <span class="note">').concat(pp > 500 ? "(h\xE1 qu\xF3rum em 1.\xAA convocat\xF3ria)" : "(em 1.\xAA convocat\xF3ria \xE9 preciso mais de 500\u2030)", '</span></p>\n    <div class="pres">').concat(frs().map((f) => '<label><input type="checkbox" data-pres="'.concat(esc(f.id), '"').concat(pres.has(f.id) ? " checked" : "", "> <span><b>").concat(esc(f.letra), "</b> ").concat(esc(f.nome), ' <span class="note">').concat(esc(f.permil), "\u2030</span></span></label>")).join(""), '</div>\n    <div class="dita" style="margin-top:16px"><label class="f">O que se decidiu (dite ou escreva, ponto por ponto)<textarea data-r="notas" id="notas" rows="5" placeholder="Ponto 1: contas aprovadas por unanimidade.&#10;Ponto 2: or\xE7amento aprovado com o voto contra da fra\xE7\xE3o C.&#10;Ponto 3: \u2026">').concat(esc(r.notas), '</textarea></label>\n    <div class="row" style="margin-top:10px">').concat(S.dict ? '<button class="alt mic" data-act="mic" data-alvo="notas">Ditar</button>' : "").concat(S.sample ? '<button data-act="redigir" id="btnRed">Redigir a ata com Claude</button>' : "", '<button class="').concat(S.sample ? "alt" : "", '" data-act="modelo">Preparar a ata a partir das notas</button></div></div>\n    <label class="f" style="margin-top:16px">Texto da ata (pode corrigir \xE0 vontade)<textarea data-r="ata" id="ataTxt" rows="16">').concat(esc(r.ata), '</textarea></label>\n    <div class="row" style="margin-top:12px"><button data-act="pdfata">Ata para imprimir</button><button class="alt" data-act="pdfatacartas">Cartas com a ata para todos</button><button class="alt" data-act="mailata">Notificar cond\xF3minos</button><button class="alt" data-act="delreu">Apagar assembleia</button></div></div>');
     }
     return '<div class="row" style="justify-content:space-between"><h2>Assembleias</h2><button data-act="novareu">Nova assembleia</button></div>\n  <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,3fr)"><div class="list">'.concat(list, "</div><div>").concat(ed, "</div></div>");
   }
@@ -1624,7 +1655,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const o = orc(), f = S.fr.find((x) => x.id === fid), key = S.ano + "_" + fid + "_" + i, p = S.pag[key], q = quota(o, f), dl = $("#dlg");
     const pf = perDe(o, f);
     const lbl = perLabel(pf, i) + (pf === 1 ? " " + S.ano : " de " + S.ano);
-    dl.innerHTML = p ? "<h3>Fra\xE7\xE3o ".concat(esc(f.letra), " \u2014 ").concat(esc(lbl), "</h3><p>Paga em ").concat(esc(dcurta(p.data)), ": <b>").concat(eur(p.valor), "</b><br>Recibo n.\xBA ").concat(esc(p.n), '</p><div class="row"><button data-d="rec">Descarregar recibo</button>').concat(emailDe(f) ? '<button class="alt" data-d="mailrec">Enviar por e-mail</button>' : "", '<button class="alt" data-d="anular">Anular pagamento</button><button class="alt" data-d="x">Fechar</button></div>') : "<h3>Registar pagamento</h3><p>Fra\xE7\xE3o <b>".concat(esc(f.letra), "</b> ").concat(esc(f.nome), "<br>").concat(esc(lbl), '</p><div class="fields"><label class="f">Valor<input id="pValor" value="').concat(esc(String(q.per).replace(".", ",")), '" inputmode="decimal"></label><label class="f">Data do pagamento<input id="pData" type="date" value="').concat(today(), '"></label></div>').concat(emailDe(f) && mailPronto() ? '<label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="pMail" checked style="width:20px;height:20px"> Enviar o recibo por e-mail para '.concat(esc(emailDe(f)), "</label>") : "", '<div class="row" style="margin-top:16px"><button data-d="ok">Registar e emitir recibo</button><button class="alt" data-d="x">Cancelar</button></div>');
+    dl.innerHTML = p ? "<h3>Fra\xE7\xE3o ".concat(esc(f.letra), " \u2014 ").concat(esc(lbl), "</h3><p>Paga em ").concat(esc(dcurta(p.data)), ": <b>").concat(eur(p.valor), "</b><br>Recibo n.\xBA ").concat(esc(p.n), '</p><div class="row"><button data-d="rec">Descarregar recibo</button>').concat(emailDe(f) ? '<button class="alt" data-d="mailrec">Enviar por e-mail</button>' : "", '<button class="alt" data-d="anular">Anular pagamento</button><button class="alt" data-d="x">Fechar</button></div>') : "<h3>Registar pagamento</h3><p>Fra\xE7\xE3o <b>".concat(esc(f.letra), "</b> ").concat(esc(f.nome), "<br>").concat(esc(lbl), '</p><div class="fields"><label class="f">Valor<input id="pValor" value="').concat(esc(String(q.per).replace(".", ",")), '" inputmode="decimal"></label><label class="f">Data do pagamento<input id="pData" type="date" value="').concat(today(), '"></label></div>').concat(emailDe(f) ? '<label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="pMail" checked style="width:20px;height:20px"> Preparar o e-mail do recibo para '.concat(esc(emailDe(f)), "</label>") : "", '<div class="row" style="margin-top:16px"><button data-d="ok">Registar e emitir recibo</button><button class="alt" data-d="x">Cancelar</button></div>');
     dl.onclick = async (ev) => {
       var _a2;
       const d = ev.target.dataset.d;
@@ -1889,6 +1920,33 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     dl.showModal();
   }
+  function imprimirDireto(doc, nome) {
+    rodape(doc, true);
+    const url = URL.createObjectURL(doc.output("blob"));
+    const f = document.createElement("iframe");
+    f.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";
+    f.src = url;
+    document.body.appendChild(f);
+    f.onload = () => {
+      setTimeout(() => {
+        try {
+          f.contentWindow.focus();
+          f.contentWindow.print();
+          toast("A abrir a janela de impress\xE3o\u2026");
+        } catch (e) {
+          f.remove();
+          guardar(doc, nome, true);
+        }
+      }, 300);
+    };
+    setTimeout(() => {
+      try {
+        f.remove();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+      }
+    }, 12e4);
+  }
   async function guardarFicheiro(blob, nome) {
     if (!S.dl) {
       toast("Para descarregar o PDF, abra a app no claude.ai com sess\xE3o iniciada.", 5e3);
@@ -1976,7 +2034,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     doc.text(clean("".concat(loc, ", ").concat(dtxt(p.data))), 20, 172);
     assin(doc, 160, "O Administrador");
     if (ret) return doc;
-    guardar(doc, "Recibo ".concat(p.n.replace("/", "-"), " fracao ").concat(f.letra, ".pdf"));
+    guardar(doc, nomeF("Recibo " + p.n.replace("/", "-"), { nome: f.nome || "", fr: [f] }));
   }
   function pdfOrc() {
     const o = tab() === "orcamento" ? orcEd() : orc(), doc = novoPdf();
@@ -2079,7 +2137,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return {
       k: "quotas",
       titulo: "Quotas de " + o.ano + " \u2014 enviar aos cond\xF3minos",
-      base: "Quotas ".concat(o.ano),
+      base: "Or\xE7amento e quotas ".concat(o.ano),
       docLote: (gs) => pdfCartasQuotas(gs, o),
       reg: { map: () => (o.enviados || {}).quotas || {}, mark: (ks) => {
         const m = __spreadValues({}, (o.enviados || {}).quotas || {});
@@ -2087,7 +2145,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         o.enviados = __spreadProps(__spreadValues({}, o.enviados || {}), { quotas: m });
         saveOrc(o);
       } },
-      itens: grupos().map((g) => ({ g, email: emailG(g), nomeFicheiro: "Quotas ".concat(o.ano, " - ").concat(g.fr.map((f) => f.letra).join(" "), ".pdf"), doc: () => pdfCartasQuotas(g, o), vars: varsG(g, { ano: o.ano }) }))
+      itens: grupos().map((g) => ({ g, email: emailG(g), nomeFicheiro: nomeF("Or\xE7amento e quotas " + o.ano, g), doc: () => pdfCartasQuotas(g, o), vars: varsG(g, { ano: o.ano }) }))
     };
   }
   function regReu(r, t) {
@@ -2104,10 +2162,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return {
       k: "conv",
       titulo: "Convocat\xF3ria \u2014 enviar aos cond\xF3minos",
-      base: "Convocatoria ".concat(r.data),
+      base: "Convocat\xF3ria ".concat(dcurta(r.data).replace(/\//g, "-")),
       docLote: (gs) => pdfConv(gs),
       reg: regReu(r, "conv"),
-      itens: grupos().map((g) => ({ g, email: emailG(g), nomeFicheiro: "Convocatoria ".concat(r.data, " - ").concat(g.fr.map((f) => f.letra).join(" "), ".pdf"), doc: () => pdfConv(g), vars: varsG(g, { data: dtxt(r.data), hora: r.hora || "", local: r.local || "" }) }))
+      itens: grupos().map((g) => ({ g, email: emailG(g), nomeFicheiro: nomeF("Convocat\xF3ria " + dcurta(r.data).replace(/\//g, "-"), g), doc: () => pdfConv(g), vars: varsG(g, { data: dtxt(r.data), hora: r.hora || "", local: r.local || "" }) }))
     };
   }
   function cfgAta() {
@@ -2124,7 +2182,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       base: "Ata ".concat(r.numAta || ""),
       docLote: (gs) => pdfAta(true, gs),
       reg: regReu(r, "ata"),
-      itens: grupos().map((g) => ({ g, email: emailG(g), nomeFicheiro: "Ata ".concat(r.numAta || "", " - ").concat(g.fr.map((f) => f.letra).join(" "), ".pdf"), doc: () => pdfAta(true, g), vars: varsG(g, { data: dtxt(r.conv === "2" ? r.data2 : r.data), ata: r.numAta || "" }) }))
+      itens: grupos().map((g) => ({ g, email: emailG(g), nomeFicheiro: nomeF("Ata " + (r.numAta || "") + " de " + dcurta(r.conv === "2" ? r.data2 : r.data).replace(/\//g, "-"), g), doc: () => pdfAta(true, g), vars: varsG(g, { data: dtxt(r.conv === "2" ? r.data2 : r.data), ata: r.numAta || "" }) }))
     };
   }
   function envioQuotas() {
@@ -2146,9 +2204,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const o = S.orc[p.ano];
     const pf = o ? perDe(o, f) : 12;
     dlgEnvio({
+      direto: true,
       k: "recibo",
       titulo: "Enviar o recibo " + p.n + " por e-mail",
-      itens: [{ g, email: emailDe(f), nomeFicheiro: "Recibo ".concat(p.n.replace("/", "-"), " fracao ").concat(f.letra, ".pdf"), doc: () => pdfRecibo(p, true), vars: varsG(g, { recibo: p.n, valor: eur(p.valor), periodo: perLabel(pf, p.i).toLowerCase() + " de " + p.ano }) }],
+      itens: [{ g, email: emailDe(f), nomeFicheiro: nomeF("Recibo " + p.n.replace("/", "-"), g), doc: () => pdfRecibo(p, true), vars: varsG(g, { recibo: p.n, valor: eur(p.valor), periodo: perLabel(pf, p.i).toLowerCase() + " de " + p.ano }) }],
       reg: { map: () => p.enviado ? { [norm(g.nome)]: p.enviado } : {}, mark: () => {
         p.enviado = today();
         put("pagamentos/" + p.id, p);
@@ -2238,7 +2297,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (I.admin) doc.text(clean(I.admin), 150, ys + 9.5, { align: "center" });
     });
     if (g1) return doc;
-    guardar(doc, "Quotas ".concat(o.ano, " - cartas.pdf"), true);
+    guardar(doc, "Or\xE7amento e quotas ".concat(o.ano, " - todas as cartas.pdf"), true);
   }
   function pdfConv(g1) {
     const r = S.reu.find((x) => x.id === S.sel), doc = novoPdf();
@@ -2264,7 +2323,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       assin(doc, y, "O Administrador");
     });
     if (g1) return doc;
-    guardar(doc, "Convocatorias ".concat(r.data, ".pdf"), true);
+    guardar(doc, "Convocat\xF3ria ".concat(dcurta(r.data).replace(/\//g, "-"), " - todas as cartas.pdf"), true);
   }
   function pdfAta(cartas, g1) {
     var _a2;
@@ -2315,7 +2374,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       corpo(52);
     });
     if (g1) return doc;
-    guardar(doc, "Cartas com ata ".concat(r.numAta || "", ".pdf"), true);
+    guardar(doc, "Ata ".concat(r.numAta || "", " - todas as cartas.pdf"), true);
   }
   render();
   const tmo = setTimeout(() => {
