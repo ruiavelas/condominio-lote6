@@ -115,7 +115,7 @@ var __spreadValues = (a, b) => {
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 (function() {
   var _a, _b, _c;
-  const VERSAO = "17";
+  const VERSAO = "18";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r2 = (n) => Math.round((+n || 0) * 100) / 100;
@@ -973,7 +973,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
   }
   const TPL = {
-    quotas: { a: "{condominio} \u2014 Or\xE7amento de {ano} e quotas", t: "Exmo.(a) Senhor(a) {nome},\n\nEnviamos em anexo o or\xE7amento do condom\xEDnio para {ano} e o valor das quotas {dafracao} {fracoes}, de acordo com o seu plano de pagamentos.\n\nPara qualquer esclarecimento, estamos ao dispor.\n\nCom os melhores cumprimentos,\n{admin}\nAdministra\xE7\xE3o do {condominio}" },
+    quotas: { a: "{condominio} \u2014 Or\xE7amento de {ano} e quotas", t: "Exmo.(a) Senhor(a) {nome},\n\nEnviamos em anexo o or\xE7amento do condom\xEDnio para {ano} e o valor das quotas {dafracao} {fracoes}, com as quatro formas de pagamento poss\xEDveis (mensal, trimestral, semestral ou anual).\n\nAgradecemos que nos indique, em resposta a este e-mail, a forma de pagamento que prefere.\n\nOs pagamentos podem ser feitos por transfer\xEAncia para o IBAN {iban}, indicando a fra\xE7\xE3o.\n\nPara qualquer esclarecimento, estamos ao dispor.\n\nCom os melhores cumprimentos,\n{admin}\nAdministra\xE7\xE3o do {condominio}" },
     conv: { a: "{condominio} \u2014 Convocat\xF3ria para a assembleia de {data}", t: "Exmo.(a) Senhor(a) {nome},\n\nEnviamos em anexo a convocat\xF3ria para a assembleia de cond\xF3minos do dia {data}, \xE0s {hora}, em {local}.\n\nContamos com a sua presen\xE7a.\n\nCom os melhores cumprimentos,\n{admin}\nAdministra\xE7\xE3o do {condominio}" },
     ata: { a: "{condominio} \u2014 Ata da assembleia de {data}", t: "Exmo.(a) Senhor(a) {nome},\n\nEnviamos em anexo a ata n.\xBA {ata} da assembleia de cond\xF3minos de {data}, para seu conhecimento.\n\nCom os melhores cumprimentos,\n{admin}\nAdministra\xE7\xE3o do {condominio}" },
     recibo: { a: "{condominio} \u2014 Recibo n.\xBA {recibo}", t: "Exmo.(a) Senhor(a) {nome},\n\nEnviamos em anexo o recibo n.\xBA {recibo}, no valor de {valor}, relativo \xE0 quota de {periodo} da fra\xE7\xE3o {fracoes}.\n\nObrigado pelo pagamento.\n\nCom os melhores cumprimentos,\n{admin}\nAdministra\xE7\xE3o do {condominio}" }
@@ -982,7 +982,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const encher = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
   const varsG = (g, extra) => {
     const I = INFO();
-    return __spreadValues({ nome: g.nome, fracoes: g.fr.map((f) => f.letra).join(", "), dafracao: g.fr.length > 1 ? "das suas fra\xE7\xF5es" : "da sua fra\xE7\xE3o", condominio: I.nome, admin: I.admin || "" }, extra);
+    return __spreadValues({ iban: I.iban || "[IBAN por preencher]", nome: g.nome, fracoes: g.fr.map((f) => f.letra).join(", "), dafracao: g.fr.length > 1 ? "das suas fra\xE7\xF5es" : "da sua fra\xE7\xE3o", condominio: I.nome, admin: I.admin || "" }, extra);
   };
   function semMail() {
     const dl = $("#dlg");
@@ -2029,6 +2029,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     doc.setFontSize(9);
     col(doc, C.mute);
     doc.text(clean("Declaro ter recebido a quantia acima, para pagamento da quota de condom\xEDnio indicada."), 23, 150);
+    if (I.iban) doc.text(clean("Pagamentos por transfer\xEAncia: IBAN " + I.iban + ", indicando a fra\xE7\xE3o."), 23, 155);
     col(doc, C.ink);
     doc.setFontSize(10.5);
     doc.text(clean("".concat(loc, ", ").concat(dtxt(p.data))), 20, 172);
@@ -2215,6 +2216,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     });
   }
   function pdfCartasQuotas(g1, o1) {
+    if (!INFO().iban && !g1) toast("Aten\xE7\xE3o: falta o IBAN do condom\xEDnio (Fra\xE7\xF5es \u2192 Dados do condom\xEDnio). As cartas saem sem ele.", 7e3);
     const o = o1 || (tab() === "orcamento" ? orcEd() : orc()), doc = novoPdf();
     if (!doc || !o) return;
     const I = INFO(), gs = g1 ? [].concat(g1) : grupos(), t = totals(o);
@@ -2227,9 +2229,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (k) doc.addPage();
       cab(doc);
       moradaPdf(doc, [g.nome, ...g.morada]);
-      let y = txt(doc, "".concat(loc, ", ").concat(dtxt(today())), 84, { c: C.mute });
+      let y = txt(doc, "".concat(loc, ", ").concat(dtxt(today())), 80, { c: C.mute });
       y = txt(doc, "Assunto: Or\xE7amento de ".concat(o.ano, " e valor das quotas").concat(o.estado === "aprovado" ? "" : " (proposta)"), y + 3, { b: true, s: 12, c: C.pri });
-      y = txt(doc, "Exmo.(a) Senhor(a) ".concat(g.nome, ",\nInformamos o or\xE7amento do condom\xEDnio para ").concat(o.ano).concat(o.estado === "aprovado" ? ", aprovado em assembleia de cond\xF3minos," : "", " e o valor que cabe \xE0").concat(g.fr.length > 1 ? "s suas fra\xE7\xF5es" : " sua fra\xE7\xE3o", "."), y + 2, { s: 10 });
+      y = txt(doc, "Exmo.(a) Senhor(a) ".concat(g.nome, ",\nInformamos o or\xE7amento do condom\xEDnio para ").concat(o.ano).concat(o.estado === "aprovado" ? ", aprovado em assembleia de cond\xF3minos," : "", " e o valor que cabe \xE0").concat(g.fr.length > 1 ? "s suas fra\xE7\xF5es" : " sua fra\xE7\xE3o", ", com as formas de pagamento poss\xEDveis."), y + 2, { s: 10 });
       y += 1;
       col(doc, C.pri, "f");
       doc.roundedRect(15, y - 4.6, 180, 7, 1.5, 1.5, "F");
@@ -2242,14 +2244,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const lin = (a, b, bold, z) => {
         if (z) {
           col(doc, C.soft, "f");
-          doc.rect(15, y - 3.5, 180, 4.8, "F");
+          doc.rect(15, y - 3.2, 180, 4.3, "F");
         }
         doc.setFont("helvetica", bold ? "bold" : "normal");
-        doc.setFontSize(bold ? 9.5 : 8.8);
+        doc.setFontSize(bold ? 9.3 : 8.6);
         col(doc, C.ink);
         doc.text(clean(a).slice(0, 80), 19, y);
         doc.text(clean(b), 191, y, { align: "right" });
-        y += 4.8;
+        y += 4.3;
       };
       o.itens.filter((i) => +i.valor).forEach((i, z) => lin(i.desc || "-", eur(i.valor), false, z % 2));
       lin("Total de despesas", eur(t.sub), true);
@@ -2257,44 +2259,70 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       lin("Total do or\xE7amento", eur(t.tot), true);
       y += 3;
       g.fr.forEach((f) => {
-        const q = quota(o, f), pf = perDe(o, f);
-        if (y > 250) {
+        const q = quota(o, f), H = I.iban ? 38 : 32;
+        if (y > 244) {
           doc.addPage();
           y = 24;
         }
         col(doc, C.soft, "f");
         col(doc, C.line, "d");
-        doc.roundedRect(15, y, 180, 24, 3, 3, "FD");
+        doc.setLineWidth(0.3);
+        doc.roundedRect(15, y, 180, H, 3, 3, "FD");
         doc.setFont("helvetica", "bold");
         doc.setFontSize(11);
         col(doc, C.ink);
-        doc.text(clean("Fra\xE7\xE3o ".concat(f.letra).concat(f.andar ? " (" + f.andar + ")" : "", " \xB7 ").concat(f.permil, " por mil")), 21, y + 8);
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(10);
-        doc.text(clean("Valor anual: ".concat(eur(q.anual))), 21, y + 15);
-        doc.text(clean("Forma de pagamento: ".concat(PERPL[pf])), 21, y + 20.5);
+        doc.text(clean("Fra\xE7\xE3o ".concat(f.letra).concat(f.andar ? " (" + f.andar + ")" : "", " \xB7 ").concat(f.permil, " por mil")), 21, y + 7.5);
         col(doc, C.pri);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(16);
-        doc.text(clean(pf === 1 ? eur(q.per) : pf + " x " + eur(q.per)), 189, y + 15, { align: "right" });
+        doc.setFontSize(12.5);
+        doc.text(clean("Valor anual: " + eur(q.anual)), 189, y + 7.5, { align: "right" });
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.5);
+        doc.setFontSize(8.6);
         col(doc, C.mute);
-        doc.text(clean(pf === 1 ? "pagamento \xFAnico" : "cada presta\xE7\xE3o " + PERN[pf]), 189, y + 20.5, { align: "right" });
+        doc.text(clean("Escolha a forma de pagamento que prefere (assinale uma op\xE7\xE3o):"), 21, y + 13);
+        [12, 4, 2, 1].forEach((p, k2) => {
+          const x = 21 + k2 * 43.5, v = r2(q.anual / p);
+          col(doc, [255, 255, 255], "f");
+          col(doc, C.line, "d");
+          doc.roundedRect(x, y + 15.5, 40, 13.5, 2, 2, "FD");
+          col(doc, C.ink, "d");
+          doc.rect(x + 3, y + 18.3, 3.4, 3.4);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9.3);
+          col(doc, C.ink);
+          doc.text(clean(PERS[p]), x + 8.6, y + 21.2);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10);
+          col(doc, C.pri);
+          doc.text(clean(p === 1 ? eur(v) : p + " x " + eur(v)), x + 3, y + 26.6);
+        });
+        if (I.iban) {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9.3);
+          col(doc, C.ink);
+          doc.text(clean("Pagamento por transfer\xEAncia para o IBAN "), 21, y + 34.3);
+          const w = doc.getTextWidth(clean("Pagamento por transfer\xEAncia para o IBAN "));
+          doc.setFont("helvetica", "bold");
+          doc.text(clean(I.iban), 21 + w, y + 34.3);
+          doc.setFont("helvetica", "normal");
+          doc.text(clean(", indicando a fra\xE7\xE3o " + f.letra + "."), 21 + w + doc.getTextWidth(clean(I.iban)), y + 34.3);
+        }
         col(doc, C.ink);
-        y += 28;
+        y += H + 4;
       });
-      y = txt(doc, (I.iban ? "O pagamento pode ser feito por transfer\xEAncia para o IBAN ".concat(I.iban, ", indicando a fra\xE7\xE3o. ") : "") + "Para qualquer esclarecimento, n\xE3o hesite em contactar a administra\xE7\xE3o.", y + 2, { s: 9.5, j: true });
-      y = txt(doc, "Com os melhores cumprimentos,", y + 1, { s: 10 });
-      const ys = Math.min(Math.max(y + 10, y), 262);
+      y = txt(doc, "Agradecemos que comunique \xE0 administra\xE7\xE3o a op\xE7\xE3o escolhida (por escrito, por e-mail ou devolvendo esta carta assinalada). Para qualquer esclarecimento, n\xE3o hesite em contactar-nos.", y, { s: 9.3, j: true });
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      col(doc, C.ink);
+      doc.text(clean("Com os melhores cumprimentos,"), 20, y + 3);
+      const ys = Math.min(y + 10, 270);
       col(doc, C.ink, "d");
       doc.setLineWidth(0.3);
-      doc.line(115, ys, 185, ys);
-      doc.setFontSize(9.5);
+      doc.line(120, ys, 185, ys);
+      doc.setFontSize(9.3);
       doc.setFont("helvetica", "bold");
-      doc.text("O Administrador", 150, ys + 5, { align: "center" });
+      doc.text("O Administrador", 152.5, ys + 4.5, { align: "center" });
       doc.setFont("helvetica", "normal");
-      if (I.admin) doc.text(clean(I.admin), 150, ys + 9.5, { align: "center" });
+      if (I.admin) doc.text(clean(I.admin), 152.5, ys + 8.8, { align: "center" });
     });
     if (g1) return doc;
     guardar(doc, "Or\xE7amento e quotas ".concat(o.ano, " - todas as cartas.pdf"), true);
