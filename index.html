@@ -122,7 +122,7 @@ var __spreadValues = (a, b) => {
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 (function() {
   var _a, _b, _c;
-  const VERSAO = "25";
+  const VERSAO = "26";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r2 = (n) => Math.round((+n || 0) * 100) / 100;
@@ -491,7 +491,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (!o && S.orcs.length && S.selOrc === "__fechado") return listaOrc(null) + '<p class="note" style="margin-top:14px">Carregue num or\xE7amento da lista para o abrir, ou crie um novo.</p>';
     if (!o) return listaOrc(null) + "<h2>Or\xE7amento de ".concat(esc(S.ano), '</h2><div class="card"><p>Ainda n\xE3o h\xE1 or\xE7amento para ').concat(esc(S.ano), ".").concat(S.rub.length ? " Vai come\xE7ar com as ".concat(S.rub.length, " rubricas, a zero.") : ' Dica: crie primeiro as <a href="#rubricas">rubricas</a>, e o or\xE7amento j\xE1 come\xE7a com elas todas.', '</p><div class="row"><button data-act="novoorc">Come\xE7ar or\xE7amento de ').concat(esc(S.ano), "</button></div></div>");
     const t = totals(o), pt = permTot();
-    const itens = (o.itens || []).map((i) => '<tr><td class="it"><input data-it="'.concat(esc(i.id), '" data-k="desc" value="').concat(esc(i.desc), '" aria-label="Descri\xE7\xE3o"></td><td class="it n" style="width:150px"><input data-it="').concat(esc(i.id), '" data-k="valor" value="').concat(esc(String(r2(i.valor)).replace(".", ",")), '" inputmode="decimal" style="text-align:right" aria-label="Valor anual"></td><td><button class="alt sm rat" data-act="rat" data-id="').concat(esc(i.id), '">').concat(esc(rateioTxt(i)), '</button></td><td style="width:50px"><button class="alt sm" data-act="delit" data-id="').concat(esc(i.id), '" aria-label="Apagar linha">\u2715</button></td></tr>')).join("");
+    const itens = itensOrd(o).map((i) => '<tr><td class="it"><input data-it="'.concat(esc(i.id), '" data-k="desc" value="').concat(esc(i.desc), '" aria-label="Descri\xE7\xE3o"></td><td class="it n" style="width:150px"><input data-it="').concat(esc(i.id), '" data-k="valor" value="').concat(esc(String(r2(i.valor)).replace(".", ",")), '" inputmode="decimal" style="text-align:right" aria-label="Valor anual"></td><td><button class="alt sm rat" data-act="rat" data-id="').concat(esc(i.id), '">').concat(esc(rateioTxt(i)), '</button></td><td style="width:50px"><button class="alt sm" data-act="delit" data-id="').concat(esc(i.id), '" aria-label="Apagar linha">\u2715</button></td></tr>')).join("");
     const per = +o.per || 12;
     const mapa = frs().map((f) => {
       const q = quota(o, f), pf = perDe(o, f);
@@ -562,7 +562,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return { forn: d.forn, rub: (rb == null ? void 0 : rb.id) || "" };
   }
   const HABITUAIS = ["Limpeza das zonas comuns", "Eletricidade das zonas comuns", "\xC1gua das zonas comuns", "Manuten\xE7\xE3o do elevador", "Inspe\xE7\xE3o do elevador", "Seguro do pr\xE9dio", "Manuten\xE7\xE3o de extintores", "Pequenas repara\xE7\xF5es", "Obras de conserva\xE7\xE3o", "Despesas banc\xE1rias", "Honor\xE1rios de administra\xE7\xE3o"];
-  const rubs = () => [...S.rub].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+  const abc = (a, b) => String(a).localeCompare(String(b), "pt", { sensitivity: "base", numeric: true });
+  const itensOrd = (o) => [...o && o.itens || []].sort((a, b) => abc(a.desc, b.desc));
+  const rubs = () => [...S.rub].sort((a, b) => abc(a.nome, b.nome));
   const saveRub = (r) => put("rubricas/" + r.id, r);
   const novaRub = (nome, extra) => {
     const r = __spreadValues({ id: uid(), nome: cap(String(nome).trim()), ordem: Math.max(0, ...S.rub.map((x) => +x.ordem || 0)) + 1 }, extra);
@@ -694,10 +696,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     dl.showModal();
   }
-  const rubricas = () => {
-    var _a2;
-    return (((_a2 = orc()) == null ? void 0 : _a2.itens) || []).filter((i) => i.desc);
-  };
+  const rubricas = () => itensOrd(orc()).filter((i) => i.desc);
   const rubNome = (d) => {
     var _a2;
     const it = (((_a2 = S.orc[d.ano]) == null ? void 0 : _a2.itens) || []).find((i) => i.id === d.rub);
@@ -776,8 +775,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     dlgDesp(d, qr ? "Li o c\xF3digo QR da fatura." + (lido.forn ? "" : " \xC9 a primeira deste fornecedor: escreva o nome e a rubrica \u2014 da pr\xF3xima vez j\xE1 me lembro.") : S.sample ? "" : "N\xE3o encontrei o c\xF3digo QR. Preencha os campos \xE0 m\xE3o.");
   }
   function dlgDesp(d, aviso) {
-    var _a2;
-    const dl = $("#dlg"), rb = (((_a2 = S.orc[d.ano]) == null ? void 0 : _a2.itens) || []).filter((i) => i.desc);
+    const dl = $("#dlg"), rb = itensOrd(S.orc[d.ano]).filter((i) => i.desc);
     dl.innerHTML = "<h3>Confirmar despesa</h3>".concat(aviso ? '<p class="note">'.concat(esc(aviso), "</p>") : "").concat(d.foto ? '<img id="dFoto" alt="Fatura" style="width:100%;max-height:200px;object-fit:contain;border-radius:10px;background:var(--soft);margin-bottom:10px">' : "", '\n  <div class="fields"><label class="f" style="grid-column:1/-1">Rubrica<select id="dRub"><option value="">\u2014 escolher \u2014</option>').concat(rb.map((i) => '<option value="'.concat(esc(i.id), '"').concat(i.id === d.rub ? " selected" : "", ">").concat(esc(i.desc), "</option>")).join(""), '</select></label>\n  <label class="f" style="grid-column:span 2">Fornecedor<input id="dForn" value="').concat(esc(d.forn), '"></label><label class="f">NIF<input id="dNif" value="').concat(esc(d.nif), '" inputmode="numeric"></label><label class="f">N.\xBA fatura<input id="dNum" value="').concat(esc(d.num), '"></label><label class="f">Valor (\u20AC)<input id="dVal" inputmode="decimal" value="').concat(esc(r2(d.valor).toFixed(2).replace(".", ",")), '"></label>\n  <label class="f">Data da fatura<input type="date" id="dData" value="').concat(esc(d.data), '"></label><label class="f">Paga em<input type="date" id="dPag" value="').concat(esc(d.dataPag), '"></label></div>\n  <div class="row" style="margin-top:16px"><button data-d="ok">Guardar despesa</button><button class="alt" data-d="x">Cancelar</button></div>');
     if (d.foto && S.fotoUrl) S.fotoUrl(d.foto).then((u) => {
       const im = $("#dFoto");
@@ -842,7 +840,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const k = rubNome(d);
       g[k] = (g[k] || 0) + (+d.valor || 0);
     });
-    const L = [...((o == null ? void 0 : o.itens) || []).map((i) => [i.desc, +i.valor || 0]), ...Object.keys(g).filter((k) => !((o == null ? void 0 : o.itens) || []).some((i) => i.desc === k)).map((k) => [k, 0])];
+    const L = [...itensOrd(o).map((i) => [i.desc, +i.valor || 0]), ...Object.keys(g).filter((k) => !((o == null ? void 0 : o.itens) || []).some((i) => i.desc === k)).map((k) => [k, 0])];
     L.forEach(([n, v], k) => {
       if (y > 270) {
         doc.addPage();
@@ -1734,7 +1732,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     const opc = (l) => {
       const o1 = [];
-      o.itens.forEach((i) => o1.push(["i:".concat(i.id), "Atualizar a linha \xAB".concat(i.desc, "\xBB (agora ").concat(eur(i.valor), ")")]));
+      itensOrd(o).forEach((i) => o1.push(["i:".concat(i.id), "Atualizar a linha \xAB".concat(i.desc, "\xBB (agora ").concat(eur(i.valor), ")")]));
       rubs().filter((r) => !o.itens.some((i) => i.rub === r.id || norm(i.desc) === norm(r.nome))).forEach((r) => o1.push(["r:".concat(r.id), "Acrescentar a rubrica \xAB".concat(r.nome, "\xBB")]));
       o1.push(["__novo", "Criar rubrica nova \xAB".concat(cap(l.desc), "\xBB")]);
       o1.push(["__nao", "N\xE3o incluir"]);
@@ -2297,7 +2295,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       return y2 + 8;
     };
     y = th([["Despesa", 19], ["Quem paga", 105], ["Valor anual", 191, "right"]], y);
-    o.itens.forEach((i, k) => {
+    itensOrd(o).forEach((i, k) => {
       const rt = rateioTxt(i), rtl = doc.splitTextToSize(clean(rt === "Todas \xB7 permilagem" ? "Todas as fra\xE7\xF5es" : rt), 58), dl = doc.splitTextToSize(clean(i.desc || "-"), 82), h = Math.max(rtl.length, dl.length) * 4.6 + 3;
       if (y + h > 276) {
         doc.addPage();
@@ -2496,7 +2494,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         doc.text(clean(b), 191, y, { align: "right" });
         y += 4.3;
       };
-      o.itens.filter((i) => +i.valor).forEach((i, z) => lin(i.desc || "-", eur(i.valor), false, z % 2));
+      itensOrd(o).filter((i) => +i.valor).forEach((i, z) => lin(i.desc || "-", eur(i.valor), false, z % 2));
       lin("Total de despesas", eur(t.sub), true);
       lin("Fundo comum de reserva (".concat(o.fcr, "%)"), eur(t.fcr));
       lin("Total do or\xE7amento", eur(t.tot), true);
