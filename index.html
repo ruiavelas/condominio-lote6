@@ -122,7 +122,7 @@ var __spreadValues = (a, b) => {
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 (function() {
   var _a, _b, _c;
-  const VERSAO = "24";
+  const VERSAO = "25";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r2 = (n) => Math.round((+n || 0) * 100) / 100;
@@ -1622,7 +1622,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }
   function parseLocal(txt2) {
     const out = [];
-    const re = /([^\d\n;]+?)(?:\s+de\s+|\s*[:=-]\s*|\s+)(\d[\d.\s]*(?:,\d{1,2})?)\s*(?:€|euros?)?(\s*(?:por|ao|\/|à)\s*m[eê]s|\s*mensa(?:l|is))?/gi;
+    const re = /([^\d\n;€]+?)(?:\s+de\s+|\s*[:=-]\s*|\s+|(?=€))(?:€|eur\b)?\s*(\d[\d.\s]*(?:,\d{1,2})?)\s*(?:€|euros?)?(\s*(?:por|ao|\/|à)\s*m[eê]s|\s*mensa(?:l|is))?/gi;
     let m;
     while (m = re.exec(txt2)) {
       let d = m[1].replace(/^[\s,.;]+/, "").replace(/^(mais|e)\s+/i, "").replace(/[\s,]+$/, "").trim();
