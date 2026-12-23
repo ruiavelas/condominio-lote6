@@ -1,1 +1,1 @@
-{"name": "Condomínio do Lote 6", "short_name": "Condomínio", "start_url": "./", "display": "standalone", "background_color": "#f6f1ec", "theme_color": "#b9502f", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Condomínio do Lote 6", "short_name": "Condomínio", "start_url": "./", "display": "standalone", "background_color": "#f5f5ef", "theme_color": "#4a5d2e", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
